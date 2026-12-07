@@ -135,7 +135,7 @@ const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'
 if(/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(location.hash)history.replaceState(null,'',location.pathname);
-let version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
+let gen=0, version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('Error '+r.status))}
  const x=await r.text();return x?JSON.parse(x):null}
@@ -143,8 +143,9 @@ function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d
  return {fecha:d.fecha,recep:d.recep||'',camareras:d.camareras||[],habs:h,novs:d.novs||[],historial:d.historial||[]}}
 async function traer(forzar){if(!codigo)return;
  if(!forzar&&(pendientes>0||Date.now()-ultimoEnvio<1500))return;
- try{if(!forzar&&S){const v=await rpc('b79r_version',{});if(v===version){if(!enLinea){enLinea=true;pintar()}return}version=v}
-  const d=await rpc('b79r_estado',{});if(pendientes>0)return;
+ const g=gen;
+ try{if(!forzar&&S){const v=await rpc('b79r_version',{});if(g!==gen)return;if(v===version){if(!enLinea){enLinea=true;pintar()}return}version=v}
+  const d=await rpc('b79r_estado',{});if(pendientes>0||g!==gen)return;
   const antes=S, hu=JSON.stringify(d);enLinea=true;errCodigo='';
   if(hu!==huella||!S){huella=hu;S=armar(d);if(yo&&yo.rol==='cam'&&!S.camareras.includes(yo.nombre)){yo=null;localStorage.removeItem('b79r_yo')}if(antes)avisarCambios(antes,S);pintar()}else if($('.sinred'))pintar()}
  catch(e){if(/incorrecto/i.test(e.message)){errCodigo='Ese código no es. Pídelo en recepción.';codigo='';localStorage.removeItem('b79r_codigo');S=null;pintar()}
@@ -160,11 +161,11 @@ function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S
  if(S.recep!==antes.recep)env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:S.recep}));
  if(JSON.stringify(S.camareras)!==JSON.stringify(antes.camareras))env.push(()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:S.camareras}));
  enviar(env)}
-async function enviar(env){pendientes++;ultimoEnvio=Date.now();
+async function enviar(env){gen++;pendientes++;ultimoEnvio=Date.now();
  try{for(const f of env)await f();enLinea=true}catch(e){enLinea=false;aviso('No se guardó: revisa el internet')}
  pendientes--;ultimoEnvio=Date.now();if(!pendientes)traer(true)}
 function avisarCambios(a,b){if(!yo||yo.rol!=='cam')return;
- const mias=s=>Object.entries(s.habs).filter(([n,h])=>h.cam===yo.nombre&&h.aseo).map(([n])=>n);
+ const mias=s=>Object.entries(s.habs).filter(([n,h])=>camsDe(h).includes(yo.nombre)&&h.aseo).map(([n])=>n);
  const x=mias(a), y=mias(b), nuevas=y.filter(n=>!x.includes(n)), quit=x.filter(n=>!y.includes(n));
  if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar()}
  else if(quit.length){aviso('Recepción te quitó: '+quit.join(', '),4500);sonar()}
@@ -174,13 +175,14 @@ setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
 
 /* ===== Vista ===== */
-let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':'repartir', hoja=null, rep={cam:null,aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
 function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
 function aviso(t,ms){document.querySelectorAll('.aviso').forEach(x=>x.remove());const d=document.createElement('div');d.className='aviso';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms||2000)}
 const clase=h=>(h.aseo&&h.estado!=='noclear'?h.aseo:h.estado);
-const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>h.cam===c&&h.aseo);
+const camsDe=h=>Array.isArray(h.cam)?h.cam:(h.cam?[h.cam]:[]), camTxt=h=>camsDe(h).join(' + '), unoOVarias=a=>a.length===0?null:a.length===1?a[0]:a;
+const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>camsDe(h).includes(c)&&h.aseo);
 const orden={en_curso:0,pendiente:1,hecha:2}, PESO={salida:0,limpieza:1,retoque:2};
 const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
 
@@ -213,8 +215,8 @@ function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
  ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
 
 /* ----- Fase 1: recepción escribe los números y los reparte ----- */
-function repartir(){const c=rep.cam;
- return `<h2>1. ¿A quién le vas a mandar habitaciones?</h2><div class="ops">${S.camareras.map(x=>`<button class="op grande ${c===x?'on':''}" onclick="rep.cam='${esc(x)}';pintar();setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),50)">${esc(x)} <small>${tareasDe(x).filter(([n,h])=>h.prog!=='hecha').length}</small></button>`).join('')}</div>
+function repartir(){rep.cams=rep.cams.filter(x=>S.camareras.includes(x));const c=rep.cams.join(' + ');
+ return `<h2>1. ¿A quién le vas a mandar habitaciones?</h2><p class="ayuda">Puedes elegir dos o tres si van a trabajar juntas en la misma habitación.</p><div class="ops">${S.camareras.map(x=>`<button class="op grande ${rep.cams.includes(x)?'on':''}" onclick="alternarRep('${esc(x)}')">${esc(x)} <small>${tareasDe(x).filter(([n,h])=>h.prog!=='hecha').length}</small></button>`).join('')}</div>
  <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button><button class="op grande retoque ${rep.aseo==='retoque'?'on':''}" onclick="rep.aseo='retoque';pintar()">Retoque (vacía hace tiempo)</button>
  <button class="op grande ${rep.ingreso?'on':''}" onclick="rep.ingreso=!rep.ingreso;pintar()">Llega huésped hoy</button></div>
  ${rep.aseo==='retoque'?'<div class="expl" style="margin-top:10px">Retoque: para habitaciones que llevan mucho tiempo vacías y necesitan un repaso antes de entregarlas.</div>':''}
@@ -224,20 +226,21 @@ function repartir(){const c=rep.cam;
  <div class="bts"><button class="bt ${c&&rep.lista.length?'':'apag'}" onclick="enviarRep()">${c?(rep.lista.length?`Enviar ${rep.lista.length} a ${esc(c)}`:`Enviar a ${esc(c)}`):'Elige una camarera arriba'}</button></div></div>
  <h2>Reparto de hoy</h2><div class="nums">${['salida','limpieza','retoque'].map(k=>{const x=Object.values(S.habs).filter(h=>h.aseo===k);return `<div class="num"><b style="color:var(--${k==='salida'?'sal':k==='limpieza'?'lim':'ret'})">${x.filter(h=>h.prog==='hecha').length}/${x.length}</b><span>${k==='salida'?'Check outs':k==='limpieza'?'Limpiezas':'Retoques'}</span></div>`}).join('')}</div>
  <h2>Lo que tiene cada camarera ahora</h2><p class="ayuda">¿Te equivocaste? Toca el número para pasarlo a otra camarera o quitar la orden.</p><div class="cams">${S.camareras.map(x=>tarjetaCam(x,true)).join('')}</div>
- <div class="pie"><span>Recepcionista: <button class="lk" onclick="ponerRecep()">${esc(S.recep)||'poner nombre'}</button></span><button class="lk" onclick="editarCamareras()">Cambiar nombres de camareras</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button></div>`}
+ <div class="pie"><span>Recepcionista: <button class="lk" onclick="ponerRecep()">${esc(S.recep)||'poner nombre'}</button></span><button class="lk" onclick="editarCamareras()">Cambiar nombres de camareras</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button><button class="lk" style="color:#b3261e" onclick="borrarTodo()">Borrar todo y empezar de cero</button></div>`}
+function alternarRep(x){rep.cams=rep.cams.includes(x)?rep.cams.filter(y=>y!==x):S.camareras.filter(y=>y===x||rep.cams.includes(y));pintar()}
 function escribeRep(el){rep.txt=el.value;if(/\D/.test(el.value)){agregarRep()}}
 function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
  ns.forEach(x=>{const n=NUM_DE[parseInt(x,10)];if(!n)malos.push(x);else if(!rep.lista.includes(n))rep.lista.push(n)});
  pintar();if(malos.length)aviso('No existe la habitación '+malos.join(', '),3000);setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),30)}
-function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cam)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
- const l=[...rep.lista], c=rep.cam, a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
- cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(h.cam&&h.cam!==c&&h.aseo)mov.push(`${n} (antes ${h.cam})`);
-  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
+function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cams.length)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
+ const l=[...rep.lista], cs=[...rep.cams], c=cs.join(' + '), a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
+ cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(camsDe(h).length&&camTxt(h)!==c&&h.aseo)mov.push(`${n} (antes ${camTxt(h)})`);
+  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
   reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
- aviso(`Enviado a la tableta de ${c}`,2500)}
+ aviso(`Enviado a ${cs.length>1?'las tabletas':'la tableta'} de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam"><div class="n"><span>${esc(c)}</span><span>${ok}/${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.ingreso?' •':''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
+ <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?' •':''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
 
 function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.estado===e).length;
  const pend=H.filter(h=>h.aseo&&h.prog!=='hecha').length, hechas=H.filter(h=>h.aseo&&h.prog==='hecha').length;
@@ -252,9 +255,9 @@ function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.esta
  ${TIPOS.map(([t,hs])=>`<div class="tipo"><h3>${t}</h3><div class="habs">${hs.map(n=>{const h=S.habs[n];
  return `<button class="hab ${clase(h)} ${h.aseo?h.prog:''}" ${soloVer?'':`onclick="abrir('${n}')"`}>
  <div class="pt">${h.ingreso?'<i class="av">Ingreso</i>':''}${h.airbnb?'<i>Airbnb</i>':''}</div>
- <div class="x">${n}</div><div class="e">${NOMBRE[clase(h)]}</div><div class="c">${h.aseo?(h.cam?esc(h.cam):'Sin asignar'):(h.ext?'Ext. '+esc(h.ext):'&nbsp;')}</div></button>`}).join('')}</div></div>`).join('')}`}
+ <div class="x">${n}</div><div class="e">${NOMBRE[clase(h)]}</div><div class="c">${h.aseo?(camsDe(h).length?esc(camTxt(h).replace(/Camarera /g,'C')):'Sin asignar'):(h.ext?'Ext. '+esc(h.ext):'&nbsp;')}</div></button>`}).join('')}</div></div>`).join('')}`}
 
-function equipo(){const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!h.cam);
+function equipo(){const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!camsDe(h).length);
  return `<h2>Avance de cada camarera</h2><div class="cams">${S.camareras.map(c=>tarjetaCam(c,true)).join('')}</div>
  ${sin.length?`<h2>Sin asignar</h2><div class="caja"><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}</button>`).join('')}</div></div>`:''}
  <h2>Movimientos de hoy</h2><div class="caja" style="font-size:14.5px;line-height:1.9">${S.historial.slice(-40).reverse().map(x=>`<div><b>${esc(x.h)}</b> · ${esc(x.t)}</div>`).join('')||'<span style="color:var(--gris)">Aún no hay movimientos hoy.</span>'}</div>`}
@@ -264,7 +267,7 @@ function mias(){const t=tareasDe(yo.nombre).sort((a,b)=>orden[a[1].prog]-orden[b
  const ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
  ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
- ${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
+ ${camsDe(h).length>1?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).join(' y '))}</span>`:''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
  ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')}`}
@@ -277,7 +280,7 @@ async function cargarDias(){dias=null;try{dias=await rpc('b79r_dias',{})}catch(e
 function verDias(){if(!dias)return '<div class="vacio">Cargando…</div>';if(!dias.length)return '<div class="vacio">Todavía no hay días guardados.<br>Cada vez que recepción toca "Empezar un día nuevo", el día anterior queda guardado aquí.</div>';
  return dias.map(d=>{const x=d.datos, H=Object.entries(x.habs||{}).filter(([n,h])=>h.aseo), ok=H.filter(([n,h])=>h.prog==='hecha').length;
  return `<h2>${fechaLarga(d.fecha)}</h2><div class="caja"><div style="font-size:14.5px;margin-bottom:10px"><b>${ok} de ${H.length}</b> aseos hechos · Recepción: ${esc(x.recep||'sin nombre')} · ${(x.novs||[]).length} novedades</div>
- ${(x.camareras||[]).map(c=>{const t=H.filter(([n,h])=>h.cam===c);return t.length?`<div style="margin:8px 0 4px;font-weight:700">${esc(c)} · ${t.filter(([n,h])=>h.prog==='hecha').length}/${t.length}</div><div class="fichas">${t.map(([n,h])=>`<span class="fi ${h.aseo} ${h.prog==='hecha'?'':'falto'}">${n}${h.fin?` <small>${esc(h.fin)}</small>`:''}</span>`).join('')}</div>`:''}).join('')}
+ ${(x.camareras||[]).map(c=>{const t=H.filter(([n,h])=>camsDe(h).includes(c));return t.length?`<div style="margin:8px 0 4px;font-weight:700">${esc(c)} · ${t.filter(([n,h])=>h.prog==='hecha').length}/${t.length}</div><div class="fichas">${t.map(([n,h])=>`<span class="fi ${h.aseo} ${h.prog==='hecha'?'':'falto'}">${n}${h.fin?` <small>${esc(h.fin)}</small>`:''}</span>`).join('')}</div>`:''}).join('')}
  <details style="margin-top:12px"><summary style="font-weight:700;color:var(--azul);font-size:14px">Ver movimientos</summary><div style="font-size:13.5px;line-height:1.8;margin-top:6px">${(x.historial||[]).map(m=>`<div><b>${esc(m.h)}</b> · ${esc(m.t)}</div>`).join('')||'Sin movimientos.'}</div></details></div>`}).join('')}
 
 /* ===== Hoja de una habitación (recepción) ===== */
@@ -293,7 +296,7 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  return `<div class="fondo" onclick="if(event.target===this)cerrarHoja()"><div class="hoja"><div class="t"><div><b>${n}</b><span>${TIPO_DE[n]}${h.ini?' · Empezó '+esc(h.ini):''}${h.fin?' · Terminó '+esc(h.fin):''}</span></div><button class="cerrar" onclick="cerrarHoja()">✕</button></div>
  <h3>Estado</h3><div class="ops">${o('estado','vacia','Vacía','vacia')}${o('estado','ocupada','Ocupada','ocupada')}${o('estado','salida','Salida hoy','salida')}${o('estado','noclear','No clear','noclear')}</div>
  <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque (vacía hace tiempo)','retoque')}</div>
- <h3>Camarera</h3><div class="ops">${S.camareras.map(c=>o('cam',c,esc(c))).join('')}${o('cam',null,'Sin asignar')}</div>
+ <h3>Camarera (puedes marcar varias)</h3><div class="ops">${S.camareras.map(c=>`<button class="op ${camsDe(h).includes(c)?'on':''}" onclick="alternarCam('${n}','${esc(c)}')">${esc(c)}</button>`).join('')}<button class="op ${camsDe(h).length?'':'on'}" onclick="alternarCam('${n}',null)">Sin asignar</button></div>
  <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
  <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
  <h3>Nota para la camarera</h3><textarea id="nota" rows="2" placeholder="Ej.: cambiar las pilas de los controles" oninput="hoja.nota=this.value">${esc(hoja.nota??h.nota)}</textarea>
@@ -307,7 +310,9 @@ function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;
  if(k==='estado'){if(v==='salida'){h.aseo='salida';h.prog=h.prog||'pendiente'} if(v==='vacia'&&h.prog!=='hecha'){h.aseo=null;h.prog=null} reg(s,`Recepción puso la ${n} como ${NOMBRE[v]}`)}
  if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
  if(k==='cam'&&v!==antes)reg(s,v?`Recepción asignó la ${n} a ${v}${antes?' (antes '+antes+')':''}`:`Recepción le quitó la ${n} a ${antes}`)})}
-function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=h.cam, a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false});
+function alternarCam(n,c){cambiar(s=>{const h=s.habs[n], a=camsDe(h), antes=camTxt(h);const nu=c===null?[]:a.includes(c)?a.filter(x=>x!==c):s.camareras.filter(x=>x===c||a.includes(x));h.cam=unoOVarias(nu);
+ reg(s,nu.length?`Recepción dejó la ${n} con ${nu.join(' + ')}${antes?' (antes '+antes+')':''}`:`Recepción dejó la ${n} sin asignar (antes ${antes})`)})}
+function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false});
  reg(s,`Recepción quitó la orden de la ${n}${c?' (la tenía '+c+', '+NOMBRE[a]+')':''}`)});aviso('Orden quitada. Ya no le sale a la camarera',3000)}
 function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
  if(p==='en_curso'){h.ini=hora();reg(s,`${yo.nombre} empezó la ${n}`)}
@@ -321,6 +326,8 @@ function ponerRecep(){const v=prompt('Nombre de quien está en recepción:',S.re
 function editarCamareras(){const v=prompt('Nombres de las camareras, separados por coma:',S.camareras.join(', '));if(v)cambiar(s=>s.camareras=v.split(',').map(x=>x.trim()).filter(Boolean))}
 async function nuevoDia(){if(!confirm('¿Empezar un día nuevo?\n\nEl día actual queda guardado en "Días anteriores". Se limpian los aseos y las asignaciones. Las habitaciones conservan su estado (ocupada, vacía…).'))return;
  const nh={};Object.entries(S.habs).forEach(([n,h])=>{const e=(h.estado==='salida'&&h.prog==='hecha')?'vacia':h.estado;nh[n]={...BASE,estado:e,airbnb:h.airbnb,aseo:e==='salida'?'salida':null,prog:e==='salida'?'pendiente':null}});
- pendientes++;try{await rpc('b79r_nuevo_dia',{p_fecha:hoy(),p_habs:nh});aviso('Día nuevo listo')}catch(e){aviso('No se pudo: revisa el internet')}pendientes--;traer(true)}
+ gen++;pendientes++;try{await rpc('b79r_nuevo_dia',{p_fecha:hoy(),p_habs:nh});aviso('Día nuevo listo')}catch(e){aviso('No se pudo: revisa el internet')}pendientes--;traer(true)}
+async function borrarTodo(){if(!confirm('¿Borrar TODO y empezar de cero?\n\nSe borran las órdenes, los avances, las novedades y los movimientos de hoy. No se guarda en "Días anteriores". Sirve para limpiar las pruebas.'))return;if(!confirm('¿Seguro? Esto no se puede deshacer.'))return;
+ gen++;pendientes++;try{await rpc('b79r_reiniciar',{});aviso('Todo borrado. Empiezas de cero',3000)}catch(e){aviso('No se pudo borrar: revisa el internet')}pendientes--;traer(true)}
 pintar();traer(true);
 </script></body></html>
