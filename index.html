@@ -19,6 +19,9 @@ header{background:linear-gradient(160deg,var(--azul),var(--noche));color:#fff;pa
 .tabs button{flex:none;padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
 .tabs button.on{background:var(--oro);color:var(--noche)}
 .tabs button.naranja{background:#E02B2B;color:#fff}.tabs button.naranja.on{background:#fff;color:#c01f1f;box-shadow:inset 0 0 0 2.5px #E02B2B}
+.flota{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;background:#E02B2B;color:#fff;font-weight:800;font-size:16px;padding:15px 22px;border-radius:99px;box-shadow:0 8px 22px rgba(224,43,43,.45)}
+.flota:active{transform:scale(.96)}
+body{padding-bottom:96px}
 .tabs b{background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
 main{max-width:1100px;margin:0 auto;padding:16px 14px}
 h2{font-family:Fraunces,serif;font-size:19px;font-weight:600;margin:20px 0 10px}
@@ -198,7 +201,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh">Conectando…</div>';
  else if(!yo)h=inicio();
- else{const v={buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
+ else{const v={buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">Novedades</button>`:'')+(hoja?verHoja():'')}
  $('#app').innerHTML=h;
  if(sh&&$('.hoja'))$('.hoja').scrollTop=sh;
  if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(pos,pos)}catch(e){}}
