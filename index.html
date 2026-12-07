@@ -18,6 +18,7 @@ header{background:linear-gradient(160deg,var(--azul),var(--noche));color:#fff;pa
 .tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
 .tabs button{flex:none;padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
 .tabs button.on{background:var(--oro);color:var(--noche)}
+.tabs button.naranja{background:#F28A1E;color:#fff}.tabs button.naranja.on{background:#fff;color:#c96a00;box-shadow:inset 0 0 0 2.5px #F28A1E}
 .tabs b{background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
 main{max-width:1100px;margin:0 auto;padding:16px 14px}
 h2{font-family:Fraunces,serif;font-size:19px;font-weight:600;margin:20px 0 10px}
@@ -181,7 +182,7 @@ setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
 
 /* ===== Vista ===== */
-let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':yo&&yo.rol==='sup'?'revisar':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':yo&&yo.rol==='sup'?'revisar':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null, buzon=null, buzonTxt='';
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':r==='sup'?'revisar':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
 function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
@@ -197,7 +198,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh">Conectando…</div>';
  else if(!yo)h=inicio();
- else{const v={revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
+ else{const v={buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
  $('#app').innerHTML=h;
  if(sh&&$('.hoja'))$('.hoja').scrollTop=sh;
  if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(pos,pos)}catch(e){}}
@@ -213,11 +214,11 @@ function inicio(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina diaria
  <button class="rol" onclick="entrar('sup','Supervisora')">Supervisora<small>Revisa las habitaciones terminadas: las aprueba o las devuelve · ${porRevisar().length} por revisar</small></button>
  <button class="rol" onclick="entrar('mant','Mantenimiento')">Mantenimiento<small>Lámparas, retoques e intervenciones</small></button></div>`}
 function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
- const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Novedades'],['dias','Días anteriores']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Novedades']]:yo.rol==='sup'?[['revisar','Por revisar'],['equipo','Avance'],['todas','Todas'],['nov','Novedades']]:[['nov','Novedades'],['todas','Todas']];
+ const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Daños y avisos'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Daños y avisos']]:yo.rol==='sup'?[['revisar','Por revisar'],['equipo','Avance'],['todas','Todas'],['nov','Daños y avisos']]:[['nov','Daños y avisos'],['todas','Todas']];
  if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
  return `<header><div class="h1"><div class="marca">Bahía 79<small>Rutina diaria · ${fechaLarga(S.fecha)}</small></div>
  <button class="quien" onclick="salir()">${esc(yo.nombre)} · Cambiar</button></div>
- <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();pintar()">${t}${k==='nov'&&p?`<b>${p}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
+ <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''} ${k==='buzon'?'naranja':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();if(tab==='buzon')cargarBuzon();pintar()">${t}${k==='nov'&&p?`<b>${p}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
  ${enLinea?'':'<div class="sinred">Sin conexión. Revisa el internet; lo que marques ahora puede no guardarse.</div>'}
  ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
 
@@ -291,9 +292,16 @@ function aprobar(n){cambiar(s=>{const h=s.habs[n];h.rev='ok';h.revHora=hora();h.
 function devolver(){const n=hoja.n, m=(hoja.txt||'').trim();if(!m)return aviso('Escribe qué le falta');hoja=null;
  cambiar(s=>{const h=s.habs[n];Object.assign(h,{prog:'pendiente',ini:null,fin:null,rev:null,revHora:null,dev:m});if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} devolvió la ${n} a ${camTxt(h)||'sin camarera'}: ${m}`)});aviso('Devuelta. Ya le suena a la camarera',3000)}
 function novedades(){const l=[...S.novs].reverse(), puede=yo.rol!=='cam';
- return `<h2>Novedades y mantenimiento</h2>${l.map(n=>`<div class="nov ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b>${n.txt?' · '+esc(n.txt):''}<small>${esc(n.quien)} · ${esc(n.hora)}${n.ok?' · Resuelto '+esc(n.ok):''}</small></div>
- ${puede&&!n.ok?`<button class="bt verde" style="flex:none;padding:11px 14px;font-size:14px" onclick="resolver(${n.id})">Resuelto</button>`:''}</div>`).join('')||'<div class="vacio">Sin novedades por ahora.</div>'}`}
+ return `<h2>Daños y avisos de las habitaciones</h2>${l.map(n=>`<div class="nov ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b>${n.txt?' · '+esc(n.txt):''}<small>${esc(n.quien)} · ${esc(n.hora)}${n.ok?' · Resuelto '+esc(n.ok):''}</small></div>
+ ${puede&&!n.ok?`<button class="bt verde" style="flex:none;padding:11px 14px;font-size:14px" onclick="resolver(${n.id})">Resuelto</button>`:''}</div>`).join('')||'<div class="vacio">Sin daños ni avisos por ahora.</div>'}`}
 
+async function cargarBuzon(){try{buzon=await rpc('b79r_buzon',{})}catch(e){buzon=buzon||[]}pintar()}
+function verBuzon(){return `<h2>Novedades de recepción</h2><p class="ayuda">Escribe aquí cualquier novedad, problema o cosa que te gustaría que el sistema hiciera. Queda guardado con fecha y hora para revisarlo y mejorarlo.</p>
+ <div class="caja"><textarea id="buzontxt" rows="3" placeholder="Ej.: necesito poder marcar una habitación como bloqueada por mantenimiento" oninput="buzonTxt=this.value">${esc(buzonTxt)}</textarea>
+ <div class="bts"><button class="bt" style="background:#F28A1E" onclick="guardarBuzon()">Guardar novedad</button></div></div>
+ <h2>Historial</h2>${!buzon?'<div class="vacio">Cargando…</div>':buzon.map(x=>`<div class="nov"><div class="d">${esc(x.texto)}<small>${fechaLarga(x.fecha)} · ${esc(x.hora||'')} · ${esc(x.quien||'Recepción')}</small></div></div>`).join('')||'<div class="vacio">Todavía no hay novedades guardadas.</div>'}`}
+async function guardarBuzon(){const tx=buzonTxt.trim();if(!tx)return aviso('Escribe la novedad primero');
+ try{await rpc('b79r_buzon_add',{p_hora:hora(),p_quien:S.recep||'Recepción',p_texto:tx});buzonTxt='';aviso('Novedad guardada',2500);await cargarBuzon()}catch(e){aviso('No se guardó: revisa el internet',3000)}}
 async function cargarDias(){dias=null;try{dias=await rpc('b79r_dias',{})}catch(e){dias=[]}pintar()}
 function verDias(){if(!dias)return '<div class="vacio">Cargando…</div>';if(!dias.length)return '<div class="vacio">Todavía no hay días guardados.<br>Cada vez que recepción toca "Empezar un día nuevo", el día anterior queda guardado aquí.</div>';
  return dias.map(d=>{const x=d.datos, H=Object.entries(x.habs||{}).filter(([n,h])=>h.aseo), ok=H.filter(([n,h])=>h.prog==='hecha').length;
