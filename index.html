@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bahía 79 · Rutina diaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1F3A5F;--noche:#0E2138;--oro:#C8A24B;--crema:#F4EFE2;--papel:#fffdf8;--tinta:#16263b;--gris:#6d7887;
+--sal:#F28A1E;--salf:#FFE9D0;--lim:#2E9E57;--limf:#DDF3E3;--vac:#D9488F;--vacf:#FCE1EF;--ocu:#3D6FB3;--ocuf:#DFEAF8;--no:#7a7f87;--nof:#ECEDEF;--ok:#1d7a44}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--crema);color:var(--tinta);min-height:100vh;padding-bottom:40px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{background:linear-gradient(160deg,var(--azul),var(--noche));color:#fff;padding:16px 18px 14px;position:sticky;top:0;z-index:20}
+.h1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.marca{font-family:Fraunces,serif;font-size:21px;font-weight:600;letter-spacing:.01em}
+.marca small{display:block;font-family:Figtree;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin-top:2px}
+.quien{font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:9px 14px;border-radius:99px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
+.tabs button{flex:none;padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+.tabs button.on{background:var(--oro);color:var(--noche)}
+.tabs b{background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
+main{max-width:1100px;margin:0 auto;padding:16px 14px}
+h2{font-family:Fraunces,serif;font-size:19px;font-weight:600;margin:20px 0 10px}
+h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700;margin:16px 0 8px}
+.caja{background:var(--papel);border:1px solid #e8dfcc;border-radius:18px;padding:14px}
+/* inicio */
+.inicio{max-width:520px;margin:6vh auto 0;text-align:center}
+.inicio h1{font-family:Fraunces,serif;font-size:30px;font-weight:600;color:var(--azul)}
+.inicio p{color:var(--gris);margin:6px 0 22px}
+.rol{display:block;width:100%;text-align:left;background:var(--papel);border:1px solid #e8dfcc;border-radius:18px;padding:18px 20px;margin-bottom:10px;font-size:19px;font-weight:700}
+.rol small{display:block;font-weight:500;font-size:13.5px;color:var(--gris);margin-top:3px}
+.rol:active{transform:scale(.985)}
+/* resumen */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.num{border-radius:16px;padding:12px 14px;background:var(--papel);border:1px solid #e8dfcc}
+.num b{display:block;font-size:28px;font-weight:800;line-height:1}
+.num span{font-size:12.5px;color:var(--gris);font-weight:600}
+.cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+.cam .n{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.barra{height:9px;border-radius:9px;background:#ece4d2;margin:8px 0 9px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--lim);border-radius:9px;transition:width .5s}
+.fichas{display:flex;flex-wrap:wrap;gap:5px}
+.fi{font-weight:800;font-size:14px;padding:5px 9px;border-radius:9px;min-width:36px;text-align:center}
+.fi.salida{background:var(--salf);color:#9a4d00}.fi.limpieza{background:var(--limf);color:#17642f}
+.fi.en_curso{outline:2.5px solid var(--oro);animation:late 1.4s infinite}
+.fi.hecha{text-decoration:line-through;opacity:.45}
+@keyframes late{50%{outline-color:transparent}}
+/* tablero */
+.tipo{margin-bottom:6px}
+.habs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.hab{position:relative;border-radius:16px;padding:7px 8px 9px;text-align:center;background:var(--nof);border:2px solid transparent;min-height:84px}
+.hab .x{font-size:25px;font-weight:800;line-height:1.05}
+.hab .e{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.hab .c{font-size:11.5px;font-weight:600;color:var(--gris);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hab.vacia{background:var(--vacf);color:#8f1f58}.hab.ocupada{background:var(--ocuf);color:#1f4a86}
+.hab.salida{background:var(--salf);color:#9a4d00}.hab.limpieza{background:var(--limf);color:#17642f}.hab.noclear{background:var(--nof);color:#50555c}
+.hab.en_curso{border-color:var(--oro)}
+.hab.hecha:after{content:"✓";position:absolute;top:5px;right:8px;font-weight:800;color:var(--ok)}
+.hab .pt{display:flex;gap:3px;justify-content:center;min-height:15px;margin-bottom:2px}
+.pt i{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 5px;border-radius:6px;background:var(--noche);color:#fff}
+.pt i.av{background:#e5484d}
+.ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:600;color:var(--gris);margin:4px 0 12px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+/* camarera */
+.tarea{background:var(--papel);border:1px solid #e8dfcc;border-left:9px solid var(--lim);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.tarea.salida{border-left-color:var(--sal)}
+.tarea.hecha{opacity:.55}
+.tarea .f{display:flex;align-items:center;gap:14px}
+.tarea .x{font-size:44px;font-weight:800;line-height:1;min-width:66px}
+.tarea .d{flex:1}
+.tarea .d b{font-size:17px}.tarea .d span{display:block;font-size:13.5px;color:var(--gris)}
+.et{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:7px;margin:5px 5px 0 0}
+.tarea .d span.et{display:inline-block;font-size:11.5px}.tarea .d span.et.pri{background:#e5484d;color:#fff}.tarea .d span.et.inf{background:var(--ocuf);color:#1f4a86}
+.nota{background:#fff6d8;border-radius:11px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:500}
+.bts{display:flex;gap:8px;margin-top:12px}
+.bt{flex:1;padding:15px 10px;border-radius:14px;font-weight:800;font-size:16.5px;background:var(--azul);color:#fff}
+.bt.oro{background:var(--oro);color:var(--noche)}.bt.verde{background:var(--lim)}.bt.sec{background:#ece4d2;color:var(--tinta);flex:0 0 auto;padding:15px 16px}
+.bt:active{transform:scale(.98)}
+.vacio{text-align:center;color:var(--gris);padding:34px 10px;font-size:16px}
+/* novedades */
+.nov{display:flex;gap:12px;align-items:center;background:var(--papel);border:1px solid #e8dfcc;border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.nov .x{font-size:24px;font-weight:800;min-width:44px}
+.nov .d{flex:1;font-size:15px}.nov .d small{display:block;color:var(--gris);font-size:12.5px;margin-top:2px}
+.nov.ok{opacity:.5}
+/* hoja */
+.fondo{position:fixed;inset:0;background:rgba(14,33,56,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.hoja{background:var(--papel);width:100%;max-width:620px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:sube .22s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+.hoja .t{display:flex;justify-content:space-between;align-items:center}
+.hoja .t b{font-size:30px;font-weight:800}.hoja .t span{display:block;font-size:13px;color:var(--gris);font-weight:600}
+.cerrar{width:42px;height:42px;border-radius:50%;background:#ece4d2;font-size:19px;font-weight:700}
+.ops{display:flex;flex-wrap:wrap;gap:7px}
+.op{padding:12px 15px;border-radius:13px;background:#ece4d2;font-weight:700;font-size:15px}
+.op.on{background:var(--azul);color:#fff}
+.op.on.vacia{background:var(--vac)}.op.on.salida{background:var(--sal)}.op.on.limpieza{background:var(--lim)}.op.on.ocupada{background:var(--ocu)}.op.on.noclear{background:var(--no)}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:13px;border:1.5px solid #dcd2bd;background:#fff;resize:none}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--gris)}
+.lk{font-weight:700;color:var(--azul);text-decoration:underline;font-size:13.5px;padding:8px 0}
+.aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:14.5px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sinred{background:#c0262b;color:#fff;text-align:center;padding:9px;font-weight:700;font-size:14px}
+.otrodia{background:#fff1c9;text-align:center;padding:11px;font-weight:600;font-size:14.5px}.otrodia button{background:var(--azul);color:#fff;font-weight:800;padding:8px 14px;border-radius:10px;margin-left:8px}
+.op.grande{font-size:17px;padding:15px 20px}.op small{background:rgba(0,0,0,.14);border-radius:99px;padding:1px 8px;font-size:12.5px;margin-left:4px}
+.fila{display:flex;gap:8px}.fila input{font-size:24px;font-weight:800;flex:1;min-width:0}
+.fi.grande{font-size:19px;padding:8px 13px}.fi.falto{outline:2px dashed #c0262b}.fi small{font-weight:600;font-size:10.5px;opacity:.8}
+.bt.apag{opacity:.45}
+button.fi{cursor:pointer}
+</style></head><body>
+<div id="app"></div>
+<script>
+/* ===== Datos fijos: habitaciones por tipo (de la planilla de recepción) ===== */
+const TIPOS=[
+ ['Junior Suite',['11','22','64','65']],
+ ['Estándar',['9','10','12','13','14','15','23','36','43']],
+ ['Con cocina',['16','17','18','19','20','21','37','42','46','63']],
+ ['Balcón sin cocina',['34','35','44','45']],
+ ['Balcón y cocina',['24','25','26','38','39','40']],
+ ['De luxe con vista y balcón',['27','41','60','61','62','66','67']],
+ ['De luxe sin vista y balcón',['30','31','33']],
+ ['Múltiple',['01','02','03','04','05','06','07','08']],
+ ['Privadas',['28','29']]];
+const TIPO_DE={};TIPOS.forEach(([t,hs])=>hs.forEach(h=>TIPO_DE[h]=t));
+const NOMBRE={vacia:'Vacía',ocupada:'Ocupada',salida:'Salida',limpieza:'Limpieza',noclear:'No clear'};
+const NOVS=['Lámpara','Retoque','Intervención','Falta algo','Otro'];
+const CLAVE='b79_rutina_v1';
+
+/* ===== Conexión en vivo (base de datos) ===== */
+const SB='https://ljuitaosizozpqwqwbhp.supabase.co', LLAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqdWl0YW9zaXpvenBxd3F3YmhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDc1NzQsImV4cCI6MjExMDQyMzU3NH0.tUTPZno4-n5Je0ZlbZLTDIx-0R7mg6C2_7kIbtKbgmY';
+const hoy=()=>new Date().toLocaleDateString('sv-SE');
+const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
+const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
+const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:''};
+let codigo=(location.hash.match(/c=(\d+)/)||[])[1]||localStorage.getItem('b79r_codigo')||'';
+if(location.hash.includes('c=')){localStorage.setItem('b79r_codigo',codigo);history.replaceState(null,'',location.pathname)}
+let S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
+async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('Error '+r.status))}
+ const x=await r.text();return x?JSON.parse(x):null}
+function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d.habs[n]||{})});
+ return {fecha:d.fecha,recep:d.recep||'',camareras:d.camareras||[],habs:h,novs:d.novs||[],historial:d.historial||[]}}
+async function traer(forzar){if(!codigo)return;
+ if(!forzar&&(pendientes>0||Date.now()-ultimoEnvio<1500))return;
+ try{const d=await rpc('b79r_estado',{});if(pendientes>0)return;
+  const antes=S, hu=JSON.stringify(d);enLinea=true;errCodigo='';
+  if(hu!==huella||!S){huella=hu;S=armar(d);if(antes)avisarCambios(antes,S);pintar()}else if($('.sinred'))pintar()}
+ catch(e){if(/incorrecto/i.test(e.message)){errCodigo='Ese código no es. Pídelo en recepción.';codigo='';localStorage.removeItem('b79r_codigo');S=null;pintar()}
+  else if(enLinea){enLinea=false;pintar()}}}
+/* cambiar: aplica en pantalla al instante y manda a la base solo lo que cambió */
+let regs=[];
+function reg(s,t){regs.push(t);s.historial.push({h:hora(),t})}
+function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S);pintar();
+ const dif={};for(const n in S.habs){const x={};for(const k in S.habs[n])if(JSON.stringify(S.habs[n][k])!==JSON.stringify(antes.habs[n][k]))x[k]=S.habs[n][k];if(Object.keys(x).length)dif[n]=x}
+ const env=[], h=hora(), r=[...regs];
+ if(Object.keys(dif).length||r.length)env.push(()=>rpc('b79r_habs',{p_cambios:dif,p_hora:h,p_reg:r.join(' · ')||null}));
+ S.novs.forEach(n=>{const o=antes.novs.find(x=>x.id===n.id);if(!o||JSON.stringify(o)!==JSON.stringify(n))env.push(()=>rpc('b79r_nov',{p_id:n.id,p_datos:n}))});
+ if(S.recep!==antes.recep)env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:S.recep}));
+ if(JSON.stringify(S.camareras)!==JSON.stringify(antes.camareras))env.push(()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:S.camareras}));
+ enviar(env)}
+async function enviar(env){pendientes++;ultimoEnvio=Date.now();
+ try{for(const f of env)await f();enLinea=true}catch(e){enLinea=false;aviso('No se guardó: revisa el internet')}
+ pendientes--;ultimoEnvio=Date.now();if(!pendientes)traer(true)}
+function avisarCambios(a,b){if(!yo||yo.rol!=='cam')return;
+ const mias=s=>Object.entries(s.habs).filter(([n,h])=>h.cam===yo.nombre&&h.aseo).map(([n])=>n);
+ const x=mias(a), y=mias(b), nuevas=y.filter(n=>!x.includes(n)), quit=x.filter(n=>!y.includes(n));
+ if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar()}
+ else if(quit.length){aviso('Recepción te quitó: '+quit.join(', '),4500);sonar()}
+ else if(y.some(n=>a.habs[n].nota!==b.habs[n].nota||a.habs[n].aseo!==b.habs[n].aseo||a.habs[n].ingreso!==b.habs[n].ingreso)){aviso('Recepción cambió algo en tu lista',4500);sonar()}}
+let audio;function sonar(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.12)});navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+setInterval(()=>{if(!document.hidden)traer()},4000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
+
+/* ===== Vista ===== */
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab='repartir', hoja=null, rep={cam:null,aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
+const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
+function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
+function aviso(t,ms){document.querySelectorAll('.aviso').forEach(x=>x.remove());const d=document.createElement('div');d.className='aviso';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms||2000)}
+const clase=h=>(h.aseo&&h.estado!=='noclear'?h.aseo:h.estado);
+const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>h.cam===c&&h.aseo);
+const orden={en_curso:0,pendiente:1,hecha:2};
+const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+
+function pintar(){
+ const foco=document.activeElement, fid=foco&&foco.id, pos=foco&&foco.selectionStart, sh=$('.hoja')&&$('.hoja').scrollTop;
+ let h;
+ if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh">Conectando…</div>';
+ else if(!yo)h=inicio();
+ else{const v={repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
+ $('#app').innerHTML=h;
+ if(sh&&$('.hoja'))$('.hoja').scrollTop=sh;
+ if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(pos,pos)}catch(e){}}
+}
+function pedirCodigo(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina diaria · Escribe el código de entrada</p>
+ <input type="text" id="cod" inputmode="numeric" autocomplete="off" placeholder="Código" style="text-align:center;font-size:26px;letter-spacing:.3em;font-weight:800" onkeydown="if(event.key==='Enter')ponerCodigo()">
+ ${errCodigo?`<p style="color:#c0262b;font-weight:700;margin-top:12px">${errCodigo}</p>`:''}
+ <div class="bts"><button class="bt" onclick="ponerCodigo()">Entrar</button></div></div>`}
+function ponerCodigo(){const v=$('#cod').value.replace(/\D/g,'');if(!v)return;codigo=v;localStorage.setItem('b79r_codigo',v);pintar();traer(true)}
+function inicio(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina diaria · ¿Quién eres?</p>
+ <button class="rol" onclick="entrar('recep','Recepción')">Recepción<small>Reparte las habitaciones y ve el avance en vivo</small></button>
+ ${S.camareras.map(c=>`<button class="rol" onclick="entrar('cam','${esc(c)}')">${esc(c)}<small>Camarera · ${tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length} habitaciones por hacer</small></button>`).join('')}
+ <button class="rol" onclick="entrar('mant','Mantenimiento')">Mantenimiento<small>Lámparas, retoques e intervenciones</small></button></div>`}
+function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
+ const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Novedades'],['dias','Días anteriores']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Novedades']]:[['nov','Novedades'],['todas','Todas']];
+ if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
+ return `<header><div class="h1"><div class="marca">Bahía 79<small>Rutina diaria · ${fechaLarga(S.fecha)}</small></div>
+ <button class="quien" onclick="salir()">${esc(yo.nombre)} · Cambiar</button></div>
+ <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();pintar()">${t}${k==='nov'&&p?`<b>${p}</b>`:''}</button>`).join('')}</div></header>
+ ${enLinea?'':'<div class="sinred">Sin conexión. Revisa el internet; lo que marques ahora puede no guardarse.</div>'}
+ ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
+
+/* ----- Fase 1: recepción escribe los números y los reparte ----- */
+function repartir(){const c=rep.cam;
+ return `<h2>1. ¿A quién le vas a mandar habitaciones?</h2><div class="ops">${S.camareras.map(x=>`<button class="op grande ${c===x?'on':''}" onclick="rep.cam='${esc(x)}';pintar();setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),50)">${esc(x)} <small>${tareasDe(x).filter(([n,h])=>h.prog!=='hecha').length}</small></button>`).join('')}</div>
+ <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button>
+ <button class="op grande ${rep.ingreso?'on':''}" onclick="rep.ingreso=!rep.ingreso;pintar()">Llega huésped hoy</button></div>
+ <h2>3. Escribe los números de las habitaciones</h2>
+ <div class="caja"><div class="fila"><input type="text" id="reptxt" inputmode="numeric" autocomplete="off" placeholder="Ej.: 63" value="${esc(rep.txt)}" oninput="escribeRep(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarRep()}"><button class="bt sec" onclick="agregarRep()">Agregar</button></div>
+ <div class="fichas" style="margin-top:12px;min-height:38px">${rep.lista.map(n=>`<button class="fi grande ${rep.aseo}" onclick="rep.lista=rep.lista.filter(x=>x!=='${n}');pintar()">${n} ✕</button>`).join('')||'<span style="color:var(--gris);font-size:14px">Escribe un número y toca Agregar (o espacio). Puedes poner varios.</span>'}</div>
+ <div class="bts"><button class="bt ${c&&rep.lista.length?'':'apag'}" onclick="enviarRep()">${c?(rep.lista.length?`Enviar ${rep.lista.length} a ${esc(c)}`:`Enviar a ${esc(c)}`):'Elige una camarera arriba'}</button></div></div>
+ <h2>Lo que tiene cada camarera ahora</h2><div class="cams">${S.camareras.map(x=>tarjetaCam(x,true)).join('')}</div>
+ <div class="pie"><span>Recepcionista: <button class="lk" onclick="ponerRecep()">${esc(S.recep)||'poner nombre'}</button></span><button class="lk" onclick="editarCamareras()">Cambiar nombres de camareras</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button></div>`}
+function escribeRep(el){rep.txt=el.value;if(/\D/.test(el.value)){agregarRep()}}
+function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
+ ns.forEach(x=>{const n=NUM_DE[parseInt(x,10)];if(!n)malos.push(x);else if(!rep.lista.includes(n))rep.lista.push(n)});
+ pintar();if(malos.length)aviso('No existe la habitación '+malos.join(', '),3000);setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),30)}
+function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cam)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
+ const l=[...rep.lista], c=rep.cam, a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
+ cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(h.cam&&h.cam!==c&&h.aseo)mov.push(`${n} (antes ${h.cam})`);
+  Object.assign(h,{cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':'ocupada'});if(ing)h.ingreso=true});
+  reg(s,`Recepción mandó a ${c} · ${a==='salida'?'Salida':'Limpieza'}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
+ aviso(`Enviado a la tableta de ${c}`,2500)}
+function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
+ return `<div class="caja cam"><div class="n"><span>${esc(c)}</span><span>${ok}/${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
+ <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.ingreso?' •':''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
+
+function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.estado===e).length;
+ const pend=H.filter(h=>h.aseo&&h.prog!=='hecha').length, hechas=H.filter(h=>h.aseo&&h.prog==='hecha').length;
+ return `${soloVer?'':`<div class="nums">
+ <div class="num"><b style="color:var(--ocu)">${c('ocupada')}</b><span>Ocupadas</span></div>
+ <div class="num"><b style="color:var(--vac)">${c('vacia')}</b><span>Vacías</span></div>
+ <div class="num"><b style="color:var(--sal)">${c('salida')}</b><span>Salidas hoy</span></div>
+ <div class="num"><b>${H.filter(h=>h.ingreso).length}</b><span>Ingresos hoy</span></div>
+ <div class="num"><b style="color:var(--lim)">${hechas}/${hechas+pend}</b><span>Aseos hechos</span></div></div>`}
+ <h2>${soloVer?'Todas las habitaciones':'Toca una habitación para cambiarla'}</h2>
+ <div class="ley"><span><i style="background:var(--sal)"></i>Salida</span><span><i style="background:var(--lim)"></i>Limpieza</span><span><i style="background:var(--ocu)"></i>Ocupada</span><span><i style="background:var(--vac)"></i>Vacía</span><span><i style="background:var(--no)"></i>No clear</span></div>
+ ${TIPOS.map(([t,hs])=>`<div class="tipo"><h3>${t}</h3><div class="habs">${hs.map(n=>{const h=S.habs[n];
+ return `<button class="hab ${clase(h)} ${h.aseo?h.prog:''}" ${soloVer?'':`onclick="abrir('${n}')"`}>
+ <div class="pt">${h.ingreso?'<i class="av">Ingreso</i>':''}${h.airbnb?'<i>Airbnb</i>':''}</div>
+ <div class="x">${n}</div><div class="e">${NOMBRE[clase(h)]}</div><div class="c">${h.aseo?(h.cam?esc(h.cam):'Sin asignar'):(h.ext?'Ext. '+esc(h.ext):'&nbsp;')}</div></button>`}).join('')}</div></div>`).join('')}`}
+
+function equipo(){const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!h.cam);
+ return `<h2>Avance de cada camarera</h2><div class="cams">${S.camareras.map(c=>tarjetaCam(c,true)).join('')}</div>
+ ${sin.length?`<h2>Sin asignar</h2><div class="caja"><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}</button>`).join('')}</div></div>`:''}
+ <h2>Movimientos de hoy</h2><div class="caja" style="font-size:14.5px;line-height:1.9">${S.historial.slice(-40).reverse().map(x=>`<div><b>${esc(x.h)}</b> · ${esc(x.t)}</div>`).join('')||'<span style="color:var(--gris)">Aún no hay movimientos hoy.</span>'}</div>`}
+
+function mias(){const t=tareasDe(yo.nombre).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]||(b[1].ingreso-a[1].ingreso)||(a[1].aseo===b[1].aseo?0:a[1].aseo==='salida'?-1:1));
+ if(!t.length)return '<div class="vacio">Todavía no te han asignado habitaciones.<br>Aparecen aquí solas cuando recepción las mande.<br>No tienes que bajar.</div>';
+ const ok=t.filter(([n,h])=>h.prog==='hecha').length;
+ return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
+ ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
+ ${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
+ ${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
+ <div class="bts">${h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">Lista ${esc(h.fin||'')} · deshacer</button>`}
+ <button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')}`}
+
+function novedades(){const l=[...S.novs].reverse(), puede=yo.rol!=='cam';
+ return `<h2>Novedades y mantenimiento</h2>${l.map(n=>`<div class="nov ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b>${n.txt?' · '+esc(n.txt):''}<small>${esc(n.quien)} · ${esc(n.hora)}${n.ok?' · Resuelto '+esc(n.ok):''}</small></div>
+ ${puede&&!n.ok?`<button class="bt verde" style="flex:none;padding:11px 14px;font-size:14px" onclick="resolver(${n.id})">Resuelto</button>`:''}</div>`).join('')||'<div class="vacio">Sin novedades por ahora.</div>'}`}
+
+async function cargarDias(){dias=null;try{dias=await rpc('b79r_dias',{})}catch(e){dias=[]}pintar()}
+function verDias(){if(!dias)return '<div class="vacio">Cargando…</div>';if(!dias.length)return '<div class="vacio">Todavía no hay días guardados.<br>Cada vez que recepción toca "Empezar un día nuevo", el día anterior queda guardado aquí.</div>';
+ return dias.map(d=>{const x=d.datos, H=Object.entries(x.habs||{}).filter(([n,h])=>h.aseo), ok=H.filter(([n,h])=>h.prog==='hecha').length;
+ return `<h2>${fechaLarga(d.fecha)}</h2><div class="caja"><div style="font-size:14.5px;margin-bottom:10px"><b>${ok} de ${H.length}</b> aseos hechos · Recepción: ${esc(x.recep||'sin nombre')} · ${(x.novs||[]).length} novedades</div>
+ ${(x.camareras||[]).map(c=>{const t=H.filter(([n,h])=>h.cam===c);return t.length?`<div style="margin:8px 0 4px;font-weight:700">${esc(c)} · ${t.filter(([n,h])=>h.prog==='hecha').length}/${t.length}</div><div class="fichas">${t.map(([n,h])=>`<span class="fi ${h.aseo} ${h.prog==='hecha'?'':'falto'}">${n}${h.fin?` <small>${esc(h.fin)}</small>`:''}</span>`).join('')}</div>`:''}).join('')}
+ <details style="margin-top:12px"><summary style="font-weight:700;color:var(--azul);font-size:14px">Ver movimientos</summary><div style="font-size:13.5px;line-height:1.8;margin-top:6px">${(x.historial||[]).map(m=>`<div><b>${esc(m.h)}</b> · ${esc(m.t)}</div>`).join('')||'Sin movimientos.'}</div></details></div>`}).join('')}
+
+/* ===== Hoja de una habitación (recepción) ===== */
+function abrir(n){hoja={tipo:'hab',n};pintar()}
+function reportar(n){hoja={tipo:'nov',n,sel:NOVS[0]};pintar()}
+function verHoja(){const n=hoja.n,h=S.habs[n];
+ if(hoja.tipo==='nov')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b>${n}</b><span>¿Qué pasa en esta habitación?</span></div><button class="cerrar" onclick="hoja=null;pintar()">✕</button></div>
+ <h3>Tipo</h3><div class="ops">${NOVS.map(t=>`<button class="op ${hoja.sel===t?'on':''}" onclick="hoja.sel='${t}';pintar()">${t}</button>`).join('')}</div>
+ <h3>Detalle</h3><textarea id="novtxt" rows="2" placeholder="Ej.: no prende la lámpara de la mesa de noche" oninput="hoja.txt=this.value">${esc(hoja.txt||'')}</textarea>
+ <div class="bts"><button class="bt" onclick="enviarNov()">Enviar a recepción</button></div></div></div>`;
+ const o=(k,v,t,cl='')=>`<button class="op ${cl} ${h[k]===v?'on':''}" onclick="poner('${n}','${k}',${v===null?'null':`'${v}'`})">${t}</button>`;
+ const m=(k,t)=>`<button class="op ${h[k]?'on':''}" onclick="poner('${n}','${k}',${!h[k]})">${t}</button>`;
+ return `<div class="fondo" onclick="if(event.target===this)cerrarHoja()"><div class="hoja"><div class="t"><div><b>${n}</b><span>${TIPO_DE[n]}${h.ini?' · Empezó '+esc(h.ini):''}${h.fin?' · Terminó '+esc(h.fin):''}</span></div><button class="cerrar" onclick="cerrarHoja()">✕</button></div>
+ <h3>Estado</h3><div class="ops">${o('estado','vacia','Vacía','vacia')}${o('estado','ocupada','Ocupada','ocupada')}${o('estado','salida','Salida hoy','salida')}${o('estado','noclear','No clear','noclear')}</div>
+ <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}</div>
+ <h3>Camarera</h3><div class="ops">${S.camareras.map(c=>o('cam',c,esc(c))).join('')}${o('cam',null,'Sin asignar')}</div>
+ <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
+ <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
+ <h3>Nota para la camarera</h3><textarea id="nota" rows="2" placeholder="Ej.: cambiar las pilas de los controles" oninput="hoja.nota=this.value">${esc(hoja.nota??h.nota)}</textarea>
+ <div class="bts"><button class="bt" onclick="cerrarHoja(true)">Listo</button></div></div></div>`}
+function cerrarHoja(av){const n=hoja.n, e=hoja.ext, t=hoja.nota, h=S.habs[n];hoja=null;
+ if((e!==undefined&&e!==h.ext)||(t!==undefined&&t!==h.nota))cambiar(s=>{if(e!==undefined)s.habs[n].ext=e.trim();if(t!==undefined){const vieja=s.habs[n].nota;s.habs[n].nota=t.trim();if(t.trim()&&t.trim()!==vieja)reg(s,`Recepción dejó nota en la ${n}: ${t.trim()}`)}});else pintar();
+ if(av)aviso('Guardado. Ya se ve en las tabletas')}
+
+/* ===== Acciones ===== */
+function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;
+ if(k==='estado'){if(v==='salida'){h.aseo='salida';h.prog=h.prog||'pendiente'} if(v==='vacia'&&h.prog!=='hecha'){h.aseo=null;h.prog=null} reg(s,`Recepción puso la ${n} como ${NOMBRE[v]}`)}
+ if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
+ if(k==='cam'&&v!==antes)reg(s,v?`Recepción asignó la ${n} a ${v}${antes?' (antes '+antes+')':''}`:`Recepción le quitó la ${n} a ${antes}`)})}
+function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
+ if(p==='en_curso'){h.ini=hora();reg(s,`${yo.nombre} empezó la ${n}`)}
+ if(p==='hecha'){h.fin=hora();if(h.aseo==='salida')h.estado='vacia';reg(s,`${yo.nombre} terminó la ${n}${h.aseo==='salida'?' · queda lista':''}`)}
+ if(p==='pendiente'){h.ini=h.fin=null;if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} deshizo la ${n}`)}});
+ if(p==='hecha')aviso('Recepción ya lo ve')}
+function enviarNov(){const t=(hoja.txt||'').trim(), n=hoja.n, tipo=hoja.sel;hoja=null;
+ cambiar(s=>{s.novs.push({id:Date.now(),hab:n,tipo,txt:t,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} avisó en la ${n}: ${tipo}${t?' · '+t:''}`)});aviso('Enviado a recepción')}
+function resolver(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();reg(s,`${yo.nombre} resolvió ${x.tipo} en la ${x.hab}`)})}
+function ponerRecep(){const v=prompt('Nombre de quien está en recepción:',S.recep);if(v!==null)cambiar(s=>s.recep=v.trim())}
+function editarCamareras(){const v=prompt('Nombres de las camareras, separados por coma:',S.camareras.join(', '));if(v)cambiar(s=>s.camareras=v.split(',').map(x=>x.trim()).filter(Boolean))}
+async function nuevoDia(){if(!confirm('¿Empezar un día nuevo?\n\nEl día actual queda guardado en "Días anteriores". Se limpian los aseos y las asignaciones. Las habitaciones conservan su estado (ocupada, vacía…).'))return;
+ const nh={};Object.entries(S.habs).forEach(([n,h])=>{const e=(h.estado==='salida'&&h.prog==='hecha')?'vacia':h.estado;nh[n]={...BASE,estado:e,airbnb:h.airbnb,aseo:e==='salida'?'salida':null,prog:e==='salida'?'pendiente':null}});
+ pendientes++;try{await rpc('b79r_nuevo_dia',{p_fecha:hoy(),p_habs:nh});aviso('Día nuevo listo')}catch(e){aviso('No se pudo: revisa el internet')}pendientes--;traer(true)}
+pintar();traer(true);
+</script></body></html>
