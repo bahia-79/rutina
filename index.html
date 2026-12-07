@@ -129,8 +129,10 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:''};
+if(/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo=(location.hash.match(/c=(\d+)/)||[])[1]||localStorage.getItem('b79r_codigo')||'';
-if(location.hash.includes('c=')){localStorage.setItem('b79r_codigo',codigo);history.replaceState(null,'',location.pathname)}
+if(location.hash.includes('c='))localStorage.setItem('b79r_codigo',codigo);
+if(location.hash)history.replaceState(null,'',location.pathname);
 let S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('Error '+r.status))}
@@ -169,7 +171,7 @@ setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
 
 /* ===== Vista ===== */
-let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab='repartir', hoja=null, rep={cam:null,aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':'repartir', hoja=null, rep={cam:null,aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
 function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
