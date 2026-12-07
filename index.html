@@ -133,7 +133,7 @@ const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'
 if(/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(location.hash)history.replaceState(null,'',location.pathname);
-let S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
+let version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('Error '+r.status))}
  const x=await r.text();return x?JSON.parse(x):null}
@@ -141,7 +141,8 @@ function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d
  return {fecha:d.fecha,recep:d.recep||'',camareras:d.camareras||[],habs:h,novs:d.novs||[],historial:d.historial||[]}}
 async function traer(forzar){if(!codigo)return;
  if(!forzar&&(pendientes>0||Date.now()-ultimoEnvio<1500))return;
- try{const d=await rpc('b79r_estado',{});if(pendientes>0)return;
+ try{if(!forzar&&S){const v=await rpc('b79r_version',{});if(v===version){if(!enLinea){enLinea=true;pintar()}return}version=v}
+  const d=await rpc('b79r_estado',{});if(pendientes>0)return;
   const antes=S, hu=JSON.stringify(d);enLinea=true;errCodigo='';
   if(hu!==huella||!S){huella=hu;S=armar(d);if(yo&&yo.rol==='cam'&&!S.camareras.includes(yo.nombre)){yo=null;localStorage.removeItem('b79r_yo')}if(antes)avisarCambios(antes,S);pintar()}else if($('.sinred'))pintar()}
  catch(e){if(/incorrecto/i.test(e.message)){errCodigo='Ese código no es. Pídelo en recepción.';codigo='';localStorage.removeItem('b79r_codigo');S=null;pintar()}
