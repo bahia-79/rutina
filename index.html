@@ -103,6 +103,8 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;bo
 .fila{display:flex;gap:8px}.fila input{font-size:24px;font-weight:800;flex:1;min-width:0}
 .fi.grande{font-size:19px;padding:8px 13px}.fi.falto{outline:2px dashed #c0262b}.fi small{font-weight:600;font-size:10.5px;opacity:.8}
 .bt.apag{opacity:.45}
+.bt.rojo{background:#fde3e3;color:#b3261e}
+.ayuda{font-size:13.5px;color:var(--gris);margin:-4px 0 10px}
 .expl{background:var(--retf);color:#4b2a94;border-radius:11px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:600}
 button.fi{cursor:pointer}
 </style></head><body>
@@ -129,7 +131,7 @@ const SB='https://ljuitaosizozpqwqwbhp.supabase.co', LLAVE='eyJhbGciOiJIUzI1NiIs
 const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
-const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:''};
+const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null};
 if(/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(location.hash)history.replaceState(null,'',location.pathname);
@@ -221,7 +223,7 @@ function repartir(){const c=rep.cam;
  <div class="fichas" style="margin-top:12px;min-height:38px">${rep.lista.map(n=>`<button class="fi grande ${rep.aseo}" onclick="rep.lista=rep.lista.filter(x=>x!=='${n}');pintar()">${n} ✕</button>`).join('')||'<span style="color:var(--gris);font-size:14px">Escribe un número y toca Agregar (o espacio). Puedes poner varios.</span>'}</div>
  <div class="bts"><button class="bt ${c&&rep.lista.length?'':'apag'}" onclick="enviarRep()">${c?(rep.lista.length?`Enviar ${rep.lista.length} a ${esc(c)}`:`Enviar a ${esc(c)}`):'Elige una camarera arriba'}</button></div></div>
  <h2>Reparto de hoy</h2><div class="nums">${['salida','limpieza','retoque'].map(k=>{const x=Object.values(S.habs).filter(h=>h.aseo===k);return `<div class="num"><b style="color:var(--${k==='salida'?'sal':k==='limpieza'?'lim':'ret'})">${x.filter(h=>h.prog==='hecha').length}/${x.length}</b><span>${k==='salida'?'Check outs':k==='limpieza'?'Limpiezas':'Retoques'}</span></div>`}).join('')}</div>
- <h2>Lo que tiene cada camarera ahora</h2><div class="cams">${S.camareras.map(x=>tarjetaCam(x,true)).join('')}</div>
+ <h2>Lo que tiene cada camarera ahora</h2><p class="ayuda">¿Te equivocaste? Toca el número para pasarlo a otra camarera o quitar la orden.</p><div class="cams">${S.camareras.map(x=>tarjetaCam(x,true)).join('')}</div>
  <div class="pie"><span>Recepcionista: <button class="lk" onclick="ponerRecep()">${esc(S.recep)||'poner nombre'}</button></span><button class="lk" onclick="editarCamareras()">Cambiar nombres de camareras</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button></div>`}
 function escribeRep(el){rep.txt=el.value;if(/\D/.test(el.value)){agregarRep()}}
 function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
@@ -230,7 +232,7 @@ function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
 function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cam)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
  const l=[...rep.lista], c=rep.cam, a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
  cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(h.cam&&h.cam!==c&&h.aseo)mov.push(`${n} (antes ${h.cam})`);
-  Object.assign(h,{cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
+  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
   reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
  aviso(`Enviado a la tableta de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
@@ -295,7 +297,7 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
  <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
  <h3>Nota para la camarera</h3><textarea id="nota" rows="2" placeholder="Ej.: cambiar las pilas de los controles" oninput="hoja.nota=this.value">${esc(hoja.nota??h.nota)}</textarea>
- <div class="bts"><button class="bt" onclick="cerrarHoja(true)">Listo</button></div></div></div>`}
+ <div class="bts">${h.aseo?`<button class="bt rojo" onclick="quitar('${n}')">Quitar esta orden</button>`:''}<button class="bt" onclick="cerrarHoja(true)">Listo</button></div></div></div>`}
 function cerrarHoja(av){const n=hoja.n, e=hoja.ext, t=hoja.nota, h=S.habs[n];hoja=null;
  if((e!==undefined&&e!==h.ext)||(t!==undefined&&t!==h.nota))cambiar(s=>{if(e!==undefined)s.habs[n].ext=e.trim();if(t!==undefined){const vieja=s.habs[n].nota;s.habs[n].nota=t.trim();if(t.trim()&&t.trim()!==vieja)reg(s,`Recepción dejó nota en la ${n}: ${t.trim()}`)}});else pintar();
  if(av)aviso('Guardado. Ya se ve en las tabletas')}
@@ -305,6 +307,8 @@ function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;
  if(k==='estado'){if(v==='salida'){h.aseo='salida';h.prog=h.prog||'pendiente'} if(v==='vacia'&&h.prog!=='hecha'){h.aseo=null;h.prog=null} reg(s,`Recepción puso la ${n} como ${NOMBRE[v]}`)}
  if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
  if(k==='cam'&&v!==antes)reg(s,v?`Recepción asignó la ${n} a ${v}${antes?' (antes '+antes+')':''}`:`Recepción le quitó la ${n} a ${antes}`)})}
+function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=h.cam, a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false});
+ reg(s,`Recepción quitó la orden de la ${n}${c?' (la tenía '+c+', '+NOMBRE[a]+')':''}`)});aviso('Orden quitada. Ya no le sale a la camarera',3000)}
 function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
  if(p==='en_curso'){h.ini=hora();reg(s,`${yo.nombre} empezó la ${n}`)}
  if(p==='hecha'){h.fin=hora();if(h.aseo==='salida')h.estado='vacia';reg(s,`${yo.nombre} terminó la ${n}${h.aseo==='salida'?' · queda lista':''}`)}
