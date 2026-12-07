@@ -15,10 +15,10 @@ header{background:linear-gradient(160deg,var(--azul),var(--noche));color:#fff;pa
 .marca{font-family:Fraunces,serif;font-size:21px;font-weight:600;letter-spacing:.01em}
 .marca small{display:block;font-family:Figtree;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin-top:2px}
 .quien{font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:9px 14px;border-radius:99px;font-weight:600}
-.tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tabs button{flex:none;padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
 .tabs button.on{background:var(--oro);color:var(--noche)}
-.tabs button.naranja{background:#F28A1E;color:#fff}.tabs button.naranja.on{background:#fff;color:#c96a00;box-shadow:inset 0 0 0 2.5px #F28A1E}
+.tabs button.naranja{background:#E02B2B;color:#fff}.tabs button.naranja.on{background:#fff;color:#c01f1f;box-shadow:inset 0 0 0 2.5px #E02B2B}
 .tabs b{background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
 main{max-width:1100px;margin:0 auto;padding:16px 14px}
 h2{font-family:Fraunces,serif;font-size:19px;font-weight:600;margin:20px 0 10px}
@@ -298,7 +298,7 @@ function novedades(){const l=[...S.novs].reverse(), puede=yo.rol!=='cam';
 async function cargarBuzon(){try{buzon=await rpc('b79r_buzon',{})}catch(e){buzon=buzon||[]}pintar()}
 function verBuzon(){return `<h2>Novedades de recepción</h2><p class="ayuda">Escribe aquí cualquier novedad, problema o cosa que te gustaría que el sistema hiciera. Queda guardado con fecha y hora para revisarlo y mejorarlo.</p>
  <div class="caja"><textarea id="buzontxt" rows="3" placeholder="Ej.: necesito poder marcar una habitación como bloqueada por mantenimiento" oninput="buzonTxt=this.value">${esc(buzonTxt)}</textarea>
- <div class="bts"><button class="bt" style="background:#F28A1E" onclick="guardarBuzon()">Guardar novedad</button></div></div>
+ <div class="bts"><button class="bt" style="background:#E02B2B" onclick="guardarBuzon()">Guardar novedad</button></div></div>
  <h2>Historial</h2>${!buzon?'<div class="vacio">Cargando…</div>':buzon.map(x=>`<div class="nov"><div class="d">${esc(x.texto)}<small>${fechaLarga(x.fecha)} · ${esc(x.hora||'')} · ${esc(x.quien||'Recepción')}</small></div></div>`).join('')||'<div class="vacio">Todavía no hay novedades guardadas.</div>'}`}
 async function guardarBuzon(){const tx=buzonTxt.trim();if(!tx)return aviso('Escribe la novedad primero');
  try{await rpc('b79r_buzon_add',{p_hora:hora(),p_quien:S.recep||'Recepción',p_texto:tx});buzonTxt='';aviso('Novedad guardada',2500);await cargarBuzon()}catch(e){aviso('No se guardó: revisa el internet',3000)}}
