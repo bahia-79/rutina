@@ -55,7 +55,10 @@ h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris
 .hab.vacia{background:var(--vacf);color:#8f1f58}.hab.ocupada{background:var(--ocuf);color:#1f4a86}
 .hab.retoque{background:var(--retf);color:#4b2a94}.hab.toallas{background:var(--toaf);color:#0a5d65}.hab.salida{background:var(--salf);color:#9a4d00}.hab.limpieza{background:var(--limf);color:#17642f}.hab.noclear{background:var(--nof);color:#50555c}
 .hab.en_curso{border-color:var(--oro)}
-.hab.hecha:after{content:"✓";position:absolute;top:5px;right:8px;font-weight:800;color:var(--ok)}
+.hab.hecha:after{content:"✓";position:absolute;top:5px;right:8px;font-weight:800;color:var(--ok)}.hab.hecha.revok:after{content:"✓✓"}
+.fi.devuelta{outline:2.5px solid #c0262b}
+.dev{background:#fde3e3;color:#8f1d17;border-radius:11px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:700}
+.bt.rojo2{background:#c0262b;color:#fff}
 .hab .pt{display:flex;gap:3px;justify-content:center;min-height:15px;margin-bottom:2px}
 .pt i{font-style:normal;font-size:9.5px;font-weight:800;padding:1.5px 5px;border-radius:6px;background:var(--noche);color:#fff}
 .pt i.av{background:#e5484d}
@@ -132,7 +135,8 @@ const SB='https://ljuitaosizozpqwqwbhp.supabase.co', LLAVE='eyJhbGciOiJIUzI1NiIs
 const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
-const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null};
+const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:''};
+if(/supervis/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'sup',nombre:'Supervisora'}));
 if(/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(location.hash)history.replaceState(null,'',location.pathname);
@@ -170,15 +174,16 @@ function avisarCambios(a,b){if(!yo||yo.rol!=='cam')return;
  const x=mias(a), y=mias(b), nuevas=y.filter(n=>!x.includes(n)), quit=x.filter(n=>!y.includes(n));
  if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar()}
  else if(quit.length){aviso('Recepción te quitó: '+quit.join(', '),4500);sonar()}
+ else if(y.some(n=>b.habs[n].dev&&a.habs[n].dev!==b.habs[n].dev)){aviso('La supervisora te devolvió: '+y.filter(n=>b.habs[n].dev&&a.habs[n].dev!==b.habs[n].dev).join(', '),5000);sonar()}
  else if(y.some(n=>a.habs[n].nota!==b.habs[n].nota||a.habs[n].aseo!==b.habs[n].aseo||a.habs[n].ingreso!==b.habs[n].ingreso)){aviso('Recepción cambió algo en tu lista',4500);sonar()}}
 let audio;function sonar(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.12)});navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
 
 /* ===== Vista ===== */
-let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null'), tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':yo&&yo.rol==='sup'?'revisar':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null;
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
+function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':r==='sup'?'revisar':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
 function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
 function aviso(t,ms){document.querySelectorAll('.aviso').forEach(x=>x.remove());const d=document.createElement('div');d.className='aviso';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms||2000)}
 const clase=h=>(h.aseo&&h.estado!=='noclear'?h.aseo:h.estado);
@@ -192,7 +197,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh">Conectando…</div>';
  else if(!yo)h=inicio();
- else{const v={repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
+ else{const v={revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+v[tab]()+'</main>'+(hoja?verHoja():'')}
  $('#app').innerHTML=h;
  if(sh&&$('.hoja'))$('.hoja').scrollTop=sh;
  if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(pos,pos)}catch(e){}}
@@ -205,13 +210,14 @@ function ponerCodigo(){const v=$('#cod').value.replace(/\D/g,'');if(!v)return;co
 function inicio(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina diaria · ¿Quién eres?</p>
  <button class="rol" onclick="entrar('recep','Recepción')">Recepción<small>Reparte las habitaciones y ve el avance en vivo</small></button>
  ${S.camareras.map(c=>`<button class="rol" onclick="entrar('cam','${esc(c)}')">${esc(c)}<small>${tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length} habitaciones por hacer</small></button>`).join('')}
+ <button class="rol" onclick="entrar('sup','Supervisora')">Supervisora<small>Revisa las habitaciones terminadas: las aprueba o las devuelve · ${porRevisar().length} por revisar</small></button>
  <button class="rol" onclick="entrar('mant','Mantenimiento')">Mantenimiento<small>Lámparas, retoques e intervenciones</small></button></div>`}
 function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
- const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Novedades'],['dias','Días anteriores']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Novedades']]:[['nov','Novedades'],['todas','Todas']];
+ const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Novedades'],['dias','Días anteriores']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Novedades']]:yo.rol==='sup'?[['revisar','Por revisar'],['equipo','Avance'],['todas','Todas'],['nov','Novedades']]:[['nov','Novedades'],['todas','Todas']];
  if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
  return `<header><div class="h1"><div class="marca">Bahía 79<small>Rutina diaria · ${fechaLarga(S.fecha)}</small></div>
  <button class="quien" onclick="salir()">${esc(yo.nombre)} · Cambiar</button></div>
- <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();pintar()">${t}${k==='nov'&&p?`<b>${p}</b>`:''}</button>`).join('')}</div></header>
+ <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();pintar()">${t}${k==='nov'&&p?`<b>${p}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
  ${enLinea?'':'<div class="sinred">Sin conexión. Revisa el internet; lo que marques ahora puede no guardarse.</div>'}
  ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
 
@@ -237,12 +243,12 @@ function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
 function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cams.length)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
  const l=[...rep.lista], cs=[...rep.cams], c=cs.join(' + '), a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
  cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(camsDe(h).length&&camTxt(h)!==c&&h.aseo)mov.push(`${n} (antes ${camTxt(h)})`);
-  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='retoque'?'vacia':'ocupada'});if(ing)h.ingreso=true});
+  Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='retoque'?'vacia':'ocupada'});if(ing)h.ingreso=true});
   reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
  aviso(`Enviado a ${cs.length>1?'las tabletas':'la tableta'} de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam"><div class="n"><span>${esc(c)}</span><span>${ok}/${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?' •':''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
+ <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?' ✓✓':''}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?' •':''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
 
 function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.estado===e).length;
  const pend=H.filter(h=>h.aseo&&h.prog!=='hecha').length, hechas=H.filter(h=>h.aseo&&h.prog==='hecha').length;
@@ -255,12 +261,12 @@ function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.esta
  <h2>${soloVer?'Todas las habitaciones':'Toca una habitación para cambiarla'}</h2>
  <div class="ley"><span><i style="background:var(--sal)"></i>Salida</span><span><i style="background:var(--lim)"></i>Limpieza</span><span><i style="background:var(--ret)"></i>Retoque</span><span><i style="background:var(--toa)"></i>Toallas y basura</span><span><i style="background:var(--ocu)"></i>Ocupada</span><span><i style="background:var(--vac)"></i>Vacía</span><span><i style="background:var(--no)"></i>No clear</span></div>
  ${TIPOS.map(([t,hs])=>`<div class="tipo"><h3>${t}</h3><div class="habs">${hs.map(n=>{const h=S.habs[n];
- return `<button class="hab ${clase(h)} ${h.aseo?h.prog:''}" ${soloVer?'':`onclick="abrir('${n}')"`}>
+ return `<button class="hab ${clase(h)} ${h.aseo?h.prog:''} ${h.rev==='ok'?'revok':''}" ${soloVer?'':`onclick="abrir('${n}')"`}>
  <div class="pt">${h.ingreso?'<i class="av">Ingreso</i>':''}${h.airbnb?'<i>Airbnb</i>':''}</div>
  <div class="x">${n}</div><div class="e">${NOMBRE[clase(h)]}</div><div class="c">${h.aseo?(camsDe(h).length?esc(camTxt(h).replace(/Camarera /g,'C')):'Sin asignar'):(h.ext?'Ext. '+esc(h.ext):'&nbsp;')}</div></button>`}).join('')}</div></div>`).join('')}`}
 
 function equipo(){const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!camsDe(h).length);
- return `<h2>Avance de cada camarera</h2><div class="cams">${S.camareras.map(c=>tarjetaCam(c,true)).join('')}</div>
+ return `<h2>Avance de cada camarera</h2><div class="cams">${S.camareras.map(c=>tarjetaCam(c,yo.rol==='recep')).join('')}</div>
  ${sin.length?`<h2>Sin asignar</h2><div class="caja"><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}</button>`).join('')}</div></div>`:''}
  <h2>Movimientos de hoy</h2><div class="caja" style="font-size:14.5px;line-height:1.9">${S.historial.slice(-40).reverse().map(x=>`<div><b>${esc(x.h)}</b> · ${esc(x.t)}</div>`).join('')||'<span style="color:var(--gris)">Aún no hay movimientos hoy.</span>'}</div>`}
 
@@ -270,10 +276,20 @@ function mias(){const t=tareasDe(yo.nombre).sort((a,b)=>orden[a[1].prog]-orden[b
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
  ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
  ${camsDe(h).length>1?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).join(' y '))}</span>`:''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
- ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
+ ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.dev&&h.prog!=='hecha'?`<div class="dev">La supervisora la devolvió: ${esc(h.dev)}</div>`:''}${h.rev==='ok'?'<div class="expl" style="background:var(--limf);color:#17642f">Revisada y aprobada por la supervisora</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')}`}
 
+const porRevisar=()=>Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.prog==='hecha'&&h.rev!=='ok');
+function revisar(){const l=porRevisar(), ya=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.rev==='ok'), dev=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.dev&&h.prog!=='hecha');
+ return `<h2>Terminadas, por revisar</h2>${l.map(([n,h])=>`<div class="tarea ${h.aseo}"><div class="f"><div class="x">${n}</div><div class="d"><b>${NOMBRE[h.aseo]} · ${esc(camTxt(h)||'Sin camarera')}</b><span>${TIPO_DE[n]} · Terminó ${esc(h.fin||'')}</span>${h.ingreso?'<span class="et pri">Llega huésped hoy</span>':''}</div></div>
+ ${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
+ <div class="bts"><button class="bt verde" onclick="aprobar('${n}')">Aprobar</button><button class="bt rojo2" onclick="hoja={tipo:'dev',n:'${n}'};pintar()">Devolver</button><button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')||'<div class="vacio">No hay habitaciones por revisar.<br>Aparecen aquí solas cuando una camarera toca "Terminé".</div>'}
+ ${dev.length?`<h2>Devueltas, esperando a la camarera</h2><div class="caja"><div class="fichas">${dev.map(([n,h])=>`<span class="fi ${h.aseo} devuelta" title="${esc(h.dev)}">${n} <small>${esc(camTxt(h).replace(/Camarera /g,'C'))}</small></span>`).join('')}</div></div>`:''}
+ ${ya.length?`<h2>Aprobadas hoy</h2><div class="caja"><div class="fichas">${ya.map(([n,h])=>`<span class="fi ${h.aseo}">${n} ✓✓ <small>${esc(h.revHora||'')}</small></span>`).join('')}</div></div>`:''}`}
+function aprobar(n){cambiar(s=>{const h=s.habs[n];h.rev='ok';h.revHora=hora();h.dev='';reg(s,`${yo.nombre} aprobó la ${n} (${camTxt(h)||'sin camarera'})`)});aviso('Aprobada')}
+function devolver(){const n=hoja.n, m=(hoja.txt||'').trim();if(!m)return aviso('Escribe qué le falta');hoja=null;
+ cambiar(s=>{const h=s.habs[n];Object.assign(h,{prog:'pendiente',ini:null,fin:null,rev:null,revHora:null,dev:m});if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} devolvió la ${n} a ${camTxt(h)||'sin camarera'}: ${m}`)});aviso('Devuelta. Ya le suena a la camarera',3000)}
 function novedades(){const l=[...S.novs].reverse(), puede=yo.rol!=='cam';
  return `<h2>Novedades y mantenimiento</h2>${l.map(n=>`<div class="nov ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b>${n.txt?' · '+esc(n.txt):''}<small>${esc(n.quien)} · ${esc(n.hora)}${n.ok?' · Resuelto '+esc(n.ok):''}</small></div>
  ${puede&&!n.ok?`<button class="bt verde" style="flex:none;padding:11px 14px;font-size:14px" onclick="resolver(${n.id})">Resuelto</button>`:''}</div>`).join('')||'<div class="vacio">Sin novedades por ahora.</div>'}`}
@@ -286,9 +302,12 @@ function verDias(){if(!dias)return '<div class="vacio">Cargando…</div>';if(!di
  <details style="margin-top:12px"><summary style="font-weight:700;color:var(--azul);font-size:14px">Ver movimientos</summary><div style="font-size:13.5px;line-height:1.8;margin-top:6px">${(x.historial||[]).map(m=>`<div><b>${esc(m.h)}</b> · ${esc(m.t)}</div>`).join('')||'Sin movimientos.'}</div></details></div>`}).join('')}
 
 /* ===== Hoja de una habitación (recepción) ===== */
-function abrir(n){hoja={tipo:'hab',n};pintar()}
+function abrir(n){if(yo.rol!=='recep')return;hoja={tipo:'hab',n};pintar()}
 function reportar(n){hoja={tipo:'nov',n,sel:NOVS[0]};pintar()}
 function verHoja(){const n=hoja.n,h=S.habs[n];
+ if(hoja.tipo==='dev')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b>${n}</b><span>Devolver a ${esc(camTxt(h))}</span></div><button class="cerrar" onclick="hoja=null;pintar()">✕</button></div>
+ <h3>¿Qué le falta?</h3><textarea id="devtxt" rows="2" placeholder="Ej.: falta limpiar el espejo del baño" oninput="hoja.txt=this.value">${esc(hoja.txt||'')}</textarea>
+ <div class="bts"><button class="bt rojo2" onclick="devolver()">Devolver a la camarera</button></div></div></div>`;
  if(hoja.tipo==='nov')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b>${n}</b><span>¿Qué pasa en esta habitación?</span></div><button class="cerrar" onclick="hoja=null;pintar()">✕</button></div>
  <h3>Tipo</h3><div class="ops">${NOVS.map(t=>`<button class="op ${hoja.sel===t?'on':''}" onclick="hoja.sel='${t}';pintar()">${t}</button>`).join('')}</div>
  <h3>Detalle</h3><textarea id="novtxt" rows="2" placeholder="Ej.: no prende la lámpara de la mesa de noche" oninput="hoja.txt=this.value">${esc(hoja.txt||'')}</textarea>
@@ -310,16 +329,16 @@ function cerrarHoja(av){const n=hoja.n, e=hoja.ext, t=hoja.nota, h=S.habs[n];hoj
 /* ===== Acciones ===== */
 function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;
  if(k==='estado'){if(v==='salida'){h.aseo='salida';h.prog=h.prog||'pendiente'} if(v==='vacia'&&h.prog!=='hecha'){h.aseo=null;h.prog=null} reg(s,`Recepción puso la ${n} como ${NOMBRE[v]}`)}
- if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
+ if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;h.rev=h.revHora=null;h.dev='';reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
  if(k==='cam'&&v!==antes)reg(s,v?`Recepción asignó la ${n} a ${v}${antes?' (antes '+antes+')':''}`:`Recepción le quitó la ${n} a ${antes}`)})}
 function alternarCam(n,c){cambiar(s=>{const h=s.habs[n], a=camsDe(h), antes=camTxt(h);const nu=c===null?[]:a.includes(c)?a.filter(x=>x!==c):s.camareras.filter(x=>x===c||a.includes(x));h.cam=unoOVarias(nu);
  reg(s,nu.length?`Recepción dejó la ${n} con ${nu.join(' + ')}${antes?' (antes '+antes+')':''}`:`Recepción dejó la ${n} sin asignar (antes ${antes})`)})}
-function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false});
+function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,rev:null,revHora:null,dev:''});
  reg(s,`Recepción quitó la orden de la ${n}${c?' (la tenía '+c+', '+NOMBRE[a]+')':''}`)});aviso('Orden quitada. Ya no le sale a la camarera',3000)}
 function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
  if(p==='en_curso'){h.ini=hora();reg(s,`${yo.nombre} empezó la ${n}`)}
- if(p==='hecha'){h.fin=hora();if(h.aseo==='salida')h.estado='vacia';reg(s,`${yo.nombre} terminó la ${n}${h.aseo==='salida'?' · queda lista':''}`)}
- if(p==='pendiente'){h.ini=h.fin=null;if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} deshizo la ${n}`)}});
+ if(p==='hecha'){h.fin=hora();h.dev='';if(h.aseo==='salida')h.estado='vacia';reg(s,`${yo.nombre} terminó la ${n}${h.aseo==='salida'?' · queda lista':''}`)}
+ if(p==='pendiente'){h.ini=h.fin=null;h.rev=h.revHora=null;if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} deshizo la ${n}`)}});
  if(p==='hecha')aviso('Recepción ya lo ve')}
 function enviarNov(){const t=(hoja.txt||'').trim(), n=hoja.n, tipo=hoja.sel;hoja=null;
  cambiar(s=>{s.novs.push({id:Date.now(),hab:n,tipo,txt:t,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} avisó en la ${n}: ${tipo}${t?' · '+t:''}`)});aviso('Enviado a recepción')}
