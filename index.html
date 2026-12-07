@@ -103,6 +103,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;bo
 .fila{display:flex;gap:8px}.fila input{font-size:24px;font-weight:800;flex:1;min-width:0}
 .fi.grande{font-size:19px;padding:8px 13px}.fi.falto{outline:2px dashed #c0262b}.fi small{font-weight:600;font-size:10.5px;opacity:.8}
 .bt.apag{opacity:.45}
+.expl{background:var(--retf);color:#4b2a94;border-radius:11px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:600}
 button.fi{cursor:pointer}
 </style></head><body>
 <div id="app"></div>
@@ -211,8 +212,9 @@ function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
 /* ----- Fase 1: recepción escribe los números y los reparte ----- */
 function repartir(){const c=rep.cam;
  return `<h2>1. ¿A quién le vas a mandar habitaciones?</h2><div class="ops">${S.camareras.map(x=>`<button class="op grande ${c===x?'on':''}" onclick="rep.cam='${esc(x)}';pintar();setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),50)">${esc(x)} <small>${tareasDe(x).filter(([n,h])=>h.prog!=='hecha').length}</small></button>`).join('')}</div>
- <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button><button class="op grande retoque ${rep.aseo==='retoque'?'on':''}" onclick="rep.aseo='retoque';pintar()">Retoque</button>
+ <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button><button class="op grande retoque ${rep.aseo==='retoque'?'on':''}" onclick="rep.aseo='retoque';pintar()">Retoque (vacía hace tiempo)</button>
  <button class="op grande ${rep.ingreso?'on':''}" onclick="rep.ingreso=!rep.ingreso;pintar()">Llega huésped hoy</button></div>
+ ${rep.aseo==='retoque'?'<div class="expl" style="margin-top:10px">Retoque: para habitaciones que llevan mucho tiempo vacías y necesitan un repaso antes de entregarlas.</div>':''}
  <h2>3. Escribe los números de las habitaciones</h2>
  <div class="caja"><div class="fila"><input type="text" id="reptxt" inputmode="numeric" autocomplete="off" placeholder="Ej.: 63" value="${esc(rep.txt)}" oninput="escribeRep(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarRep()}"><button class="bt sec" onclick="agregarRep()">Agregar</button></div>
  <div class="fichas" style="margin-top:12px;min-height:38px">${rep.lista.map(n=>`<button class="fi grande ${rep.aseo}" onclick="rep.lista=rep.lista.filter(x=>x!=='${n}');pintar()">${n} ✕</button>`).join('')||'<span style="color:var(--gris);font-size:14px">Escribe un número y toca Agregar (o espacio). Puedes poner varios.</span>'}</div>
@@ -227,7 +229,7 @@ function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
 function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cam)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
  const l=[...rep.lista], c=rep.cam, a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
  cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(h.cam&&h.cam!==c&&h.aseo)mov.push(`${n} (antes ${h.cam})`);
-  Object.assign(h,{cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':h.estado});if(ing)h.ingreso=true});
+  Object.assign(h,{cam:c,aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
   reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
  aviso(`Enviado a la tableta de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
@@ -258,9 +260,9 @@ function mias(){const t=tareasDe(yo.nombre).sort((a,b)=>orden[a[1].prog]-orden[b
  if(!t.length)return '<div class="vacio">Todavía no te han asignado habitaciones.<br>Aparecen aquí solas cuando recepción las mande.<br>No tienes que bajar.</div>';
  const ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
- ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · repaso rápido':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
+ ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
  ${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
- ${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
+ ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')}`}
 
@@ -287,7 +289,7 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  const m=(k,t)=>`<button class="op ${h[k]?'on':''}" onclick="poner('${n}','${k}',${!h[k]})">${t}</button>`;
  return `<div class="fondo" onclick="if(event.target===this)cerrarHoja()"><div class="hoja"><div class="t"><div><b>${n}</b><span>${TIPO_DE[n]}${h.ini?' · Empezó '+esc(h.ini):''}${h.fin?' · Terminó '+esc(h.fin):''}</span></div><button class="cerrar" onclick="cerrarHoja()">✕</button></div>
  <h3>Estado</h3><div class="ops">${o('estado','vacia','Vacía','vacia')}${o('estado','ocupada','Ocupada','ocupada')}${o('estado','salida','Salida hoy','salida')}${o('estado','noclear','No clear','noclear')}</div>
- <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque','retoque')}</div>
+ <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque (vacía hace tiempo)','retoque')}</div>
  <h3>Camarera</h3><div class="ops">${S.camareras.map(c=>o('cam',c,esc(c))).join('')}${o('cam',null,'Sin asignar')}</div>
  <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
  <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
