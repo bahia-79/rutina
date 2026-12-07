@@ -143,7 +143,7 @@ async function traer(forzar){if(!codigo)return;
  if(!forzar&&(pendientes>0||Date.now()-ultimoEnvio<1500))return;
  try{const d=await rpc('b79r_estado',{});if(pendientes>0)return;
   const antes=S, hu=JSON.stringify(d);enLinea=true;errCodigo='';
-  if(hu!==huella||!S){huella=hu;S=armar(d);if(antes)avisarCambios(antes,S);pintar()}else if($('.sinred'))pintar()}
+  if(hu!==huella||!S){huella=hu;S=armar(d);if(yo&&yo.rol==='cam'&&!S.camareras.includes(yo.nombre)){yo=null;localStorage.removeItem('b79r_yo')}if(antes)avisarCambios(antes,S);pintar()}else if($('.sinred'))pintar()}
  catch(e){if(/incorrecto/i.test(e.message)){errCodigo='Ese código no es. Pídelo en recepción.';codigo='';localStorage.removeItem('b79r_codigo');S=null;pintar()}
   else if(enLinea){enLinea=false;pintar()}}}
 /* cambiar: aplica en pantalla al instante y manda a la base solo lo que cambió */
@@ -198,7 +198,7 @@ function pedirCodigo(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina d
 function ponerCodigo(){const v=$('#cod').value.replace(/\D/g,'');if(!v)return;codigo=v;localStorage.setItem('b79r_codigo',v);pintar();traer(true)}
 function inicio(){return `<div class="inicio"><h1>Bahía 79</h1><p>Rutina diaria · ¿Quién eres?</p>
  <button class="rol" onclick="entrar('recep','Recepción')">Recepción<small>Reparte las habitaciones y ve el avance en vivo</small></button>
- ${S.camareras.map(c=>`<button class="rol" onclick="entrar('cam','${esc(c)}')">${esc(c)}<small>Camarera · ${tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length} habitaciones por hacer</small></button>`).join('')}
+ ${S.camareras.map(c=>`<button class="rol" onclick="entrar('cam','${esc(c)}')">${esc(c)}<small>${tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length} habitaciones por hacer</small></button>`).join('')}
  <button class="rol" onclick="entrar('mant','Mantenimiento')">Mantenimiento<small>Lámparas, retoques e intervenciones</small></button></div>`}
 function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
  const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['equipo','Avance'],['nov','Novedades'],['dias','Días anteriores']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['todas','Todas'],['nov','Novedades']]:[['nov','Novedades'],['todas','Todas']];
