@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
 :root{--azul:#1F3A5F;--noche:#0E2138;--oro:#C8A24B;--crema:#F4EFE2;--papel:#fffdf8;--tinta:#16263b;--gris:#6d7887;
---sal:#F28A1E;--salf:#FFE9D0;--lim:#2E9E57;--limf:#DDF3E3;--vac:#D9488F;--vacf:#FCE1EF;--ocu:#3D6FB3;--ocuf:#DFEAF8;--ret:#7B4FC9;--retf:#EBE3FA;--no:#7a7f87;--nof:#ECEDEF;--ok:#1d7a44}
+--sal:#F28A1E;--salf:#FFE9D0;--lim:#2E9E57;--limf:#DDF3E3;--vac:#D9488F;--vacf:#FCE1EF;--ocu:#3D6FB3;--ocuf:#DFEAF8;--ret:#7B4FC9;--retf:#EBE3FA;--toa:#0E8F9A;--toaf:#D8F1F3;--no:#7a7f87;--nof:#ECEDEF;--ok:#1d7a44}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Figtree,system-ui,sans-serif;background:var(--crema);color:var(--tinta);min-height:100vh;padding-bottom:40px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -41,7 +41,7 @@ h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris
 .barra i{display:block;height:100%;background:var(--lim);border-radius:9px;transition:width .5s}
 .fichas{display:flex;flex-wrap:wrap;gap:5px}
 .fi{font-weight:800;font-size:14px;padding:5px 9px;border-radius:9px;min-width:36px;text-align:center}
-.fi.retoque{background:var(--retf);color:#4b2a94}.fi.salida{background:var(--salf);color:#9a4d00}.fi.limpieza{background:var(--limf);color:#17642f}
+.fi.retoque{background:var(--retf);color:#4b2a94}.fi.toallas{background:var(--toaf);color:#0a5d65}.fi.salida{background:var(--salf);color:#9a4d00}.fi.limpieza{background:var(--limf);color:#17642f}
 .fi.en_curso{outline:2.5px solid var(--oro);animation:late 1.4s infinite}
 .fi.hecha{text-decoration:line-through;opacity:.45}
 @keyframes late{50%{outline-color:transparent}}
@@ -53,7 +53,7 @@ h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris
 .hab .e{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
 .hab .c{font-size:11.5px;font-weight:600;color:var(--gris);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hab.vacia{background:var(--vacf);color:#8f1f58}.hab.ocupada{background:var(--ocuf);color:#1f4a86}
-.hab.retoque{background:var(--retf);color:#4b2a94}.hab.salida{background:var(--salf);color:#9a4d00}.hab.limpieza{background:var(--limf);color:#17642f}.hab.noclear{background:var(--nof);color:#50555c}
+.hab.retoque{background:var(--retf);color:#4b2a94}.hab.toallas{background:var(--toaf);color:#0a5d65}.hab.salida{background:var(--salf);color:#9a4d00}.hab.limpieza{background:var(--limf);color:#17642f}.hab.noclear{background:var(--nof);color:#50555c}
 .hab.en_curso{border-color:var(--oro)}
 .hab.hecha:after{content:"✓";position:absolute;top:5px;right:8px;font-weight:800;color:var(--ok)}
 .hab .pt{display:flex;gap:3px;justify-content:center;min-height:15px;margin-bottom:2px}
@@ -63,7 +63,7 @@ h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris
 .ley i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 /* camarera */
 .tarea{background:var(--papel);border:1px solid #e8dfcc;border-left:9px solid var(--lim);border-radius:18px;padding:14px 16px;margin-bottom:10px}
-.tarea.salida{border-left-color:var(--sal)}.tarea.retoque{border-left-color:var(--ret)}
+.tarea.salida{border-left-color:var(--sal)}.tarea.retoque{border-left-color:var(--ret)}.tarea.toallas{border-left-color:var(--toa)}
 .tarea.hecha{opacity:.55}
 .tarea .f{display:flex;align-items:center;gap:14px}
 .tarea .x{font-size:44px;font-weight:800;line-height:1;min-width:66px}
@@ -92,7 +92,7 @@ h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris
 .ops{display:flex;flex-wrap:wrap;gap:7px}
 .op{padding:12px 15px;border-radius:13px;background:#ece4d2;font-weight:700;font-size:15px}
 .op.on{background:var(--azul);color:#fff}
-.op.on.retoque{background:var(--ret)}.op.on.vacia{background:var(--vac)}.op.on.salida{background:var(--sal)}.op.on.limpieza{background:var(--lim)}.op.on.ocupada{background:var(--ocu)}.op.on.noclear{background:var(--no)}
+.op.on.retoque{background:var(--ret)}.op.on.toallas{background:var(--toa)}.op.on.vacia{background:var(--vac)}.op.on.salida{background:var(--sal)}.op.on.limpieza{background:var(--lim)}.op.on.ocupada{background:var(--ocu)}.op.on.noclear{background:var(--no)}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:13px;border:1.5px solid #dcd2bd;background:#fff;resize:none}
 .pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--gris)}
 .lk{font-weight:700;color:var(--azul);text-decoration:underline;font-size:13.5px;padding:8px 0}
@@ -105,6 +105,7 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px;bo
 .bt.apag{opacity:.45}
 .bt.rojo{background:#fde3e3;color:#b3261e}
 .ayuda{font-size:13.5px;color:var(--gris);margin:-4px 0 10px}
+.expl.toa{background:var(--toaf);color:#0a5d65}
 .expl{background:var(--retf);color:#4b2a94;border-radius:11px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:600}
 button.fi{cursor:pointer}
 </style></head><body>
@@ -122,7 +123,7 @@ const TIPOS=[
  ['Múltiple',['01','02','03','04','05','06','07','08']],
  ['Privadas',['28','29']]];
 const TIPO_DE={};TIPOS.forEach(([t,hs])=>hs.forEach(h=>TIPO_DE[h]=t));
-const NOMBRE={vacia:'Vacía',ocupada:'Ocupada',salida:'Salida',limpieza:'Limpieza',retoque:'Retoque',noclear:'No clear'};
+const NOMBRE={vacia:'Vacía',ocupada:'Ocupada',salida:'Salida',limpieza:'Limpieza',retoque:'Retoque',toallas:'Toallas y basura',noclear:'No clear'};
 const NOVS=['Lámpara','Retoque','Intervención','Falta algo','Otro'];
 const CLAVE='b79_rutina_v1';
 
@@ -183,7 +184,7 @@ function aviso(t,ms){document.querySelectorAll('.aviso').forEach(x=>x.remove());
 const clase=h=>(h.aseo&&h.estado!=='noclear'?h.aseo:h.estado);
 const camsDe=h=>Array.isArray(h.cam)?h.cam:(h.cam?[h.cam]:[]), camTxt=h=>camsDe(h).join(' + '), unoOVarias=a=>a.length===0?null:a.length===1?a[0]:a;
 const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>camsDe(h).includes(c)&&h.aseo);
-const orden={en_curso:0,pendiente:1,hecha:2}, PESO={salida:0,limpieza:1,retoque:2};
+const orden={en_curso:0,pendiente:1,hecha:2}, PESO={salida:0,toallas:1,limpieza:2,retoque:3};
 const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
 
 function pintar(){
@@ -217,14 +218,15 @@ function cabecera(){const p=S.novs.filter(n=>!n.ok).length, r=yo.rol==='recep';
 /* ----- Fase 1: recepción escribe los números y los reparte ----- */
 function repartir(){rep.cams=rep.cams.filter(x=>S.camareras.includes(x));const c=rep.cams.join(' + ');
  return `<h2>1. ¿A quién le vas a mandar habitaciones?</h2><p class="ayuda">Puedes elegir dos o tres si van a trabajar juntas en la misma habitación.</p><div class="ops">${S.camareras.map(x=>`<button class="op grande ${rep.cams.includes(x)?'on':''}" onclick="alternarRep('${esc(x)}')">${esc(x)} <small>${tareasDe(x).filter(([n,h])=>h.prog!=='hecha').length}</small></button>`).join('')}</div>
- <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button><button class="op grande retoque ${rep.aseo==='retoque'?'on':''}" onclick="rep.aseo='retoque';pintar()">Retoque (vacía hace tiempo)</button>
+ <h2>2. ¿Qué tipo de aseo?</h2><div class="ops"><button class="op grande salida ${rep.aseo==='salida'?'on':''}" onclick="rep.aseo='salida';pintar()">Salida (check out)</button><button class="op grande limpieza ${rep.aseo==='limpieza'?'on':''}" onclick="rep.aseo='limpieza';pintar()">Limpieza (ocupada)</button><button class="op grande retoque ${rep.aseo==='retoque'?'on':''}" onclick="rep.aseo='retoque';pintar()">Retoque (vacía hace tiempo)</button><button class="op grande toallas ${rep.aseo==='toallas'?'on':''}" onclick="rep.aseo='toallas';pintar()">Toallas y basura</button>
  <button class="op grande ${rep.ingreso?'on':''}" onclick="rep.ingreso=!rep.ingreso;pintar()">Llega huésped hoy</button></div>
  ${rep.aseo==='retoque'?'<div class="expl" style="margin-top:10px">Retoque: para habitaciones que llevan mucho tiempo vacías y necesitan un repaso antes de entregarlas.</div>':''}
+ ${rep.aseo==='toallas'?'<div class="expl toa" style="margin-top:10px">Toallas y basura: el huésped solo pidió cambio de toallas y que saquen la basura. No es limpieza completa.</div>':''}
  <h2>3. Escribe los números de las habitaciones</h2>
  <div class="caja"><div class="fila"><input type="text" id="reptxt" inputmode="numeric" autocomplete="off" placeholder="Ej.: 63" value="${esc(rep.txt)}" oninput="escribeRep(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarRep()}"><button class="bt sec" onclick="agregarRep()">Agregar</button></div>
  <div class="fichas" style="margin-top:12px;min-height:38px">${rep.lista.map(n=>`<button class="fi grande ${rep.aseo}" onclick="rep.lista=rep.lista.filter(x=>x!=='${n}');pintar()">${n} ✕</button>`).join('')||'<span style="color:var(--gris);font-size:14px">Escribe un número y toca Agregar (o espacio). Puedes poner varios.</span>'}</div>
  <div class="bts"><button class="bt ${c&&rep.lista.length?'':'apag'}" onclick="enviarRep()">${c?(rep.lista.length?`Enviar ${rep.lista.length} a ${esc(c)}`:`Enviar a ${esc(c)}`):'Elige una camarera arriba'}</button></div></div>
- <h2>Reparto de hoy</h2><div class="nums">${['salida','limpieza','retoque'].map(k=>{const x=Object.values(S.habs).filter(h=>h.aseo===k);return `<div class="num"><b style="color:var(--${k==='salida'?'sal':k==='limpieza'?'lim':'ret'})">${x.filter(h=>h.prog==='hecha').length}/${x.length}</b><span>${k==='salida'?'Check outs':k==='limpieza'?'Limpiezas':'Retoques'}</span></div>`}).join('')}</div>
+ <h2>Reparto de hoy</h2><div class="nums">${['salida','limpieza','retoque','toallas'].map(k=>{const x=Object.values(S.habs).filter(h=>h.aseo===k);return `<div class="num"><b style="color:var(--${({salida:'sal',limpieza:'lim',retoque:'ret',toallas:'toa'})[k]})">${x.filter(h=>h.prog==='hecha').length}/${x.length}</b><span>${({salida:'Check outs',limpieza:'Limpiezas',retoque:'Retoques',toallas:'Toallas y basura'})[k]}</span></div>`}).join('')}</div>
  <h2>Lo que tiene cada camarera ahora</h2><p class="ayuda">¿Te equivocaste? Toca el número para pasarlo a otra camarera o quitar la orden.</p><div class="cams">${S.camareras.map(x=>tarjetaCam(x,true)).join('')}</div>
  <div class="pie"><span>Recepcionista: <button class="lk" onclick="ponerRecep()">${esc(S.recep)||'poner nombre'}</button></span><button class="lk" onclick="editarCamareras()">Cambiar nombres de camareras</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button><button class="lk" style="color:#b3261e" onclick="borrarTodo()">Borrar todo y empezar de cero</button></div>`}
 function alternarRep(x){rep.cams=rep.cams.includes(x)?rep.cams.filter(y=>y!==x):S.camareras.filter(y=>y===x||rep.cams.includes(y));pintar()}
@@ -235,7 +237,7 @@ function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
 function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cams.length)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
  const l=[...rep.lista], cs=[...rep.cams], c=cs.join(' + '), a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
  cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(camsDe(h).length&&camTxt(h)!==c&&h.aseo)mov.push(`${n} (antes ${camTxt(h)})`);
-  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='limpieza'?'ocupada':'vacia'});if(ing)h.ingreso=true});
+  Object.assign(h,{antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,estado:a==='salida'?'salida':a==='retoque'?'vacia':'ocupada'});if(ing)h.ingreso=true});
   reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
  aviso(`Enviado a ${cs.length>1?'las tabletas':'la tableta'} de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
@@ -251,7 +253,7 @@ function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.esta
  <div class="num"><b>${H.filter(h=>h.ingreso).length}</b><span>Ingresos hoy</span></div>
  <div class="num"><b style="color:var(--lim)">${hechas}/${hechas+pend}</b><span>Aseos hechos</span></div></div>`}
  <h2>${soloVer?'Todas las habitaciones':'Toca una habitación para cambiarla'}</h2>
- <div class="ley"><span><i style="background:var(--sal)"></i>Salida</span><span><i style="background:var(--lim)"></i>Limpieza</span><span><i style="background:var(--ret)"></i>Retoque</span><span><i style="background:var(--ocu)"></i>Ocupada</span><span><i style="background:var(--vac)"></i>Vacía</span><span><i style="background:var(--no)"></i>No clear</span></div>
+ <div class="ley"><span><i style="background:var(--sal)"></i>Salida</span><span><i style="background:var(--lim)"></i>Limpieza</span><span><i style="background:var(--ret)"></i>Retoque</span><span><i style="background:var(--toa)"></i>Toallas y basura</span><span><i style="background:var(--ocu)"></i>Ocupada</span><span><i style="background:var(--vac)"></i>Vacía</span><span><i style="background:var(--no)"></i>No clear</span></div>
  ${TIPOS.map(([t,hs])=>`<div class="tipo"><h3>${t}</h3><div class="habs">${hs.map(n=>{const h=S.habs[n];
  return `<button class="hab ${clase(h)} ${h.aseo?h.prog:''}" ${soloVer?'':`onclick="abrir('${n}')"`}>
  <div class="pt">${h.ingreso?'<i class="av">Ingreso</i>':''}${h.airbnb?'<i>Airbnb</i>':''}</div>
@@ -266,9 +268,9 @@ function mias(){const t=tareasDe(yo.nombre).sort((a,b)=>orden[a[1].prog]-orden[b
  if(!t.length)return '<div class="vacio">Todavía no te han asignado habitaciones.<br>Aparecen aquí solas cuando recepción las mande.<br>No tienes que bajar.</div>';
  const ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
- ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
+ ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}</span>
  ${camsDe(h).length>1?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).join(' y '))}</span>`:''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
- ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
+ ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="reportar('${n}')">Avisar algo</button></div></div>`).join('')}`}
 
@@ -295,7 +297,7 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  const m=(k,t)=>`<button class="op ${h[k]?'on':''}" onclick="poner('${n}','${k}',${!h[k]})">${t}</button>`;
  return `<div class="fondo" onclick="if(event.target===this)cerrarHoja()"><div class="hoja"><div class="t"><div><b>${n}</b><span>${TIPO_DE[n]}${h.ini?' · Empezó '+esc(h.ini):''}${h.fin?' · Terminó '+esc(h.fin):''}</span></div><button class="cerrar" onclick="cerrarHoja()">✕</button></div>
  <h3>Estado</h3><div class="ops">${o('estado','vacia','Vacía','vacia')}${o('estado','ocupada','Ocupada','ocupada')}${o('estado','salida','Salida hoy','salida')}${o('estado','noclear','No clear','noclear')}</div>
- <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque (vacía hace tiempo)','retoque')}</div>
+ <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque (vacía hace tiempo)','retoque')}${o('aseo','toallas','Toallas y basura','toallas')}</div>
  <h3>Camarera (puedes marcar varias)</h3><div class="ops">${S.camareras.map(c=>`<button class="op ${camsDe(h).includes(c)?'on':''}" onclick="alternarCam('${n}','${esc(c)}')">${esc(c)}</button>`).join('')}<button class="op ${camsDe(h).length?'':'on'}" onclick="alternarCam('${n}',null)">Sin asignar</button></div>
  <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
  <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
