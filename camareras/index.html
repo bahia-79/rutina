@@ -187,6 +187,12 @@ details summary{cursor:pointer}
 .ing.on{background:var(--rojo);color:#fff}
 @media(min-width:1024px){.col .lista{min-height:300px}}
 
+.sinasig{margin-top:14px;background:#FFF8DB;border-radius:18px;padding:13px 15px}
+.sinasig b{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#5c4a00}
+.sinasig span{font-size:13.5px;color:#7a6500;margin-left:8px}
+.sinasig .fichas{margin-top:9px}
+.sinasig .fi.salida{background:#ffe6c2}.sinasig .fi.limpieza{background:#d3f1da}.sinasig .fi.retoque{background:#ead6f7}.sinasig .fi.toallas{background:#cdecf2}
+
 /* asignar nombre */
 .nombrebt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:99px;font-size:15px;font-weight:600;background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px #d2d2d7,0 1px 2px rgba(0,0,0,.04);transition:transform .12s,background .15s}
 .nombrebt:active{transform:scale(.96);background:var(--panel)}
@@ -358,6 +364,7 @@ function enviarCol(i){const c=S.camareras[i], r=rc(c), ns=(r.txt.match(/\d+/g)||
  const ing=r.ing;r.txt='';r.ing=false;rep.cams=[c];rep.aseo=r.aseo;rep.ingreso=ing;rep.lista=ok;rep.txt='';enviarRep();setTimeout(()=>$('#rt'+i)&&$('#rt'+i).focus(),30)}
 function repartir(){const TA=[['salida','Salida','Salidas'],['limpieza','Limpieza','Limpiezas'],['retoque','Retoque','Retoques'],['toallas','Toallas','Toallas y basura']], V={salida:'sal',limpieza:'lim',retoque:'ret',toallas:'toa'}, H=Object.values(S.habs);
  return `<h2>Repartir</h2><div class="chips">${TA.map(([k,,t])=>{const x=H.filter(h=>h.aseo===k);return `<span class="chip"><i style="background:var(--${V[k]})"></i>${x.filter(h=>h.prog==='hecha').length}/${x.length} ${k==='salida'?'Check outs':t}</span>`}).join('')}</div>
+ ${(()=>{const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!camsDe(h).length&&h.prog!=='hecha');return sin.length?`<div class="sinasig"><b>${I('nov',17)}${sin.length} con orden y sin camarera</b><span>Toca el número y elige quién la hace.</span><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div></div>`:''})()}
  <div class="cols">${S.camareras.map((c,i)=>{const r=rc(c), t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="col"><div class="top"><i class="tile">${I('cam',20)}</i><b>${esc(nom(c))}${S.nombres[c]?`<small>${esc(c)}</small>`:''}</b><span>${ok} de ${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
  <div class="lista">${TA.map(([k,,tt])=>{const g=t.filter(([n,h])=>h.aseo===k);return g.length?`<h3>${tt}</h3><div class="fichas">${g.map(([n,h])=>`<button onclick="abrir('${n}')" class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div>`:''}).join('')||'<p class="sin">Sin habitaciones todavía</p>'}</div>
