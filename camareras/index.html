@@ -304,7 +304,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612101258';
+const BUILD='202612101315';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Denny'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -613,7 +613,7 @@ async function cargarBuzon(){try{buzon=await rpc('b79r_buzon',{})}catch(e){buzon
 function verBuzon(){return `<h2>Novedades de recepción</h2><p class="ayuda">Escribe aquí cualquier novedad, problema o cosa que te gustaría que el sistema hiciera. Queda guardado con fecha y hora para revisarlo y mejorarlo.</p>
  <div class="caja"><textarea id="buzontxt" rows="3" placeholder="Ej.: necesito poder marcar una habitación como bloqueada por mantenimiento" oninput="buzonTxt=this.value">${esc(buzonTxt)}</textarea>
  <div class="bts"><button class="bt rojo2" onclick="guardarBuzon()">${I('buzon',18)}Guardar novedad</button></div></div>
- <h2>Historial</h2>${!buzon?'<div class="vacio">Cargando…</div>':buzon.map(x=>`<div class="nov"><div class="d">${esc(x.texto)}<small>${fechaLarga(x.fecha)} · ${esc(x.hora||'')} · ${esc(x.quien||'Recepción')}</small></div></div>`).join('')||'<div class="vacio">Todavía no hay novedades guardadas.</div>'}`}
+ <h2>Historial</h2>${!buzon?'<div class="vacio">Cargando…</div>':buzon.filter(x=>!/^\[CHAT/.test(x.texto||'')).map(x=>`<div class="nov"><div class="d">${esc(x.texto)}<small>${fechaLarga(x.fecha)} · ${esc(x.hora||'')} · ${esc(x.quien||'Recepción')}</small></div></div>`).join('')||'<div class="vacio">Todavía no hay novedades guardadas.</div>'}`}
 async function guardarBuzon(){const tx=buzonTxt.trim();if(!tx)return aviso('Escribe la novedad primero');
  try{const ps=[];for(let i=0;i<tx.length;i+=1800)ps.push(tx.slice(i,i+1800));for(let i=0;i<ps.length;i++)await rpc('b79r_buzon_add',{p_hora:hora(),p_quien:S.recep||'Recepción',p_texto:(ps.length>1?`(parte ${i+1} de ${ps.length}) `:'')+ps[i]});buzonTxt='';aviso('Novedad guardada',2500);await cargarBuzon()}catch(e){aviso('No se guardó: revisa el internet',3000)}}
 async function cargarDias(){dias=null;try{dias=await rpc('b79r_dias',{})}catch(e){dias=[]}pintar()}
