@@ -304,9 +304,9 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612101325';
+const BUILD='202612101350';
 const SOLO_CAM=false;
-const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Denny'};
+const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
 function NORM(h){migrar.habs=[];for(const n in h){const c=h[n].cam, q=Array.isArray(c)?c.map(nuevoN):c?nuevoN(c):c;if(JSON.stringify(q)!==JSON.stringify(c)){h[n].cam=q;migrar.habs.push(n)}}return h}
 function NNOM(o){const r={};for(const k in o){const q=nuevoN(k);if(!(q in r)||q===k)r[q]=o[k]}return r}
@@ -332,7 +332,7 @@ function rdZona(z,ok){const nota=limpio(rd.ztxt);if(!ok&&!nota)return aviso('Esc
  cambiar(s=>{if(!ok)s.novs.push({id:Date.now(),para:'rep',hab:'ZS',tipo:'Zona social: '+z,txt:nota,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó zona ${z}: ${ok?'bien':'novedad | '+nota}`)});aviso(ok?z+': todo bien':'Enviado a recepción y a administración',3000)}
 function verRD(){return yo.rol==='cam'||yo.rol==='sup'?rdForm():rdReporte()}
 function rdForm(){const H=parseRD(HOYD()), mias=H.det.concat([]).reverse();
- return `<h2>${I('rd',20)}Revisión diaria</h2><p class="ayuda">Es rápido: escribe la habitación y toca lo que falta o está mal. Si todo está bien, toca «Todo bien». Le llega a recepción y a la señora Denny.</p>
+ return `<h2>${I('rd',20)}Revisión diaria</h2><p class="ayuda">Es rápido: escribe la habitación y toca lo que falta o está mal. Si todo está bien, toca «Todo bien». Le llega a recepción y a la señora Dennis.</p>
  <div class="caja"><input type="text" id="rdhab" inputmode="numeric" autocomplete="off" placeholder="N.º de habitación" value="${esc(rd.hab)}" oninput="rd.hab=this.value">
  <h3 style="margin-top:14px">¿Qué falta o está mal?</h3><div class="ops">${INS.map((t,i)=>`<button class="op ${rd.f.includes(t)?'on':''}" onclick="rdTog(${i})">${t}</button>`).join('')}</div>
  <textarea id="rdtxt" rows="2" style="margin-top:10px" placeholder="Detalle (opcional). Ej.: el control del aire no tiene pilas" oninput="rd.txt=this.value">${esc(rd.txt)}</textarea>
