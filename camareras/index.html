@@ -245,7 +245,7 @@ details summary{cursor:pointer}
 .mbts{display:flex;gap:7px;flex:none}.mbts .bt{flex:none;padding:11px 14px;font-size:14px}
 @media(max-width:620px){.mbts{width:100%}.mbts .bt{flex:1}.ordfila{flex-direction:column;align-items:stretch}}
 /* checkout ahora, pisos y reporte */
-.chk{margin-top:16px;background:var(--panel);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr 250px;gap:10px 16px;align-items:center}
+.chk{margin-top:16px;background:var(--panel);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr 330px;gap:10px 16px;align-items:center}
 .chk1 b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.02em}.chk1 b svg{color:var(--rojot)}.chk1 span{display:block;font-size:13.5px;color:var(--gris);margin-top:2px}
 .chk .mini input{background:#fff}.chk .mini button{background:var(--rojot)}
 .chkl2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
@@ -309,7 +309,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612101912';
+const BUILD='202612102331';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -418,6 +418,7 @@ function avisarCambios(a,b){
  if(chk.length){aviso('CHECKOUT · ve a la '+chk.map(n=>n+pisoTxt(n)).join(', ')+' y acéptalo',7000);sonar('checkout')}
  else if(lib.length){aviso('Checkout sin aceptar en la '+lib.map(n=>n+pisoTxt(n)).join(', ')+' · si estás libre, tómalo',7000);sonar('checkout')}
  else if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar('nueva')}
+ else if(quit.length&&quit.every(n=>paraTodas(b.habs[n])&&b.habs[n].acep)){aviso('Checkout de la '+quit.join(', ')+': ya lo aceptó '+nom(camsDe(b.habs[quit[0]])[0]||''),4500);sonar('cambio')}
  else if(quit.length){aviso('Recepción te quitó: '+quit.join(', '),4500);sonar('quita')}
  else if(y.some(n=>b.habs[n].dev&&a.habs[n].dev!==b.habs[n].dev)){aviso('Supervisión te devolvió: '+y.filter(n=>b.habs[n].dev&&a.habs[n].dev!==b.habs[n].dev).join(', '),5000);sonar('devuelta')}
  else if(y.some(n=>a.habs[n].nota!==b.habs[n].nota||a.habs[n].aseo!==b.habs[n].aseo||a.habs[n].ingreso!==b.habs[n].ingreso)){aviso('Recepción cambió algo en tu lista',4500);sonar('cambio')}}
@@ -426,18 +427,18 @@ const SON={nueva:[[880,0,.12],[1175,.16,.16]],checkout:[[988,0,.14],[1319,.16,.1
 function sonar(t){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();(SON[t]||SON.nueva).forEach(([f,d,l,w])=>{const o=audio.createOscillator(),g=audio.createGain();o.type=w||'sine';o.frequency.value=f;g.gain.value=w?.09:.18;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+l)});navigator.vibrate&&navigator.vibrate(t==='checkout'||t==='urgente'||t==='alerta'?[200,100,200,100,400]:200)}catch(e){}}
 addEventListener('pointerdown',()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}},{passive:true});
 /* checkout: límite para aceptar, a quién se manda y faltas */
-const LIM=h=>(h.libre?5:15)*60000, espera=h=>h.env&&!h.acep&&h.prog==='pendiente';
+const LIM=h=>10*60000, paraTodas=h=>!!h.todas&&h.todas===h.env, espera=h=>h.env&&!h.acep&&h.prog==='pendiente';
 const PISOS0={'66':5,'67':5,'33':5,'34':5,'35':5,'36':5,'37':5};
 const pisoDe=n=>(S&&S.pisos[n])||PISOS0[n]||0, pisoTxt=n=>pisoDe(n)?' · piso '+pisoDe(n):'';
 function dondeEsta(c){const t=tareasDe(c), e=t.find(([n,h])=>h.prog==='en_curso');if(e)return pisoDe(e[0]);const f=t.filter(([n,h])=>h.fints).sort((a,b)=>b[1].fints-a[1].fints)[0];return f?pisoDe(f[0]):0}
 function elegirCam(n){const p=pisoDe(n);let mejor=null;S.camareras.forEach(c=>{const t=tareasDe(c), libre=!t.some(([x,h])=>h.prog==='en_curso'), d=dondeEsta(c), dist=p&&d?Math.abs(p-d):3, pts=(libre?0:4)+dist*2+t.filter(([x,h])=>h.prog!=='hecha').length*.5;if(!mejor||pts<mejor.pts)mejor={c,pts,libre,d}});return mejor}
 let coTxt='';
 function checkoutAhora(){const x=coTxt.trim(), n=NUM_DE[parseInt(x,10)];if(!x)return aviso('Escribe el número de la habitación');if(!n)return aviso('No existe la habitación '+x,3000);
- if(!S.camareras.length)return aviso('Primero agrega las camareras');const m=elegirCam(n), c=m.c;if(faltaNombre([c]))return exigirNombre(c,checkoutAhora);coTxt='';
- cambiar(s=>{const h=s.habs[n], ant=camTxt(h);Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:c,aseo:'salida',prog:'pendiente',ini:null,fin:null,fints:null,estado:'salida',env:Date.now(),acep:null,falt:false,libre:m.libre});
-  reg(s,`${yo.nombre} avisó checkout de la ${n}${pisoDe(n)?' (piso '+pisoDe(n)+')':''} a ${c}${ant&&ant!==c?' (antes '+ant+')':''}`)});
- aviso(`Checkout ${n} enviado a ${nom(c)}${m.d&&pisoDe(n)?(m.d===pisoDe(n)?' · está en ese piso':' · está en el piso '+m.d):''}`,4500)}
-function aceptarEn(s,h,n){h.acep=Date.now();const m=Math.max(0,Math.round((h.acep-h.env)/60000));reg(s,`${yo.nombre} aceptó el checkout de la ${n} (en ${m} min)`);if(!h.falt&&h.acep-h.env>LIM(h)){h.falt=true;reg(s,`FALTA: ${yo.nombre} no aceptó a tiempo el checkout de la ${n} (tardó ${m} min)`)}}
+ if(!S.camareras.length)return aviso('Primero agrega las camareras');const act=S.camareras.filter(k=>!faltaNombre([k]));if(!act.length)return exigirNombre(S.camareras[0],checkoutAhora);const lib=act.filter(k=>!tareasDe(k).some(([x,y])=>y.prog==='en_curso')), c=unoOVarias(act), m={libre:lib.length>0,d:0}, TS=Date.now();coTxt='';
+ cambiar(s=>{const h=s.habs[n], ant=camTxt(h);Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:c,aseo:'salida',prog:'pendiente',ini:null,fin:null,fints:null,estado:'salida',env:TS,acep:null,falt:false,libre:m.libre,todas:TS,lib:lib});
+  reg(s,`${yo.nombre} avisó checkout de la ${n}${pisoDe(n)?' (piso '+pisoDe(n)+')':''} a todas (${act.join(' + ')})${ant?' (antes '+ant+')':''}`)});
+ aviso(`Checkout ${n} enviado a todas. La primera que acepte se lo queda · tienen 10 minutos`,5000);sonar('checkout')}
+function aceptarEn(s,h,n){const tod=paraTodas(h);h.acep=Date.now();if(tod)h.cam=yo.nombre;const m=Math.max(0,Math.round((h.acep-h.env)/60000));reg(s,`${yo.nombre} aceptó el checkout de la ${n} (en ${m} min)`);if(!h.falt&&h.acep-h.env>LIM(h)){h.falt=true;const q=tod?(h.lib||[]):[yo.nombre];if(q.length)reg(s,`FALTA: ${q.join(' + ')} no aceptó a tiempo el checkout de la ${n} (tardó ${m} min)`)}}
 function aceptar(n){cambiar(s=>aceptarEn(s,s.habs[n],n));aviso('Aceptado. Recepción ya lo ve')}
 function tomar(n){cambiar(s=>{const h=s.habs[n], ant=camTxt(h);h.cam=yo.nombre;h.acep=Date.now();reg(s,`${yo.nombre} tomó el checkout de la ${n} (no lo aceptó ${ant})`)});aviso('Es tuya. Recepción ya lo ve')}
 function libres(){if(!yo||yo.rol!=='cam')return '';const l=Object.entries(S.habs).filter(([n,h])=>h.falt&&espera(h)&&!camsDe(h).includes(yo.nombre));
@@ -445,7 +446,7 @@ function libres(){if(!yo||yo.rol!=='cam')return '';const l=Object.entries(S.habs
 setInterval(()=>{if(!S||!yo||document.hidden)return;
  if((yo.rol==='cam'||yo.rol==='sup')&&tareasDe(yo.nombre).some(([n,h])=>espera(h)))sonar('checkout');
  if(yo.rol==='recep'&&!pendientes&&enLinea){const v=Object.entries(S.habs).filter(([n,h])=>espera(h)&&!h.falt&&camsDe(h).length&&Date.now()-h.env>LIM(h));
-  if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;reg(s,`FALTA: ${camTxt(h)} no aceptó a tiempo el checkout de la ${n} (más de ${h.libre?5:15} min)`)}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
+  if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;{const q=paraTodas(h)?(h.lib||[]):camsDe(h);reg(s,q.length?`FALTA: ${q.join(' + ')} no aceptó a tiempo el checkout de la ${n} (más de 10 min)`:`Nadie aceptó el checkout de la ${n} en 10 min (todas estaban ocupadas)`)}}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
   else if(migrar.cams||migrar.habs.length){const mh=migrar.habs.splice(0), mc=migrar.cams, dif={};migrar.cams=false;mh.forEach(n=>dif[n]={cam:S.habs[n].cam});enviar([...(mc?[()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:CAMS})]:[]),...(mh.length?[()=>rpc('b79r_habs',{p_cambios:dif,p_hora:hora(),p_reg:null})]:[])])}
   else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pisos:{...S.pisos}}})])}
   else if(tab==='repartir'&&!hoja&&Object.values(S.habs).some(espera))pintar()}},20000);
@@ -530,12 +531,12 @@ function enviarCol(i){const c=EQ()[i], r=rc(c), ns=(r.txt.match(/\d+/g)||[]), ok
 function repartir(){const TA=[['salida','Salida','Salidas'],['limpieza','Limpieza','Limpiezas'],['retoque','Retoque','Retoques'],['toallas','Toallas','Toallas y basura']], V={salida:'sal',limpieza:'lim',retoque:'ret',toallas:'toa'}, H=Object.values(S.habs);
  return `<h2>Repartir</h2><div class="chips">${TA.map(([k,,t])=>{const x=H.filter(h=>h.aseo===k);return `<span class="chip"><i style="background:var(--${V[k]})"></i>${x.filter(h=>h.prog==='hecha').length}/${x.length} ${k==='salida'?'Check outs':t}</span>`}).join('')}</div>
  ${(()=>{const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!camsDe(h).length&&h.prog!=='hecha');return sin.length?`<div class="sinasig"><b>${I('nov',17)}${sin.length} con orden y sin camarera</b><span>Toca el número y elige quién la hace.</span><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div></div>`:''})()}
- <div class="chk"><div class="chk1"><b>${I('sirena',18)}Checkout ahora</b><span>Escribe la habitación que acaba de salir. Le suena a la camarera libre más cercana y debe aceptarlo.</span></div>
- <div class="mini"><input type="text" id="cotxt" inputmode="numeric" autocomplete="off" placeholder="N.º habitación" value="${esc(coTxt)}" oninput="coTxt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();checkoutAhora()}"><button onclick="checkoutAhora()" aria-label="Avisar checkout">${I('campana',19)}</button></div>
- ${(()=>{const l=Object.entries(S.habs).filter(([n,h])=>h.env&&h.aseo==='salida'&&h.prog!=='hecha').sort((a,b)=>b[1].env-a[1].env);return l.length?`<div class="chkl2">${l.map(([n,h])=>`<button class="chkc ${h.acep?'ok':h.falt?'mal':''}" onclick="abrir('${n}')"><b>${n}</b>${esc(camsDe(h).map(nom).join(' + ')||'Sin camarera')}${pisoTxt(n)} · ${h.acep?'aceptó':h.falt?'SIN ACEPTAR':'esperando '+Math.max(0,Math.round((Date.now()-h.env)/60000))+' min'}</button>`).join('')}</div>`:''})()}</div>
+ <div class="chk"><div class="chk1"><b>${I('sirena',18)}Checkout ahora</b><span>Escribe la habitación que va de salida. Les suena a todas las camareras y la que esté libre lo acepta. Tienen 10 minutos.</span></div>
+ <div class="mini"><input type="text" id="cotxt" inputmode="numeric" autocomplete="off" placeholder="N.º habitación" value="${esc(coTxt)}" oninput="coTxt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();checkoutAhora()}"><button onclick="checkoutAhora()" style="width:auto;padding:0 16px;gap:8px;font-weight:700;font-size:15px;white-space:nowrap">${I('campana',19)}Avisar checkout</button></div>
+ ${(()=>{const l=Object.entries(S.habs).filter(([n,h])=>h.env&&h.aseo==='salida'&&h.prog!=='hecha').sort((a,b)=>b[1].env-a[1].env);return l.length?`<div class="chkl2">${l.map(([n,h])=>`<button class="chkc ${h.acep?'ok':h.falt?'mal':''}" onclick="abrir('${n}')"><b>${n}</b>${paraTodas(h)&&!h.acep?'Todas':esc(camsDe(h).map(nom).join(' + ')||'Sin camarera')}${pisoTxt(n)} · ${h.acep?'aceptó':h.falt?'SIN ACEPTAR':'esperando '+Math.max(0,Math.round((Date.now()-h.env)/60000))+' de 10 min'}</button>`).join('')}</div>`:''})()}</div>
  <div class="cols">${EQ().map((c,i)=>{const r=rc(c), t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="col"><div class="top"><i class="tile">${I(SUPS.includes(c)?'sup':'cam',20)}</i><b>${esc(nom(c))}${S.nombres[c]?`<small>${esc(c)}</small>`:''}</b><span>${ok} de ${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="lista">${TA.map(([k,,tt])=>{const g=t.filter(([n,h])=>h.aseo===k);return g.length?`<h3>${tt}</h3><div class="fichas">${g.map(([n,h])=>`<button onclick="abrir('${n}')" class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div>`:''}).join('')||'<p class="sin">Sin habitaciones todavía</p>'}</div>
+ <div class="lista">${TA.map(([k,,tt])=>{const g=t.filter(([n,h])=>h.aseo===k);return g.length?`<h3>${tt}</h3><div class="fichas">${g.map(([n,h])=>`<button onclick="abrir('${n}')" class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div>`:''}).join('')||'<p class="sin">Sin habitaciones todavía</p>'}</div>
  <div class="add"><div class="tipos">${TA.map(([k,tc])=>`<button class="tp ${k} ${r.aseo===k?'on':''}" onclick="rc(EQ()[${i}]).aseo='${k}';pintar()">${I(k,18)}${tc}</button>`).join('')}</div>
  <div class="mini"><input type="text" id="rt${i}" inputmode="numeric" autocomplete="off" placeholder="N.º habitación" value="${esc(r.txt)}" oninput="rc(EQ()[${i}]).txt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();enviarCol(${i})}"><button onclick="enviarCol(${i})" aria-label="Enviar a ${esc(c)}">${I('repartir',19)}</button></div>
  <button class="ing ${r.ing?'on':''}" onclick="rc(EQ()[${i}]).ing=!rc(EQ()[${i}]).ing;pintar()">${I(r.ing?'ok':'ingreso',15)}Llega huésped hoy</button></div>${botonNombre(c,true)}</div>`}).join('')}</div>
@@ -555,7 +556,7 @@ function enviarRep(){if(rep.txt.trim())agregarRep();if(!rep.cams.length)return a
  aviso(`Enviado a ${cs.length>1?'las tabletas':'la tableta'} de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam"><div class="n"><span>${esc(nomL(c))}</span><span>${ok}/${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?' <small>en equipo</small>':''}${h.ingreso?I('ingreso',13):''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
+ <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
 
 function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.estado===e).length;
  const pend=H.filter(h=>h.aseo&&h.prog!=='hecha').length, hechas=H.filter(h=>h.aseo&&h.prog==='hecha').length;
@@ -579,7 +580,7 @@ function mias0(){const t=tareasDe(yo.nombre).sort((a,b)=>(espera(b[1])?1:0)-(esp
  const ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
  ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog} ${espera(h)?'chkp':''}"><div class="f"><div class="x">${n}</div><div class="d"><b>${h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}${pisoTxt(n)}</span>
- ${camsDe(h).length>1?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?'<span class="et pri">Checkout · acéptalo ya</span>':''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
+ ${camsDe(h).length>1&&!(paraTodas(h)&&!h.acep)?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?(paraTodas(h)?'<span class="et pri">Checkout para todas · si estás libre, acéptalo ya</span>':'<span class="et pri">Checkout · acéptalo ya</span>'):''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
  ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.dev&&h.prog!=='hecha'?`<div class="dev">Supervisión la devolvió: ${esc(h.dev)}</div>`:''}${h.rev==='ok'?'<div class="expl" style="background:var(--limf);color:#17642f">Revisada y aprobada por Supervisión</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${espera(h)?`<button class="bt rojo2" onclick="aceptar('${n}')">${I('campana',18)}Aceptar checkout</button>`:h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">${I('play',17)}Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">${I('ok',19)}Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">${I('undo',16)}Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="rd.hab='${n}';tab='rd';pintar();scrollTo(0,0)">${I('rep',17)}Revisión</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div></div>`).join('')}`}
@@ -635,7 +636,7 @@ function verAdmin(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
  <h2>Detalle de las faltas</h2>${ev.length?ev.sort((a,b)=>a.fecha<b.fecha?1:-1).map(e=>`<div class="nov"><div class="d"><b>${esc(e.c)}</b> · ${esc(e.t)}<small>${fechaLarga(e.fecha)} · ${esc(e.h||'')}</small></div></div>`).join(''):'<div class="vacio">Sin faltas en este periodo.</div>'}
  <h2>Cómo se cuenta</h2><div class="caja" style="font-size:14.5px;line-height:1.7">
  <b>Puntos:</b> 1 punto por cada habitación terminada y se restan 2 por cada falta.<br>
- <b>Checkout sin aceptar:</b> recepción avisa un checkout y la camarera no toca «Aceptar» en 5 minutos estando libre (15 si estaba ocupada).<br>
+ <b>Checkout sin aceptar:</b> recepción avisa un checkout a todas y nadie toca «Aceptar» en 10 minutos. La falta es para las que estaban libres en ese momento.<br>
  <b>Devuelta o reportada:</b> Supervisión revisó la habitación y la devolvió, o reportó una falla de aseo a recepción.<br>
  <b>Recepción:</b> órdenes que quitó y habitaciones que tuvo que cambiar de camarera. Gana quien menos correcciones tenga.</div>
  ${adm||yo.rol==='recep'?`<div class="pie"><button class="lk" onclick="editarPisos()">Pisos de las habitaciones</button></div>`:''}`}
