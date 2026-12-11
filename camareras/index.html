@@ -326,7 +326,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612111203';
+const BUILD='202612111208';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -480,7 +480,7 @@ const bloqueada=n=>S.novs.some(x=>x.bloq&&!x.ok&&x.hab===n), porActivar=()=>S.no
 setInterval(()=>{if(S&&yo&&yo.rol==='recep'&&porActivar().length)sonar('alerta')},20000);
 function bloqBanda(){if(!yo||yo.rol!=='recep')return '';return porActivar().map(x=>`<div class="ped act"><div class="x">${esc(x.hab)}</div><div class="d"><b>La ${esc(x.hab)} ya quedó arreglada</b><span>Actívala de nuevo en LobbyPMS</span><small>${esc(x.tipo)} · resuelto ${esc(x.ok)}${x.okQuien?' por '+esc(nom(x.okQuien)):''}</small></div><button class="bt rojo2" onclick="activada(${x.id})">${I('ok',18)}Ya la activé</button></div>`).join('')}
 /* zonas comunes: recepción las asigna a un responsable y queda la hora en que se hicieron */
-const ZC=['Piscina · piso 1','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Aseo','Limpieza','Retoque','Revisión','Mantenimiento','Instalación','Reparación'], zPers=()=>[...EQ(),'Mantenimiento'];
+const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Aseo','Limpieza','Limpieza y filtración','Retoque','Revisión','Mantenimiento','Instalación','Reparación'], zPers=()=>[...EQ(),'Mantenimiento'];
 let zc={zs:[],t:0,c:'',txt:''};
 function zonTog(i){const k=zc.zs.indexOf(i);if(k<0)zc.zs.push(i);else zc.zs.splice(k,1);pintar()}
 function zonTodas(){zc.zs=zc.zs.length===ZC.length?[]:ZC.map((z,i)=>i);pintar()}
