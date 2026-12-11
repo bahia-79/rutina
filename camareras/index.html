@@ -310,7 +310,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612102335';
+const BUILD='202612102338';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -455,7 +455,7 @@ setInterval(()=>{if(!S||!yo||document.hidden)return;
 /* la página se actualiza sola cuando hay versión nueva (si nadie está escribiendo) */
 setInterval(async()=>{if(location.protocol==='file:'||document.hidden||hoja||pendientes)return;
  if(coTxt||buzonTxt||mt.txt||mt.lug||Object.values(repc).some(r=>r.txt))return;
- try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(), m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]>BUILD)location.reload()}catch(e){}},600000);
+ try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(), m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]>BUILD)location.replace(location.pathname+'?v='+m[1]+location.hash)}catch(e){}},120000);
 function sonarViejo(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.12)});navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
