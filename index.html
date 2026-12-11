@@ -309,7 +309,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612102331';
+const BUILD='202612102334';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -424,7 +424,7 @@ function avisarCambios(a,b){
  else if(y.some(n=>a.habs[n].nota!==b.habs[n].nota||a.habs[n].aseo!==b.habs[n].aseo||a.habs[n].ingreso!==b.habs[n].ingreso)){aviso('Recepción cambió algo en tu lista',4500);sonar('cambio')}}
 let audio;
 const SON={nueva:[[880,0,.12],[1175,.16,.16]],checkout:[[988,0,.14],[1319,.16,.14],[988,.32,.14],[1319,.48,.14],[988,.64,.14],[1319,.8,.22]],quita:[[660,0,.14],[440,.17,.22]],devuelta:[[330,0,.22,'square'],[330,.3,.22,'square']],cambio:[[784,0,.1]],dano:[[587,0,.12],[587,.16,.12],[587,.32,.12]],urgente:[[1047,0,.09,'square'],[1047,.13,.09,'square'],[1047,.26,.09,'square'],[1047,.39,.09,'square'],[1047,.52,.18,'square']],listo:[[659,0,.1],[784,.11,.1],[1047,.22,.22]],alerta:[[440,0,.25,'sawtooth'],[349,.28,.38,'sawtooth']]};
-function sonar(t){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();(SON[t]||SON.nueva).forEach(([f,d,l,w])=>{const o=audio.createOscillator(),g=audio.createGain();o.type=w||'sine';o.frequency.value=f;g.gain.value=w?.09:.18;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+l)});navigator.vibrate&&navigator.vibrate(t==='checkout'||t==='urgente'||t==='alerta'?[200,100,200,100,400]:200)}catch(e){}}
+function sonar(t){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();(SON[t]||SON.nueva).forEach(([f,d,l,w])=>{const o=audio.createOscillator(),g=audio.createGain();o.type=w||'sine';o.frequency.value=f;g.gain.value=t==='checkout'?.55:w?.09:.18;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+l)});navigator.vibrate&&navigator.vibrate(t==='checkout'||t==='urgente'||t==='alerta'?[200,100,200,100,400]:200)}catch(e){}}
 addEventListener('pointerdown',()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}},{passive:true});
 /* checkout: límite para aceptar, a quién se manda y faltas */
 const LIM=h=>10*60000, paraTodas=h=>!!h.todas&&h.todas===h.env, espera=h=>h.env&&!h.acep&&h.prog==='pendiente';
@@ -433,6 +433,7 @@ const pisoDe=n=>(S&&S.pisos[n])||PISOS0[n]||0, pisoTxt=n=>pisoDe(n)?' · piso '+
 function dondeEsta(c){const t=tareasDe(c), e=t.find(([n,h])=>h.prog==='en_curso');if(e)return pisoDe(e[0]);const f=t.filter(([n,h])=>h.fints).sort((a,b)=>b[1].fints-a[1].fints)[0];return f?pisoDe(f[0]):0}
 function elegirCam(n){const p=pisoDe(n);let mejor=null;S.camareras.forEach(c=>{const t=tareasDe(c), libre=!t.some(([x,h])=>h.prog==='en_curso'), d=dondeEsta(c), dist=p&&d?Math.abs(p-d):3, pts=(libre?0:4)+dist*2+t.filter(([x,h])=>h.prog!=='hecha').length*.5;if(!mejor||pts<mejor.pts)mejor={c,pts,libre,d}});return mejor}
 let coTxt='';
+setInterval(()=>{if(S&&yo&&(yo.rol==='cam'||yo.rol==='sup')&&tareasDe(yo.nombre).some(([n,h])=>espera(h)))sonar('checkout')},1500);
 function checkoutAhora(){const x=coTxt.trim(), n=NUM_DE[parseInt(x,10)];if(!x)return aviso('Escribe el número de la habitación');if(!n)return aviso('No existe la habitación '+x,3000);
  if(!S.camareras.length)return aviso('Primero agrega las camareras');const act=S.camareras.filter(k=>!faltaNombre([k]));if(!act.length)return exigirNombre(S.camareras[0],checkoutAhora);const lib=act.filter(k=>!tareasDe(k).some(([x,y])=>y.prog==='en_curso')), c=unoOVarias(act), m={libre:lib.length>0,d:0}, TS=Date.now();coTxt='';
  cambiar(s=>{const h=s.habs[n], ant=camTxt(h);Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:c,aseo:'salida',prog:'pendiente',ini:null,fin:null,fints:null,estado:'salida',env:TS,acep:null,falt:false,libre:m.libre,todas:TS,lib:lib});
@@ -444,7 +445,7 @@ function tomar(n){cambiar(s=>{const h=s.habs[n], ant=camTxt(h);h.cam=yo.nombre;h
 function libres(){if(!yo||yo.rol!=='cam')return '';const l=Object.entries(S.habs).filter(([n,h])=>h.falt&&espera(h)&&!camsDe(h).includes(yo.nombre));
  return l.length?`<div class="sinasig chkl"><b>${I('sirena',17)}Checkout sin aceptar</b><span>Si estás libre, tómalo.</span><div class="bts">${l.map(([n])=>`<button class="bt rojo2" onclick="tomar('${n}')">${I('ok',17)}Tomar la ${n}${pisoTxt(n)}</button>`).join('')}</div></div>`:''}
 setInterval(()=>{if(!S||!yo||document.hidden)return;
- if((yo.rol==='cam'||yo.rol==='sup')&&tareasDe(yo.nombre).some(([n,h])=>espera(h)))sonar('checkout');
+ ;
  if(yo.rol==='recep'&&!pendientes&&enLinea){const v=Object.entries(S.habs).filter(([n,h])=>espera(h)&&!h.falt&&camsDe(h).length&&Date.now()-h.env>LIM(h));
   if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;{const q=paraTodas(h)?(h.lib||[]):camsDe(h);reg(s,q.length?`FALTA: ${q.join(' + ')} no aceptó a tiempo el checkout de la ${n} (más de 10 min)`:`Nadie aceptó el checkout de la ${n} en 10 min (todas estaban ocupadas)`)}}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
   else if(migrar.cams||migrar.habs.length){const mh=migrar.habs.splice(0), mc=migrar.cams, dif={};migrar.cams=false;mh.forEach(n=>dif[n]={cam:S.habs[n].cam});enviar([...(mc?[()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:CAMS})]:[]),...(mh.length?[()=>rpc('b79r_habs',{p_cambios:dif,p_hora:hora(),p_reg:null})]:[])])}
