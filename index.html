@@ -272,6 +272,7 @@ details summary{cursor:pointer}
 .pinp{display:flex;gap:16px;margin:24px 0 6px}.pinp i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px #c7c7cc;transition:background .12s}.pinp i.on{background:var(--tinta);box-shadow:none}.pinp.mal{animation:nopasa .35s ease-out}.pine{height:20px;font-size:14px;font-weight:600;color:var(--rojot)}
 .pint2{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin-top:10px}.pint2 button{width:76px;height:76px;border-radius:50%;background:var(--panel);font-size:29px;font-weight:500;color:var(--tinta);display:grid;place-items:center;transition:background .1s}.pint2 button:active{background:#d2d2d7}.pint2 button.b{background:transparent}.pinin small{margin-top:20px;font-size:12.5px;color:var(--gris);max-width:280px}
 .lob{background:var(--panel);border-radius:20px;padding:14px 16px;margin-bottom:16px}.lobt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.lobt b{font-size:17px;font-weight:700;letter-spacing:-.02em}.lobt small{font-size:12.5px;color:var(--gris)}
+.lobact{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px #d2d2d7;margin-left:auto}.lobact.esp{color:var(--gris)}.lobact .gira{width:13px;height:13px;margin:0;border-width:2px}.lobt small{margin-left:0}
 .lobf{display:flex;gap:10px;align-items:flex-start;margin-top:8px}.lobf .fichas{margin-top:0;flex:1}.lobk{flex:0 0 112px;font-size:13.5px;font-weight:700;padding-top:6px}.lobk.sal{color:var(--rojot)}.lobk.lle{color:#0071e3}.lobk.ocu{color:var(--gris)}
 .fi.lobc{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px #d2d2d7}.fi.lobc.sal{background:var(--rojof);color:#B3261E;box-shadow:none}.fi.lobc.lle{background:#EAF2FF;color:#0058b0;box-shadow:none}.fi.lobc.ya{background:var(--limf);color:var(--ok);box-shadow:none}.lobv{font-size:13.5px;color:var(--gris);padding-top:6px}
 .lobav{display:flex;align-items:center;gap:7px;background:#FFF4D6;color:#7a5200;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:8px}.ight em{display:block;font-style:normal;font-size:13.5px;font-weight:600;margin-top:5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -346,7 +347,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612111343';
+const BUILD='202612111350';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -411,7 +412,7 @@ async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'P
  const x=await r.text();return x?JSON.parse(x):null}
 function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d.habs[n]||{})});
  const RR=d.recep&&typeof d.recep==='object'?d.recep:{recep:d.recep||'',nombres:{}};
- return {fecha:d.fecha,recep:RR.recep||'',nombres:VIG(NNOM(RR.nombres||{}),RR.nd||{}),nd:{...(RR.nd||{})},pins:{...(RR.pins||{})},lobby:RR.lobby||null,pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
+ return {fecha:d.fecha,recep:RR.recep||'',nombres:VIG(NNOM(RR.nombres||{}),RR.nd||{}),nd:{...(RR.nd||{})},pins:{...(RR.pins||{})},lobby:RR.lobby||null,lobPide:+RR.lobPide||0,pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
 let curarPisos=false;
 function PIS(RR){let p=RR.pisos;if(p&&Object.keys(p).length){try{localStorage.setItem('b79r_pisos',JSON.stringify(p))}catch(e){}curarPisos=false;return p}
  try{p=JSON.parse(localStorage.getItem('b79r_pisos')||'null')}catch(e){p=null}
@@ -433,7 +434,7 @@ function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S
  const env=[], h=hora(), r=[...regs];
  if(Object.keys(dif).length||r.length)env.push(()=>rpc('b79r_habs',{p_cambios:dif,p_hora:h,p_reg:r.join(' · ')||null}));
  S.novs.forEach(n=>{const o=antes.novs.find(x=>x.id===n.id);if(!o||JSON.stringify(o)!==JSON.stringify(n))env.push(()=>rpc('b79r_nov',{p_id:n.id,p_datos:n}))});
- if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)||JSON.stringify(S.pins||{})!==JSON.stringify(antes.pins||{})){const pd={recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},...(S.lobby?{lobby:S.lobby}:{}),pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
+ if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)||JSON.stringify(S.pins||{})!==JSON.stringify(antes.pins||{})||S.lobPide!==antes.lobPide){const pd={recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},...(S.lobby?{lobby:S.lobby}:{}),...(S.lobPide?{lobPide:S.lobPide}:{}),pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
  if(JSON.stringify(S.camareras)!==JSON.stringify(antes.camareras))env.push(()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:S.camareras}));
  enviar(env)}
 async function enviar(env){gen++;pendientes++;ultimoEnvio=Date.now();
@@ -501,8 +502,11 @@ setInterval(()=>{if(S&&yo&&yo.rol==='recep'&&porActivar().length)sonar('alerta')
 function bloqBanda(){if(!yo||yo.rol!=='recep')return '';return porActivar().map(x=>`<div class="ped act"><div class="x">${esc(x.hab)}</div><div class="d"><b>La ${esc(x.hab)} ya quedó arreglada</b><span>Actívala de nuevo en LobbyPMS</span><small>${esc(x.tipo)} · resuelto ${esc(x.ok)}${x.okQuien?' por '+esc(nom(x.okQuien)):''}</small></div><button class="bt rojo2" onclick="activada(${x.id})">${I('ok',18)}Ya la activé</button></div>`).join('')}
 /* LobbyPMS: llegadas, salidas y ocupadas de hoy (solo lectura; lo escribe el vigilante) */
 const LB=()=>{const l=S.lobby;if(!l||l.f!==S.fecha)return null;const k=x=>NUM_DE[parseInt(x,10)], lleg={};Object.keys(l.lleg||{}).forEach(x=>{if(k(x))lleg[k(x)]=l.lleg[x]});return {h:l.h,sal:(l.sal||[]).map(k).filter(Boolean),lleg,ocu:(l.ocu||[]).map(k).filter(Boolean)}};
-function lobPanel(){const l=LB();if(!l)return '';const nn=(a,b)=>parseInt(a,10)-parseInt(b,10), sal=l.sal.slice().sort(nn), lle=Object.keys(l.lleg).sort(nn), ocu=l.ocu.slice().sort(nn), falta=sal.filter(n=>!S.habs[n].aseo&&!S.habs[n].rvco);
- return `<div class="lob"><div class="lobt"><b>Hoy en LobbyPMS</b><small>Se llena solo · actualizado ${esc(l.h)}</small></div>
+const lobEsp=()=>(S.lobPide||0)>((S.lobby||{}).ts||0)&&Date.now()-S.lobPide<180000;
+function lobPedir(){if(lobEsp())return;const u=(S.lobby||{}).ts||0;if(Date.now()-u<300000)return aviso('Se actualizó hace menos de 5 minutos. Espera un momento',3500);cambiar(s=>{s.lobPide=Date.now()});aviso('Pidiendo a LobbyPMS… tarda hasta un minuto',4000);setTimeout(pintar,60000);setTimeout(pintar,181000)}
+const lobBoton=()=>lobEsp()?'<span class="lobact esp"><i class="gira"></i>Actualizando…</span>':`<button class="lobact" onclick="lobPedir()">${I('undo',14)}Actualizar ahora</button>`;
+function lobPanel(){const l=LB();if(!l)return `<div class="lob"><div class="lobt"><b>Hoy en LobbyPMS</b>${lobBoton()}</div><div class="lobv" style="padding:0">Todavía no han llegado los datos de hoy. Se actualiza solo cada hora (6 a. m. a 11 p. m.).${(S.lobPide||0)>((S.lobby||{}).ts||0)&&!lobEsp()?' <b>No respondió: revisa que el computador de la oficina esté prendido.</b>':''}</div></div>`;const nn=(a,b)=>parseInt(a,10)-parseInt(b,10), sal=l.sal.slice().sort(nn), lle=Object.keys(l.lleg).sort(nn), ocu=l.ocu.slice().sort(nn), falta=sal.filter(n=>!S.habs[n].aseo&&!S.habs[n].rvco);
+ return `<div class="lob"><div class="lobt"><b>Hoy en LobbyPMS</b><small>Se llena solo cada hora · actualizado ${esc(l.h)}</small>${lobBoton()}</div>
  <div class="lobf"><span class="lobk sal">${sal.length} salen hoy</span><div class="fichas">${sal.map(n=>{const h=S.habs[n], ya=h.aseo||h.rvco;return `<button class="fi lobc ${ya?'ya':'sal'}" onclick="abrir('${n}')">${n}${ya?I('ok',12):''}</button>`}).join('')||'<span class="lobv">Ninguna</span>'}</div></div>
  ${falta.length?`<div class="lobav">${I('nov',15)}Falta repartir ${falta.length===1?'la salida':'las salidas'}: <b>${falta.join(', ')}</b>. Toca el número.</div>`:''}
  <div class="lobf"><span class="lobk lle">${lle.length} llegan hoy</span><div class="fichas">${lle.map(n=>{const x=igDe(n);return `<button class="fi lobc ${x?'ya':'lle'}" onclick="abrir('${n}')">${n}${x?I('okok',12):''}</button>`}).join('')||'<span class="lobv">Ninguna</span>'}</div></div>
@@ -641,7 +645,7 @@ setInterval(()=>{if(!S||!yo||document.hidden)return;
  if(yo.rol==='recep'&&!pendientes&&enLinea){const v=Object.entries(S.habs).filter(([n,h])=>espera(h)&&!h.falt&&camsDe(h).length&&Date.now()-h.env>LIM(h));
   if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;{const q=paraTodas(h)?(h.lib||[]):camsDe(h);reg(s,q.length?`FALTA: ${q.join(' + ')} no aceptó a tiempo el checkout de la ${n} (más de 10 min)`:`Nadie aceptó el checkout de la ${n} en 10 min (todas estaban ocupadas)`)}}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
   else if(migrar.cams||migrar.habs.length){const mh=migrar.habs.splice(0), mc=migrar.cams, dif={};migrar.cams=false;mh.forEach(n=>dif[n]={cam:S.habs[n].cam});enviar([...(mc?[()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:CAMS})]:[]),...(mh.length?[()=>rpc('b79r_habs',{p_cambios:dif,p_hora:hora(),p_reg:null})]:[])])}
-  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},...(S.lobby?{lobby:S.lobby}:{}),pisos:{...S.pisos}}})])}
+  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},...(S.lobby?{lobby:S.lobby}:{}),...(S.lobPide?{lobPide:S.lobPide}:{}),pisos:{...S.pisos}}})])}
   else if(tab==='repartir'&&!hoja&&Object.values(S.habs).some(espera))pintar()}},20000);
 /* la página se actualiza sola cuando hay versión nueva (si nadie está escribiendo) */
 setInterval(async()=>{if(location.protocol==='file:'||document.hidden||hoja||pendientes)return;
