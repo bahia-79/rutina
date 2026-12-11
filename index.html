@@ -255,6 +255,8 @@ details summary{cursor:pointer}
 .ped .d{flex:1;min-width:0}.ped .d b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.02em}.ped .d span{display:block;font-size:16px;font-weight:600;margin-top:1px}.ped .d small{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
 .ped .bt{flex:0 0 auto;width:auto}.bt.azul2{background:#0071e3;color:#fff}
 @media(max-width:560px){.ped{flex-wrap:wrap}.ped .bt{flex:1 0 100%}}
+.ped.zona.varias{flex-wrap:wrap}.ped.zona .zl{flex:1 0 100%;display:flex;flex-direction:column;gap:8px}.zf{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 9px 9px 13px}.zf>div{flex:1;min-width:0}.zf b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}.zf span{display:block;font-size:13px;color:var(--gris);margin-top:1px}.ped .zf .bt{flex:0 0 auto;width:auto;margin:0}
+.op.todas{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);color:var(--tinta)}.zcu{font-size:12.5px;font-weight:700;background:#7d52d9;color:#fff;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle;letter-spacing:0}
 .ped.zona{background:#F3EEFF}.ped.zona .x{background:#7d52d9}.ped.act{background:var(--rojof);box-shadow:0 0 0 3px rgba(224,43,43,.22);animation:latechk 1.2s infinite}.ped.act .x{background:var(--rojot)}.ped.act .d b{color:#B3261E}
 .prioaut{margin-top:8px;font-size:13.5px;color:var(--gris)}.prioaut b{color:var(--tinta);text-transform:capitalize}
 .crono{margin-top:9px;text-align:center;font-size:14px;font-weight:700;color:#17642f;font-variant-numeric:tabular-nums}.crono.poco{color:#b26a00}.crono.venc{color:var(--rojot)}
@@ -324,7 +326,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612111003';
+const BUILD='202612111144';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -479,25 +481,28 @@ setInterval(()=>{if(S&&yo&&yo.rol==='recep'&&porActivar().length)sonar('alerta')
 function bloqBanda(){if(!yo||yo.rol!=='recep')return '';return porActivar().map(x=>`<div class="ped act"><div class="x">${esc(x.hab)}</div><div class="d"><b>La ${esc(x.hab)} ya quedó arreglada</b><span>Actívala de nuevo en LobbyPMS</span><small>${esc(x.tipo)} · resuelto ${esc(x.ok)}${x.okQuien?' por '+esc(nom(x.okQuien)):''}</small></div><button class="bt rojo2" onclick="activada(${x.id})">${I('ok',18)}Ya la activé</button></div>`).join('')}
 /* zonas comunes: recepción las asigna a un responsable y queda la hora en que se hicieron */
 const ZC=['Piscina · piso 1','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Limpieza','Retoque','Revisión','Mantenimiento'], zPers=()=>[...EQ(),'Mantenimiento'];
-let zc={z:-1,t:0,c:'',txt:''};
-function zonEnviar(){if(zc.z<0)return aviso('Toca la zona');if(!zc.c)return aviso('Toca quién la hace');const c=zc.c;if(c!=='Mantenimiento'){const fn=faltaNombre([c]);if(fn)return exigirNombre(fn,zonEnviar)}
- const z=ZC[zc.z], t=ZT[zc.t], x=zc.txt.trim().replace(/·/g,',').slice(0,200);zc={z:-1,t:0,c:'',txt:''};
- cambiar(s=>{s.novs.push({id:Date.now(),para:'zon',hab:z,tipo:t,txt:x,quien:yo.nombre,hora:hora(),cam:c,ok:null});reg(s,`${yo.nombre} asignó zona común a ${c}: ${t} en ${z.replace(' · ',', ')}${x?', '+x:''}`)});aviso('Enviado a '+nom(c),3000)}
+let zc={zs:[],t:0,c:'',txt:''};
+function zonTog(i){const k=zc.zs.indexOf(i);if(k<0)zc.zs.push(i);else zc.zs.splice(k,1);pintar()}
+function zonTodas(){zc.zs=zc.zs.length===ZC.length?[]:ZC.map((z,i)=>i);pintar()}
+function zonGrupo(l){return `<div class="ped zona varias"><div class="x">${l.length}</div><div class="d"><b>Tienes ${l.length} zonas comunes</b><small>Toca «Ya quedó» en cada una cuando la termines</small></div><div class="zl">${l.map(x=>`<div class="zf"><div><b>${esc(x.hab)}</b><span>${esc(x.tipo)}${x.txt?' · '+esc(x.txt):''}</span></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',16)}Ya quedó</button></div>`).join('')}</div></div>`}
+function zonEnviar(){if(!zc.zs.length)return aviso('Toca una o varias zonas');if(!zc.c)return aviso('Toca quién la hace');const c=zc.c;if(c!=='Mantenimiento'){const fn=faltaNombre([c]);if(fn)return exigirNombre(fn,zonEnviar)}
+ const zs=zc.zs.slice().sort((a,b)=>a-b).map(i=>ZC[i]), t=ZT[zc.t], x=zc.txt.trim().replace(/·/g,',').slice(0,200), id0=Date.now();zc={zs:[],t:0,c:'',txt:''};
+ cambiar(s=>{zs.forEach((z,i)=>s.novs.push({id:id0+i,para:'zon',hab:z,tipo:t,txt:x,quien:yo.nombre,hora:hora(),cam:c,ok:null}));reg(s,`${yo.nombre} asignó ${zs.length>1?zs.length+' zonas comunes':'zona común'} a ${c}: ${t} en ${zs.map(z=>z.replace(' · ',', ')).join('; ')}${x?', '+x:''}`)});aviso((zs.length>1?zs.length+' zonas enviadas a ':'Enviado a ')+nom(c),3000)}
 function zonHecha(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} dejó lista la zona común: ${x.tipo} en ${x.hab.replace(' · ',', ')}`)});aviso('Listo. Recepción ya lo ve')}
 function zonQuitar(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.canc=true;reg(s,`${yo.nombre} canceló la zona común: ${x.tipo} en ${x.hab.replace(' · ',', ')}`)})}
-function zonBanda(){if(!yo)return '';return ZN().filter(x=>!x.ok&&x.cam===yo.nombre).map(x=>`<div class="ped zona"><div class="x">${I('tablero',22)}</div><div class="d"><b>${esc(x.tipo)} · ${esc(x.hab)}</b>${x.txt?`<span>${esc(x.txt)}</span>`:''}<small>Zona común · te la asignó recepción a las ${esc(x.hora)}</small></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',18)}Ya quedó</button></div>`).join('')}
+function zonBanda(){if(!yo)return '';const l=ZN().filter(x=>!x.ok&&x.cam===yo.nombre);if(l.length>1)return zonGrupo(l);return l.map(x=>`<div class="ped zona"><div class="x">${I('tablero',22)}</div><div class="d"><b>${esc(x.tipo)} · ${esc(x.hab)}</b>${x.txt?`<span>${esc(x.txt)}</span>`:''}<small>Zona común · te la asignó recepción a las ${esc(x.hora)}</small></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',18)}Ya quedó</button></div>`).join('')}
 function zonCambios(a,b){if(!yo)return false;const A=a.novs.filter(n=>n.para==='zon'), B=b.novs.filter(n=>n.para==='zon'), ant=id=>A.find(x=>x.id===id);
- const nu=B.filter(x=>!x.ok&&x.cam===yo.nombre&&!ant(x.id));if(nu.length){aviso('Zona común para ti: '+nu[0].tipo+' en '+nu[0].hab,6000);sonar('nueva');return true}
+ const nu=B.filter(x=>!x.ok&&x.cam===yo.nombre&&!ant(x.id));if(nu.length){aviso(nu.length>1?'Te asignaron '+nu.length+' zonas comunes ('+nu[0].tipo+')':'Zona común para ti: '+nu[0].tipo+' en '+nu[0].hab,6000);sonar('nueva');return true}
  if(yo.rol==='recep'||yo.rol==='admin'){const he=B.filter(x=>x.ok&&!x.canc&&ant(x.id)&&!ant(x.id).ok);if(he.length){aviso(nom(he[0].okQuien||'')+' dejó lista: '+he[0].tipo+' en '+he[0].hab,4500);sonar('listo');return true}}
  return false}
 function verZonas(){const l=ZN().slice().reverse(), pe=l.filter(x=>!x.ok), he=l.filter(x=>x.ok&&!x.canc), P=zPers();
  const fila=x=>`<div class="nov mnt ${x.ok?'ok':''}"><div class="x">${I('tablero',20)}</div><div class="d"><em>${esc(x.hab)}</em><b>${esc(x.tipo)}</b>${x.txt?' · '+esc(x.txt):''}<small>Responsable ${esc(nom(x.cam))} · la asignó ${esc(nom(x.quien))} ${esc(x.hora)}${x.ok?' · Hecha '+esc(x.ok)+' por '+esc(nom(x.okQuien||x.cam)):''}</small></div>${x.ok?'':`<div class="mbts"><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',15)}Hecha</button><button class="bt sec" onclick="zonQuitar(${x.id})">Cancelar</button></div>`}</div>`;
- return `<h2>Zonas comunes</h2><p class="ayuda">Programa la limpieza, el retoque, la revisión o el mantenimiento de una zona y elige quién la hace. A esa persona le aparece arriba en su pantalla y aquí queda la hora en que la terminó.</p>
- <div class="caja"><h3 style="margin-top:0">Zona</h3><div class="ops">${ZC.map((z,i)=>`<button class="op ${zc.z===i?'on':''}" onclick="zc.z=${i};pintar()">${z}</button>`).join('')}</div>
+ return `<h2>Zonas comunes</h2><p class="ayuda">Toca todas las zonas que le tocan a una persona, qué hay que hacer y quién las hace. Se le envían todas de una vez: le aparecen arriba en su pantalla y aquí queda la hora en que terminó cada una.</p>
+ <div class="caja"><h3 style="margin-top:0">Zonas · puedes tocar varias${zc.zs.length?' <span class="zcu">'+zc.zs.length+' elegida'+(zc.zs.length>1?'s':'')+'</span>':''}</h3><div class="ops">${ZC.map((z,i)=>`<button class="op ${zc.zs.includes(i)?'on':''}" onclick="zonTog(${i})">${z}</button>`).join('')}<button class="op todas" onclick="zonTodas()">${zc.zs.length===ZC.length?'Quitar todas':'Elegir todas'}</button></div>
  <h3 style="margin-top:14px">¿Qué hay que hacer?</h3><div class="ops">${ZT.map((z,i)=>`<button class="op ${zc.t===i?'on':''}" onclick="zc.t=${i};pintar()">${z}</button>`).join('')}</div>
- <h3 style="margin-top:14px">¿Quién la hace?</h3><div class="ops">${P.map((c,i)=>`<button class="op ${zc.c===c?'on':''}" onclick="zc.c=zPers()[${i}];pintar()">${esc(nom(c))}${nom(c)!==c?' · '+esc(c):''}</button>`).join('')}</div>
+ <h3 style="margin-top:14px">¿Quién las hace?</h3><div class="ops">${P.map((c,i)=>`<button class="op ${zc.c===c?'on':''}" onclick="zc.c=zPers()[${i}];pintar()">${esc(nom(c))}${nom(c)!==c?' · '+esc(c):''}</button>`).join('')}</div>
  <input type="text" id="zctxt" style="margin-top:12px" autocomplete="off" maxlength="200" placeholder="Detalle (opcional). Ej.: barrer hojas y limpiar sillas" value="${esc(zc.txt)}" oninput="zc.txt=this.value">
- <div class="bts"><button class="bt" onclick="zonEnviar()">${I('repartir',18)}Asignar</button></div></div>
+ <div class="bts"><button class="bt" onclick="zonEnviar()">${I('repartir',18)}${zc.zs.length>1?'Asignar las '+zc.zs.length+' zonas':'Asignar'}${zc.c&&zc.zs.length?' a '+esc(nom(zc.c)):''}</button></div></div>
  <div class="chips" style="margin-top:18px"><span class="chip"><i style="background:var(--sal)"></i>${pe.length} pendientes</span><span class="chip"><i style="background:var(--lim)"></i>${he.length} hechas</span></div>
  <h2>Pendientes</h2>${pe.map(fila).join('')||'<div class="vacio">Sin zonas pendientes.</div>'}
  <h2>Hechas</h2>${he.map(fila).join('')||'<div class="vacio">Todavía no se ha hecho ninguna.</div>'}`}
