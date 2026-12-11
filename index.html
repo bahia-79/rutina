@@ -274,6 +274,11 @@ details summary{cursor:pointer}
 .esc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}
 .pel{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:16px;padding:12px 14px}.pel>i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tinta);color:#fff;font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
 .pel div{flex:1;min-width:0}.pel b{display:block;font-size:16.5px;letter-spacing:-.02em}.pel span{display:block;font-size:13px;color:var(--gris)}.pel svg{color:var(--gris);flex:none}
+.hoja.tiembla{animation:tiembla .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes tiembla{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(6px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
+.nopasa{display:flex;gap:10px;align-items:center;margin-top:14px;padding:13px 15px;border-radius:14px;background:#ffecec;color:#b3261e;font-weight:600;font-size:15px;line-height:1.3;animation:nopasa .35s ease-out}
+.nopasa svg{flex:none}
+@keyframes nopasa{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -304,7 +309,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612101830';
+const BUILD='202612101909';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -369,7 +374,7 @@ async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'P
  const x=await r.text();return x?JSON.parse(x):null}
 function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d.habs[n]||{})});
  const RR=d.recep&&typeof d.recep==='object'?d.recep:{recep:d.recep||'',nombres:{}};
- return {fecha:d.fecha,recep:RR.recep||'',nombres:NNOM(RR.nombres||{}),pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
+ return {fecha:d.fecha,recep:RR.recep||'',nombres:VIG(NNOM(RR.nombres||{}),RR.nd||{}),nd:{...(RR.nd||{})},pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
 let curarPisos=false;
 function PIS(RR){let p=RR.pisos;if(p&&Object.keys(p).length){try{localStorage.setItem('b79r_pisos',JSON.stringify(p))}catch(e){}curarPisos=false;return p}
  try{p=JSON.parse(localStorage.getItem('b79r_pisos')||'null')}catch(e){p=null}
@@ -391,7 +396,7 @@ function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S
  const env=[], h=hora(), r=[...regs];
  if(Object.keys(dif).length||r.length)env.push(()=>rpc('b79r_habs',{p_cambios:dif,p_hora:h,p_reg:r.join(' · ')||null}));
  S.novs.forEach(n=>{const o=antes.novs.find(x=>x.id===n.id);if(!o||JSON.stringify(o)!==JSON.stringify(n))env.push(()=>rpc('b79r_nov',{p_id:n.id,p_datos:n}))});
- if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)){const pd={recep:S.recep,nombres:{...S.nombres},pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
+ if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)){const pd={recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
  if(JSON.stringify(S.camareras)!==JSON.stringify(antes.camareras))env.push(()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:S.camareras}));
  enviar(env)}
 async function enviar(env){gen++;pendientes++;ultimoEnvio=Date.now();
@@ -442,7 +447,7 @@ setInterval(()=>{if(!S||!yo||document.hidden)return;
  if(yo.rol==='recep'&&!pendientes&&enLinea){const v=Object.entries(S.habs).filter(([n,h])=>espera(h)&&!h.falt&&camsDe(h).length&&Date.now()-h.env>LIM(h));
   if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;reg(s,`FALTA: ${camTxt(h)} no aceptó a tiempo el checkout de la ${n} (más de ${h.libre?5:15} min)`)}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
   else if(migrar.cams||migrar.habs.length){const mh=migrar.habs.splice(0), mc=migrar.cams, dif={};migrar.cams=false;mh.forEach(n=>dif[n]={cam:S.habs[n].cam});enviar([...(mc?[()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:CAMS})]:[]),...(mh.length?[()=>rpc('b79r_habs',{p_cambios:dif,p_hora:hora(),p_reg:null})]:[])])}
-  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},pisos:{...S.pisos}}})])}
+  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pisos:{...S.pisos}}})])}
   else if(tab==='repartir'&&!hoja&&Object.values(S.habs).some(espera))pintar()}},20000);
 /* la página se actualiza sola cuando hay versión nueva (si nadie está escribiendo) */
 setInterval(async()=>{if(location.protocol==='file:'||document.hidden||hoja||pendientes)return;
@@ -462,10 +467,15 @@ const nom=k=>(S&&S.nombres[k])||NOM0[k]||k, nomL=k=>S.nombres[k]?S.nombres[k]+' 
 function editarPisos(){const v={}, T={...PISOS0,...S.pisos};Object.keys(T).sort((a,b)=>a-b).forEach(n=>{const p=T[n];v[p]=(v[p]?v[p]+', ':'')+n});hoja={tipo:'pisos',v};pintar()}
 function guardarPisos(){const np={}, malos=[];for(let p=1;p<=8;p++)((hoja.v[p]||'').match(/\d+/g)||[]).forEach(x=>{const n=NUM_DE[parseInt(x,10)];if(!n)malos.push(x);else np[n]=p});
  if(malos.length)return aviso('No existe la habitación '+malos.join(', '),3500);hoja=null;cambiar(s=>{s.pisos=np;reg(s,`${yo.nombre} actualizó los pisos de las habitaciones`)});aviso('Pisos guardados')}
+const turno=()=>new Date(Date.now()-11*3600e3).toISOString().slice(0,10); /* el día de trabajo cambia a las 6:00 a. m. de Colombia */
+function VIG(o,nd){CAMS.forEach(k=>{if(o[k]&&nd[k]!==turno())delete o[k]});return o}
+setInterval(()=>{if(!S)return;const a=JSON.stringify(S.nombres);VIG(S.nombres,S.nd||{});if(a!==JSON.stringify(S.nombres)&&!hoja)pintar()},30000);
 const faltaNombre=cs=>cs.find(k=>!(S.nombres[k]||NOM0[k]));
-function exigirNombre(k,lu){hoja={tipo:'nombre',n:k,txt:'',luego:lu,prev:hoja&&hoja.tipo!=='nombre'?hoja:null};pintar();setTimeout(()=>$('#nomtxt')&&$('#nomtxt').focus(),60)}
+const nomMalo=v=>v.length<3||/^(camarera|supervisi|recepci|nombre)/i.test(v)||!/[a-záéíóúñ]{3}/i.test(v);
+function tiembla(){setTimeout(()=>{const h=$('.hoja');if(h){h.classList.remove('tiembla');void h.offsetWidth;h.classList.add('tiembla')}const i=$('#nomtxt');i&&i.focus();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}},40)}
+function exigirNombre(k,lu){hoja={tipo:'nombre',n:k,txt:'',luego:lu,prev:hoja&&hoja.tipo!=='nombre'?hoja:null};pintar();tiembla()}
 function pedirNombre(k){hoja={tipo:'nombre',n:k,txt:S.nombres[k]||''};pintar();setTimeout(()=>$('#nomtxt')&&$('#nomtxt').focus(),60)}
-function guardarNombre(){const k=hoja.n, v=(hoja.txt||'').trim().slice(0,30), lu=hoja.luego, pv=hoja.prev||null;if(lu&&!v){aviso('Escribe el nombre para poder enviar',2600);return}hoja=pv;if(lu)setTimeout(lu,0);cambiar(s=>{if(v)s.nombres[k]=v;else delete s.nombres[k];if(k==='Recepción')s.recep=v});aviso(v?'Nombre guardado: '+v:'Nombre quitado')}
+function guardarNombre(){const k=hoja.n, v=(hoja.txt||'').trim().slice(0,30), lu=hoja.luego, pv=hoja.prev||null;if((lu||v)&&nomMalo(v)){hoja.mal=1;pintar();tiembla();return}hoja=pv;if(lu)setTimeout(lu,0);cambiar(s=>{s.nd=s.nd||{};if(v){s.nombres[k]=v;s.nd[k]=turno()}else{delete s.nombres[k];delete s.nd[k]}if(k==='Recepción')s.recep=v});aviso(v?'Nombre guardado: '+v:'Nombre quitado')}
 function botonNombre(k,chico){return `<button class="nombrebt ${chico?'chico':''}" onclick="pedirNombre('${esc(k)}')">${I('user',chico?15:17)}${S.nombres[k]?`${esc(S.nombres[k])} · Cambiar nombre`:'Asignar nombre'}</button>`}
 const clase=h=>(h.aseo&&h.estado!=='noclear'?h.aseo:h.estado);
 const camsDe=h=>Array.isArray(h.cam)?h.cam:(h.cam?[h.cam]:[]), camTxt=h=>camsDe(h).join(' + '), unoOVarias=a=>a.length===0?null:a.length===1?a[0]:a;
@@ -687,9 +697,9 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  ${[1,2,3,4,5,6,7,8].map(p=>`<div class="pfila"><b>Piso ${p}</b><input type="text" id="pis${p}" autocomplete="off" placeholder="Ej.: 9, 10, 11, 12" value="${esc(hoja.v[p]||'')}" oninput="hoja.v[${p}]=this.value"></div>`).join('')}
  <p class="ayuda" style="margin:12px 0 0">${(x=>x.length?'Sin piso todavía: '+x.join(', '):'Todas las habitaciones tienen piso.')(Object.keys(TIPO_DE).filter(n=>!pisoDe(n)).sort((a,b)=>a-b))}</p>
  <div class="bts"><button class="bt" onclick="guardarPisos()">${I('ok',19)}Guardar pisos</button></div></div></div>`;
- if(hoja.tipo==='nombre')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b style="font-size:26px">${hoja.luego?'¿Quién es '+esc(n)+' hoy?':'Asignar nombre'}</b><span>${hoja.luego?'Escribe el nombre y la habitación se envía. Sin nombre no se puede enviar.':esc(n)+' · para saber quién está hoy en este puesto'}</span></div><button class="cerrar" onclick="hoja=null;pintar()">${I('x',17)}</button></div>
+ if(hoja.tipo==='nombre')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b style="font-size:26px">${hoja.luego?'¿Quién es '+esc(n)+' hoy?':'Asignar nombre'}</b><span>${hoja.luego?'Escribe el nombre real de quien vino hoy y la habitación se envía.':esc(n)+' · para saber quién está hoy en este puesto'}</span></div><button class="cerrar" onclick="hoja=null;pintar()">${I('x',17)}</button></div>
  <h3>Nombre</h3><input type="text" id="nomtxt" autocomplete="off" placeholder="Ej.: María" value="${esc(hoja.txt||'')}" oninput="hoja.txt=this.value" onkeydown="if(event.key==='Enter')guardarNombre()">
- <div class="bts">${S.nombres[n]&&!hoja.luego?`<button class="bt rojo" onclick="hoja.txt='';guardarNombre()">Quitar nombre</button>`:''}<button class="bt" onclick="guardarNombre()">${I('ok',19)}${hoja.luego?'Guardar y enviar':'Guardar'}</button></div></div></div>`;
+ <div class="bts">${S.nombres[n]&&!hoja.luego?`<button class="bt rojo" onclick="hoja.txt='';guardarNombre()">Quitar nombre</button>`:''}<button class="bt" onclick="guardarNombre()">${I('ok',19)}${hoja.luego?'Guardar y enviar':'Guardar'}</button></div>${hoja.luego||hoja.mal?`<div class="nopasa">${I('nov',20)}<span>${hoja.mal?'Ese no es un nombre real. ':'No puedes avanzar todavía. '}Escribe el nombre de la persona que está hoy como ${esc(n)}.</span></div>`:''}<div hidden></div></div></div>`;
  if(hoja.tipo==='dev')return `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b>${n}</b><span>Devolver a ${esc(camTxt(h))}</span></div><button class="cerrar" onclick="hoja=null;pintar()">${I('x',17)}</button></div>
  <h3>¿Qué le falta?</h3><textarea id="devtxt" rows="2" placeholder="Ej.: falta limpiar el espejo del baño" oninput="hoja.txt=this.value">${esc(hoja.txt||'')}</textarea>
  <div class="bts"><button class="bt rojo2" onclick="devolver()">${I('undo',17)}Devolver a la camarera</button></div></div></div>`;
