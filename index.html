@@ -337,9 +337,9 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612111301';
+const BUILD='202612111308';
 const SOLO_CAM=false;
-const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito'};
+const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
 function NORM(h){migrar.habs=[];for(const n in h){const c=h[n].cam, q=Array.isArray(c)?c.map(nuevoN):c?nuevoN(c):c;if(JSON.stringify(q)!==JSON.stringify(c)){h[n].cam=q;migrar.habs.push(n)}}return h}
 function NNOM(o){const r={};for(const k in o){const q=nuevoN(k);if(!(q in r)||q===k)r[q]=o[k]}return r}
@@ -393,6 +393,7 @@ function rdReporte(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
 if(!SOLO_CAM&&/supervis|leonel|karen/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'sup',nombre:/2|leonel/i.test(location.hash+location.search)?'Supervisión 2':'Supervisión'}));
 if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
+if(/oficios|celes/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'ofi',nombre:'Oficios varios'}));
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
 var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search);
 if(location.hash)history.replaceState(null,'',location.pathname);
@@ -538,12 +539,12 @@ function verIngresos(){const hoy=IG().slice().reverse(), esp=Object.keys(S.habs)
  <h2>Entregas de hoy</h2>${hoy.map(x=>fila(x)).join('')||'<div class="vacio">Todavía no se ha entregado ninguna habitación hoy.</div>'}
  <h2>Buscar una entrega anterior</h2><div class="caja"><input type="text" id="igbus" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Escribe el número de la habitación, ej.: 44" value="${esc(igBus)}" oninput="igBus=this.value;if(!dias)cargarDias();else pintar()"></div>${bus}`}
 /* zonas comunes: recepción las asigna a un responsable y queda la hora en que se hicieron */
-const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Aseo','Limpieza','Limpieza y filtración','Retoque','Revisión','Mantenimiento','Instalación','Reparación'], zPers=()=>[...EQ(),'Mantenimiento'];
+const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Aseo','Limpieza','Limpieza y filtración','Retoque','Revisión','Mantenimiento','Instalación','Reparación'], zPers=()=>[...EQ(),'Mantenimiento','Oficios varios'];
 let zc={zs:[],t:0,c:'',txt:''};
 function zonTog(i){const k=zc.zs.indexOf(i);if(k<0)zc.zs.push(i);else zc.zs.splice(k,1);pintar()}
 function zonTodas(){zc.zs=zc.zs.length===ZC.length?[]:ZC.map((z,i)=>i);pintar()}
 function zonGrupo(l){return `<div class="ped zona varias"><div class="x">${l.length}</div><div class="d"><b>Tienes ${l.length} zonas comunes</b><small>Toca «Ya quedó» en cada una cuando la termines</small></div><div class="zl">${l.map(x=>`<div class="zf"><div><b>${esc(x.hab)}</b><span>${esc(x.tipo)}${x.txt?' · '+esc(x.txt):''}</span></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',16)}Ya quedó</button></div>`).join('')}</div></div>`}
-function zonEnviar(){if(!zc.zs.length)return aviso('Toca una o varias zonas');if(!zc.c)return aviso('Toca quién la hace');const c=zc.c;if(c!=='Mantenimiento'){const fn=faltaNombre([c]);if(fn)return exigirNombre(fn,zonEnviar)}
+function zonEnviar(){if(!zc.zs.length)return aviso('Toca una o varias zonas');if(!zc.c)return aviso('Toca quién la hace');const c=zc.c;if(c!=='Mantenimiento'&&c!=='Oficios varios'){const fn=faltaNombre([c]);if(fn)return exigirNombre(fn,zonEnviar)}
  const zs=zc.zs.slice().sort((a,b)=>a-b).map(i=>ZC[i]), t=ZT[zc.t], x=zc.txt.trim().replace(/·/g,',').slice(0,200), id0=Date.now();zc={zs:[],t:0,c:'',txt:''};
  cambiar(s=>{zs.forEach((z,i)=>s.novs.push({id:id0+i,para:'zon',hab:z,tipo:t,txt:x,quien:yo.nombre,hora:hora(),cam:c,ok:null}));reg(s,`${yo.nombre} asignó ${zs.length>1?zs.length+' zonas comunes':'zona común'} a ${c}: ${t} en ${zs.map(z=>z.replace(' · ',', ')).join('; ')}${x?', '+x:''}`)});aviso((zs.length>1?zs.length+' zonas enviadas a ':'Enviado a ')+nom(c),3000)}
 function zonHecha(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} dejó lista la zona común: ${x.tipo} en ${x.hab.replace(' · ',', ')}`)});aviso('Listo. Recepción ya lo ve')}
@@ -614,9 +615,9 @@ setInterval(()=>{if(!document.hidden)traer()},4000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)traer(true)});
 
 /* ===== Vista ===== */
-let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null');if(yo&&yo.rol==='sup'&&!SUPS.includes(yo.nombre))yo.nombre='Supervisión';let  tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='mant'?'nov':yo&&yo.rol==='sup'?'revisar':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null, buzon=null, buzonTxt='';
+let yo=JSON.parse(localStorage.getItem('b79r_yo')||'null');if(yo&&yo.rol==='sup'&&!SUPS.includes(yo.nombre))yo.nombre='Supervisión';let  tab=yo&&yo.rol==='cam'?'mias':yo&&yo.rol==='ofi'?'ing':yo&&yo.rol==='mant'?'nov':yo&&yo.rol==='sup'?'revisar':'repartir', hoja=null, rep={cams:[],aseo:'salida',ingreso:false,lista:[],txt:''}, dias=null, buzon=null, buzonTxt='';
 const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':r==='sup'?'revisar':r==='admin'?'rep':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
+function entrar(r,n){yo={rol:r,nombre:n};localStorage.setItem('b79r_yo',JSON.stringify(yo));tab=r==='recep'?'repartir':r==='cam'?'mias':r==='sup'?'revisar':r==='admin'?'rep':r==='ofi'?'ing':'nov';try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){};pintar()}
 function salir(){yo=null;localStorage.removeItem('b79r_yo');hoja=null;pintar()}
 function aviso(t,ms){document.querySelectorAll('.aviso').forEach(x=>x.remove());const d=document.createElement('div');d.className='aviso';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),ms||2000)}
 const nom=k=>(S&&S.nombres[k])||NOM0[k]||k, nomL=k=>S.nombres[k]?S.nombres[k]+' · '+k:k;
@@ -640,7 +641,7 @@ const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>camsDe(h).includes(c)&&
 const orden={en_curso:0,pendiente:1,hecha:2}, PESO={salida:0,toallas:1,limpieza:2,retoque:3};
 const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
 
-if(SOLO_CAM&&yo&&yo.rol!=='cam'){yo=null;tab='mias'}
+if(SOLO_CAM&&yo&&yo.rol!=='cam'&&yo.rol!=='ofi'){yo=null;tab='mias'}
 function pintar(){
  const foco=document.activeElement, fid=foco&&foco.id, pos=foco&&foco.selectionStart, sh=$('.hoja')&&$('.hoja').scrollTop;
  let h;
@@ -662,14 +663,15 @@ function inicio(){const r=(ic,fn,t,d)=>`<button class="rol" onclick="${fn}"><i c
  return `<div class="inicio"><i class="tile logo">${LOGO}</i><h1>Bahía 79 <span>Rutina diaria</span></h1><p>${SOLO_CAM?'Camareras · toca la tuya':'¿Quién eres?'}</p><div class="roles">
  ${SOLO_CAM?'':r('recep',"entrar('recep','Recepción')",esc(nom('Recepción')),(S.nombres['Recepción']?'Recepción · ':'')+'Reparte las habitaciones y ve el avance en vivo')}
  ${S.camareras.map(c=>r('cam',`entrar('cam','${esc(c)}')`,esc(nom(c)),(S.nombres[c]?esc(c)+' · ':'')+tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length+' habitaciones por hacer')).join('')}
+ ${r('user',"entrar('ofi','Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entrega la habitación con la firma del huésped y reporta novedades')}
  ${SOLO_CAM?'':SUPS.map(k=>r('sup',`entrar('sup','${k}')`,esc(nom(k)),`${nom(k)!==k?k+' · ':''}Revisa las habitaciones y reporta a recepción · ${porRevisar().length} por revisar${porHacer(k)?' · '+porHacer(k)+' para asear':''}`)).join('')}
  ${SOLO_CAM?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
  ${SOLO_CAM?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
 function cabecera(){const p=NV().filter(n=>!n.ok).length, r=yo.rol==='recep';
- const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
+ const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='ofi'?[['ing','Ingresos'],['nov','Mantenimiento'],['todas','Todas']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
  if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
  return `<header><div class="h1"><div class="marca"><button class="tile volver" onclick="salir()" title="Volver al inicio" aria-label="Volver al inicio">${LOGO}</button><div><b>Bahía 79 <span>Rutina diaria</span></b><small><i class="vivo ${enLinea?'':'off'}"></i>${(f=>f[0].toUpperCase()+f.slice(1))(fechaLarga(S.fecha))}</small></div></div>
- <button class="quien" onclick="salir()">${I(yo.rol,16)}<span>${esc(nom(yo.nombre))}</span><em>Cambiar</em></button></div>
+ <button class="quien" onclick="salir()">${I(yo.rol==='ofi'?'user':yo.rol,16)}<span>${esc(nom(yo.nombre))}</span><em>Cambiar</em></button></div>
  <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''} ${k==='buzon'?'naranja':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();if(tab==='buzon')cargarBuzon();pintar()">${I(k==='nov'?'mant':k==='zon'?'tablero':k==='ing'?'ingreso':k,17)}<span>${t}</span>${k==='nov'&&p?`<b>${p}</b>`:''}${k==='rep'&&yo.rol!=='sup'&&RP().filter(n=>!n.ok).length?`<b>${RP().filter(n=>!n.ok).length}</b>`:''}${k==='mias'&&yo.rol==='sup'&&porHacer(yo.nombre)?`<b>${porHacer(yo.nombre)}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
  ${enLinea?'':'<div class="sinred">Sin conexión. Revisa el internet; lo que marques ahora puede no guardarse.</div>'}
  ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
