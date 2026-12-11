@@ -268,6 +268,9 @@ details summary{cursor:pointer}
 .igotra{display:flex;gap:8px}.igotra input{flex:1;min-width:0}.igotra .bt{flex:0 0 auto}.igf{cursor:pointer}.igf .mbts{width:auto}
 @media(max-width:560px){.igdat{grid-template-columns:1fr}.igf .mbts{display:none}}
 .igdel{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:12px;font-size:14.5px;font-weight:600;color:var(--rojot)}.igconf{background:var(--rojof);border-radius:18px;padding:14px 16px;margin-top:14px}.igconf b{display:block;font-size:16.5px;color:#8a1c12}.igconf span{display:block;font-size:14px;color:#8a1c12;margin-top:2px}.ignota{text-align:center;font-size:13px;color:var(--gris);margin-top:14px}
+.pinv{z-index:95}.pinin{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:22px;position:relative;max-width:380px}.pinin .igx{position:absolute;left:18px;top:16px}.pint{width:60px;height:60px;border-radius:18px;margin-top:26px}.pinn{font-size:15px;color:var(--gris);font-weight:600;margin-top:12px}.pinin h2{margin:4px 0 4px;font-size:24px}.pinin p{margin:0;font-size:14.5px;color:var(--gris)}
+.pinp{display:flex;gap:16px;margin:24px 0 6px}.pinp i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px #c7c7cc;transition:background .12s}.pinp i.on{background:var(--tinta);box-shadow:none}.pinp.mal{animation:nopasa .35s ease-out}.pine{height:20px;font-size:14px;font-weight:600;color:var(--rojot)}
+.pint2{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin-top:10px}.pint2 button{width:76px;height:76px;border-radius:50%;background:var(--panel);font-size:29px;font-weight:500;color:var(--tinta);display:grid;place-items:center;transition:background .1s}.pint2 button:active{background:#d2d2d7}.pint2 button.b{background:transparent}.pinin small{margin-top:20px;font-size:12.5px;color:var(--gris);max-width:280px}
 .op.todas{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);color:var(--tinta)}.zcu{font-size:12.5px;font-weight:700;background:#7d52d9;color:#fff;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle;letter-spacing:0}
 .ped.zona{background:#F3EEFF}.ped.zona .x{background:#7d52d9}.ped.act{background:var(--rojof);box-shadow:0 0 0 3px rgba(224,43,43,.22);animation:latechk 1.2s infinite}.ped.act .x{background:var(--rojot)}.ped.act .d b{color:#B3261E}
 .prioaut{margin-top:8px;font-size:13.5px;color:var(--gris)}.prioaut b{color:var(--tinta);text-transform:capitalize}
@@ -338,7 +341,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612111312';
+const BUILD='202612111317';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -394,7 +397,6 @@ function rdReporte(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
 if(!SOLO_CAM&&/supervis|leonel|karen/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'sup',nombre:/2|leonel/i.test(location.hash+location.search)?'Supervisión 2':'Supervisión'}));
 if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
-if(/oficios|celes/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'ofi',nombre:'Oficios varios'}));
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
 var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search);
 if(location.hash)history.replaceState(null,'',location.pathname);
@@ -404,7 +406,7 @@ async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'P
  const x=await r.text();return x?JSON.parse(x):null}
 function armar(d){const h={};Object.keys(TIPO_DE).forEach(n=>h[n]={...BASE,...(d.habs[n]||{})});
  const RR=d.recep&&typeof d.recep==='object'?d.recep:{recep:d.recep||'',nombres:{}};
- return {fecha:d.fecha,recep:RR.recep||'',nombres:VIG(NNOM(RR.nombres||{}),RR.nd||{}),nd:{...(RR.nd||{})},pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
+ return {fecha:d.fecha,recep:RR.recep||'',nombres:VIG(NNOM(RR.nombres||{}),RR.nd||{}),nd:{...(RR.nd||{})},pins:{...(RR.pins||{})},pisos:PIS(RR),camareras:(migrar.cams=JSON.stringify(d.camareras||[])!==JSON.stringify(CAMS),[...CAMS]),habs:NORM(h),novs:d.novs||[],historial:d.historial||[]}}
 let curarPisos=false;
 function PIS(RR){let p=RR.pisos;if(p&&Object.keys(p).length){try{localStorage.setItem('b79r_pisos',JSON.stringify(p))}catch(e){}curarPisos=false;return p}
  try{p=JSON.parse(localStorage.getItem('b79r_pisos')||'null')}catch(e){p=null}
@@ -426,7 +428,7 @@ function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S
  const env=[], h=hora(), r=[...regs];
  if(Object.keys(dif).length||r.length)env.push(()=>rpc('b79r_habs',{p_cambios:dif,p_hora:h,p_reg:r.join(' · ')||null}));
  S.novs.forEach(n=>{const o=antes.novs.find(x=>x.id===n.id);if(!o||JSON.stringify(o)!==JSON.stringify(n))env.push(()=>rpc('b79r_nov',{p_id:n.id,p_datos:n}))});
- if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)){const pd={recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
+ if(S.recep!==antes.recep||JSON.stringify(S.nombres)!==JSON.stringify(antes.nombres)||JSON.stringify(S.pisos)!==JSON.stringify(antes.pisos)||JSON.stringify(S.pins||{})!==JSON.stringify(antes.pins||{})){const pd={recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},pisos:{...S.pisos}};env.push(()=>rpc('b79r_meta',{p_clave:'recep',p_datos:pd}))}
  if(JSON.stringify(S.camareras)!==JSON.stringify(antes.camareras))env.push(()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:S.camareras}));
  enviar(env)}
 async function enviar(env){gen++;pendientes++;ultimoEnvio=Date.now();
@@ -492,6 +494,25 @@ function prioTxt(){if(mt.pri)return 'Prioridad: <b>alta</b> (marcada como urgent
 const bloqueada=n=>S.novs.some(x=>x.bloq&&!x.ok&&x.hab===n), porActivar=()=>S.novs.filter(x=>x.bloq&&x.ok&&!x.act);
 setInterval(()=>{if(S&&yo&&yo.rol==='recep'&&porActivar().length)sonar('alerta')},20000);
 function bloqBanda(){if(!yo||yo.rol!=='recep')return '';return porActivar().map(x=>`<div class="ped act"><div class="x">${esc(x.hab)}</div><div class="d"><b>La ${esc(x.hab)} ya quedó arreglada</b><span>Actívala de nuevo en LobbyPMS</span><small>${esc(x.tipo)} · resuelto ${esc(x.ok)}${x.okQuien?' por '+esc(nom(x.okQuien)):''}</small></div><button class="bt rojo2" onclick="activada(${x.id})">${I('ok',18)}Ya la activé</button></div>`).join('')}
+/* PIN del puesto Oficios varios */
+let pin=null, pinDel=false;
+async function pinHash(k,v){const tx='b79|'+k+'|'+v;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(tx));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(let r=0;r<64;r++)for(const c of tx+r)h=(h*33^c.charCodeAt(0))>>>0;return 's'+h.toString(16)}}
+function pinPedir(k){pin={k,modo:(S.pins||{})[k]?'entrar':'crear',v:'',v1:'',err:''};pinPintar()}
+function pinCerrar(){pin=null;const e=$('#pinv');if(e)e.remove()}
+function pinPintar(){let e=$('#pinv');if(!e){e=document.createElement('div');e.id='pinv';e.className='igv pinv';document.body.appendChild(e)}
+ const ti=pin.modo==='entrar'?'Escribe tu PIN':pin.v1?'Repite el PIN':'Crea un PIN de 4 números', su=pin.modo==='entrar'?'Solo '+esc(nom(pin.k))+' lo sabe':pin.v1?'Para confirmar que quedó bien':'Es la primera vez. Este PIN se pedirá siempre para entrar como '+esc(nom(pin.k));
+ e.innerHTML=`<div class="igin pinin"><button class="igx" onclick="pinCerrar()" aria-label="Cerrar">${I('x',20)}</button><i class="tile pint">${I('candado',26)}</i><b class="pinn">${esc(nom(pin.k))}</b><h2>${ti}</h2><p>${su}</p>
+ <div class="pinp ${pin.err?'mal':''}">${[0,1,2,3].map(i=>`<i class="${i<pin.v.length?'on':''}"></i>`).join('')}</div><div class="pine">${esc(pin.err)}</div>
+ <div class="pint2">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pinTec('${n}')">${n}</button>`).join('')}<span></span><button onclick="pinTec('0')">0</button><button class="b" onclick="pinTec('x')" aria-label="Borrar">${I('undo',20)}</button></div>
+ ${pin.modo==='entrar'?'<small>¿Olvidaste el PIN? Supervisión o Administración lo pueden borrar en «Ingresos».</small>':''}</div>`}
+async function pinTec(d){if(!pin||pin.oc)return;pin.err='';if(d==='x'){pin.v=pin.v.slice(0,-1);return pinPintar()}if(pin.v.length>=4)return;pin.v+=d;pinPintar();if(pin.v.length<4)return;
+ pin.oc=true;const k=pin.k, h=await pinHash(k,pin.v);await new Promise(r=>setTimeout(r,180));if(!pin)return;pin.oc=false;
+ if(pin.modo==='entrar'){if(h===(S.pins||{})[k]){pinCerrar();entrar('ofi',k)}else{pin.v='';pin.err='PIN incorrecto';pinPintar()}return}
+ if(!pin.v1){pin.v1=h;pin.v='';return pinPintar()}
+ if(h!==pin.v1){pin.v='';pin.v1='';pin.err='No coinciden. Empieza otra vez';return pinPintar()}
+ cambiar(s=>{s.pins={...(s.pins||{}),[k]:h};reg(s,'Se creó el PIN de '+k)});pinCerrar();entrar('ofi',k);aviso('PIN guardado',2500)}
+function pinBorrar(k){pinDel=false;cambiar(s=>{const o={...(s.pins||{})};delete o[k];s.pins=o;reg(s,`${yo.nombre} borró el PIN de ${k}`)});aviso('PIN borrado. Al entrar se crea uno nuevo',4000)}
+const pinZona=()=>yo&&(yo.rol==='sup'||yo.rol==='admin')&&(S.pins||{})['Oficios varios']?(pinDel?`<div class="igconf"><b>¿Borrar el PIN de ${esc(nom('Oficios varios'))}?</b><span>La próxima vez que entre tendrá que crear uno nuevo.</span><div class="bts"><button class="bt sec" onclick="pinDel=false;pintar()">No</button><button class="bt rojo2" onclick="pinBorrar('Oficios varios')">Sí, borrar el PIN</button></div></div>`:`<button class="igdel" style="color:var(--gris)" onclick="pinDel=true;pintar()">${I('candado',15)}Borrar el PIN de ${esc(nom('Oficios varios'))}</button>`):'';
 /* ingresos: entrega de la habitación con lista revisada y firma del huésped en la pantalla */
 const ING=['Toallas','Jabón y jabonera','Papel higiénico','Televisor y control','Aire acondicionado y control','Baño, inodoro y ducha','Cama y sábanas','Ventanas y puertas','Luces y lámparas','Muebles y nevera'];
 let ig=null, igNum='', igBus='';
@@ -540,7 +561,7 @@ function verIngresos(){const hoy=IG().slice().reverse(), esp=Object.keys(S.habs)
  <h2>Llegan hoy</h2>${esp.length?`<div class="iggrid">${esp.map(n=>{const x=igDe(n);return x?`<button class="ight ok" onclick="igVer(${x.id})"><b>${n}</b><span>${I('okok',14)}Firmada ${esc(x.hora)}</span></button>`:`<button class="ight" onclick="igAbrir('${n}')"><b>${n}</b><span>Hacer entrega</span></button>`}).join('')}</div>`:'<div class="vacio" style="padding:18px">Recepción todavía no ha marcado habitaciones con ingreso para hoy.</div>'}
  <div class="caja" style="margin-top:14px"><h3 style="margin-top:0">Otra habitación</h3><div class="igotra"><input type="text" id="ignum" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Número, ej.: 44" value="${esc(igNum)}" oninput="igNum=this.value" onkeydown="if(event.key==='Enter')igAbrir(igNum)"><button class="bt" onclick="igAbrir(igNum)">${I('ingreso',18)}Hacer entrega</button></div></div>
  <h2>Entregas de hoy</h2>${hoy.map(x=>fila(x)).join('')||'<div class="vacio">Todavía no se ha entregado ninguna habitación hoy.</div>'}
- <h2>Buscar una entrega anterior</h2><div class="caja"><input type="text" id="igbus" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Escribe el número de la habitación, ej.: 44" value="${esc(igBus)}" oninput="igBus=this.value;if(!dias)cargarDias();else pintar()"></div>${bus}`}
+ <h2>Buscar una entrega anterior</h2><div class="caja"><input type="text" id="igbus" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Escribe el número de la habitación, ej.: 44" value="${esc(igBus)}" oninput="igBus=this.value;if(!dias)cargarDias();else pintar()"></div>${bus}${pinZona()}`}
 /* zonas comunes: recepción las asigna a un responsable y queda la hora en que se hicieron */
 const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p)], ZT=['Aseo','Limpieza','Limpieza y filtración','Retoque','Revisión','Mantenimiento','Instalación','Reparación'], zPers=()=>[...EQ(),'Mantenimiento','Oficios varios'];
 let zc={zs:[],t:0,c:'',txt:''};
@@ -607,7 +628,7 @@ setInterval(()=>{if(!S||!yo||document.hidden)return;
  if(yo.rol==='recep'&&!pendientes&&enLinea){const v=Object.entries(S.habs).filter(([n,h])=>espera(h)&&!h.falt&&camsDe(h).length&&Date.now()-h.env>LIM(h));
   if(v.length){cambiar(s=>v.forEach(([n])=>{const h=s.habs[n];h.falt=true;{const q=paraTodas(h)?(h.lib||[]):camsDe(h);reg(s,q.length?`FALTA: ${q.join(' + ')} no aceptó a tiempo el checkout de la ${n} (más de 10 min)`:`Nadie aceptó el checkout de la ${n} en 10 min (todas estaban ocupadas)`)}}));aviso('Sin aceptar: checkout de la '+v.map(x=>x[0]).join(', '),6000);sonar('alerta')}
   else if(migrar.cams||migrar.habs.length){const mh=migrar.habs.splice(0), mc=migrar.cams, dif={};migrar.cams=false;mh.forEach(n=>dif[n]={cam:S.habs[n].cam});enviar([...(mc?[()=>rpc('b79r_meta',{p_clave:'camareras',p_datos:CAMS})]:[]),...(mh.length?[()=>rpc('b79r_habs',{p_cambios:dif,p_hora:hora(),p_reg:null})]:[])])}
-  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pisos:{...S.pisos}}})])}
+  else if(curarPisos){curarPisos=false;enviar([()=>rpc('b79r_meta',{p_clave:'recep',p_datos:{recep:S.recep,nombres:{...S.nombres},nd:{...(S.nd||{})},pins:{...(S.pins||{})},pisos:{...S.pisos}}})])}
   else if(tab==='repartir'&&!hoja&&Object.values(S.habs).some(espera))pintar()}},20000);
 /* la página se actualiza sola cuando hay versión nueva (si nadie está escribiendo) */
 setInterval(async()=>{if(location.protocol==='file:'||document.hidden||hoja||pendientes)return;
@@ -644,6 +665,7 @@ const tareasDe=c=>Object.entries(S.habs).filter(([n,h])=>camsDe(h).includes(c)&&
 const orden={en_curso:0,pendiente:1,hecha:2}, PESO={salida:0,toallas:1,limpieza:2,retoque:3};
 const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
 
+if(yo&&yo.rol==='ofi'){yo=null;localStorage.removeItem('b79r_yo')}
 if(SOLO_CAM&&yo&&yo.rol!=='cam'&&yo.rol!=='ofi'){yo=null;tab='mias'}
 function pintar(){
  const foco=document.activeElement, fid=foco&&foco.id, pos=foco&&foco.selectionStart, sh=$('.hoja')&&$('.hoja').scrollTop;
@@ -666,7 +688,7 @@ function inicio(){const r=(ic,fn,t,d)=>`<button class="rol" onclick="${fn}"><i c
  return `<div class="inicio"><i class="tile logo">${LOGO}</i><h1>Bahía 79 <span>Rutina diaria</span></h1><p>${SOLO_CAM?'Camareras · toca la tuya':'¿Quién eres?'}</p><div class="roles">
  ${SOLO_CAM?'':r('recep',"entrar('recep','Recepción')",esc(nom('Recepción')),(S.nombres['Recepción']?'Recepción · ':'')+'Reparte las habitaciones y ve el avance en vivo')}
  ${S.camareras.map(c=>r('cam',`entrar('cam','${esc(c)}')`,esc(nom(c)),(S.nombres[c]?esc(c)+' · ':'')+tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length+' habitaciones por hacer')).join('')}
- ${r('user',"entrar('ofi','Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entrega la habitación con la firma del huésped y reporta novedades')}
+ ${r('candado',"pinPedir('Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entra con su PIN · Entrega la habitación con la firma del huésped')}
  ${SOLO_CAM?'':SUPS.map(k=>r('sup',`entrar('sup','${k}')`,esc(nom(k)),`${nom(k)!==k?k+' · ':''}Revisa las habitaciones y reporta a recepción · ${porRevisar().length} por revisar${porHacer(k)?' · '+porHacer(k)+' para asear':''}`)).join('')}
  ${SOLO_CAM?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
  ${SOLO_CAM?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
