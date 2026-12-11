@@ -244,6 +244,7 @@ details summary{cursor:pointer}
 .nov.mnt.urg{box-shadow:inset 0 0 0 2px var(--rojot)}
 .mbts{display:flex;gap:7px;flex:none}.mbts .bt{flex:none;padding:11px 14px;font-size:14px}
 @media(max-width:620px){.mbts{width:100%}.mbts .bt{flex:1}.ordfila{flex-direction:column;align-items:stretch}}
+.cuenta{margin-top:9px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--tinta);opacity:.42;font-variant-numeric:tabular-nums}.cuenta.poco{color:var(--rojot);opacity:.7}.cuenta.venc{color:var(--rojot);opacity:.9}
 /* checkout ahora, pisos y reporte */
 .chk{margin-top:16px;background:var(--panel);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr 330px;gap:10px 16px;align-items:center}
 .chk1 b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.02em}.chk1 b svg{color:var(--rojot)}.chk1 span{display:block;font-size:13.5px;color:var(--gris);margin-top:2px}
@@ -309,7 +310,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612102334';
+const BUILD='202612102335';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -584,7 +585,9 @@ function mias0(){const t=tareasDe(yo.nombre).sort((a,b)=>(espera(b[1])?1:0)-(esp
  ${camsDe(h).length>1&&!(paraTodas(h)&&!h.acep)?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?(paraTodas(h)?'<span class="et pri">Checkout para todas · si estás libre, acéptalo ya</span>':'<span class="et pri">Checkout · acéptalo ya</span>'):''}${h.ingreso?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
  ${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.dev&&h.prog!=='hecha'?`<div class="dev">Supervisión la devolvió: ${esc(h.dev)}</div>`:''}${h.rev==='ok'?'<div class="expl" style="background:var(--limf);color:#17642f">Revisada y aprobada por Supervisión</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${espera(h)?`<button class="bt rojo2" onclick="aceptar('${n}')">${I('campana',18)}Aceptar checkout</button>`:h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">${I('play',17)}Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">${I('ok',19)}Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">${I('undo',16)}Lista ${esc(h.fin||'')} · deshacer</button>`}
- <button class="bt sec" onclick="rd.hab='${n}';tab='rd';pintar();scrollTo(0,0)">${I('rep',17)}Revisión</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div></div>`).join('')}`}
+ <button class="bt sec" onclick="rd.hab='${n}';tab='rd';pintar();scrollTo(0,0)">${I('rep',17)}Revisión</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div>${espera(h)?`<div class="cuenta" data-env="${h.env}">${cuentaTxt(h.env)}</div>`:''}</div>`).join('')}`}
+function cuentaTxt(env){const q=Math.round((env+10*60000-Date.now())/1000), a=Math.abs(q), mm=Math.floor(a/60)+':'+String(a%60).padStart(2,'0');return q>=0?'Quedan '+mm+' para aceptar':'Se venció el tiempo hace '+mm}
+setInterval(()=>document.querySelectorAll('.cuenta').forEach(e=>{const v=+e.dataset.env;e.textContent=cuentaTxt(v);e.classList.toggle('venc',Date.now()>v+10*60000);e.classList.toggle('poco',Date.now()>v+8*60000)}),1000);
 
 const porRevisar=()=>Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.prog==='hecha'&&h.rev!=='ok');
 function revisar(){const l=porRevisar(), ya=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.rev==='ok'), dev=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.dev&&h.prog!=='hecha');
