@@ -309,7 +309,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612101909';
+const BUILD='202612101912';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -749,6 +749,13 @@ function empezarMant(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.est='en
 function resolver(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} resolvió ${x.tipo} en la ${x.hab}`)})}
 function ponerRecep(){const v=prompt('Nombre de quien está en recepción:',S.recep);if(v!==null)cambiar(s=>s.recep=v.trim())}
 function editarCamareras(){const v=prompt('Nombres de las camareras, separados por coma:',S.camareras.join(', '));if(v)cambiar(s=>s.camareras=v.split(',').map(x=>x.trim()).filter(Boolean))}
+let autoD=false;
+async function autoDia(esp){if(autoD||!S||!enLinea||!(S.fecha<turno()))return;autoD=true;
+ await new Promise(r=>setTimeout(r,esp||20000+Math.random()*40000));
+ try{const d=await rpc('b79r_estado',{}), t=turno();if(d&&d.fecha&&d.fecha<t){const nh={};Object.keys(TIPO_DE).forEach(n=>{const h={...BASE,...((d.habs||{})[n]||{})}, e=(h.estado==='salida'&&h.prog==='hecha')?'vacia':h.estado;nh[n]={...BASE,estado:e,airbnb:h.airbnb,aseo:e==='salida'?'salida':null,prog:e==='salida'?'pendiente':null}});
+   gen++;pendientes++;try{await rpc('b79r_nuevo_dia',{p_fecha:t,p_habs:nh})}finally{pendientes--}}}catch(e){}
+ autoD=false;hoja=null;traer(true)}
+setInterval(autoDia,30000);
 async function nuevoDia(){if(!confirm('¿Empezar un día nuevo?\n\nEl día actual queda guardado en "Días anteriores". Se limpian los aseos y las asignaciones. Las habitaciones conservan su estado (ocupada, vacía…).'))return;
  const nh={};Object.entries(S.habs).forEach(([n,h])=>{const e=(h.estado==='salida'&&h.prog==='hecha')?'vacia':h.estado;nh[n]={...BASE,estado:e,airbnb:h.airbnb,aseo:e==='salida'?'salida':null,prog:e==='salida'?'pendiente':null}});
  gen++;pendientes++;try{await rpc('b79r_nuevo_dia',{p_fecha:hoy(),p_habs:nh});aviso('Día nuevo listo')}catch(e){aviso('No se pudo: revisa el internet')}pendientes--;traer(true)}
