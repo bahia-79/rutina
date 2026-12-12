@@ -285,6 +285,32 @@ details summary{cursor:pointer}
 .pzbar{height:6px;border-radius:99px;background:#e3e3e8;margin-top:6px;overflow:hidden}.pzbar i{display:block;height:100%;border-radius:99px}
 .pzbt{display:flex;gap:6px;flex:none}.pzbt button{min-width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #d2d2d7;font-size:20px;font-weight:600;color:var(--tinta);padding:0 10px}.pzbt button.c{font-size:13.5px}
 @media(max-width:560px){.pzi{flex-wrap:wrap}.pzbt,.pzi .pzst{margin-left:auto}.pzmed{grid-template-columns:1fr 1fr}}
+.ped.jcard{display:block;position:relative;overflow:hidden;isolation:isolate;padding:0;border-radius:32px;color:#fff;background:linear-gradient(165deg,#0c5d86 0%,#083a63 60%,#062a4c 100%);box-shadow:0 22px 44px -20px rgba(8,70,120,.6),0 2px 6px rgba(8,50,90,.18),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.5);animation:none;margin:0 0 14px}
+.ped.jcard::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 15% -10%,rgba(255,255,255,.42),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)}
+.jliq{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.jliq::before,.jliq::after{content:'';position:absolute;left:50%;width:240%;aspect-ratio:1;top:calc(10% + (1 - var(--p,1))*78%);margin-left:-120%;border-radius:43%;background:linear-gradient(180deg,rgba(72,214,255,.95),rgba(14,132,190,.9) 30%,rgba(8,84,150,.9));animation:jola 11s linear infinite;transition:top 1s linear}
+.jliq::after{border-radius:40%;background:linear-gradient(180deg,rgba(170,240,255,.5),rgba(40,170,230,.35) 30%,rgba(10,90,160,.3));animation-duration:17s;animation-direction:reverse}
+@keyframes jola{to{transform:rotate(360deg)}}
+.jin{position:relative;padding:20px 22px 22px;text-align:center}
+.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.jchip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.jchip u{width:8px;height:8px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 0 rgba(124,255,178,.7);animation:jpunto 1.8s infinite}
+@keyframes jpunto{70%{box-shadow:0 0 0 9px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
+.jhab{min-width:54px;height:54px;padding:0 12px;border-radius:19px;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:-.02em;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -8px rgba(0,30,60,.5)}
+.jhu{font-size:19px;font-weight:700;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,30,60,.35)}
+.jtit{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.ped .jact{display:block;font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(58px,13vw,92px);line-height:1.02;letter-spacing:-.045em;margin:4px 0 2px;text-shadow:0 3px 18px rgba(0,30,60,.4)}
+.jsub{font-size:13.5px;font-weight:600;opacity:.88;text-shadow:0 1px 6px rgba(0,30,60,.35)}
+.jcard .jacav{justify-content:center;margin-top:16px}
+.jcard .jacav .bt{border-radius:999px;padding:13px 20px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -10px rgba(0,30,60,.55)}
+.ped.act.jcard{background:linear-gradient(165deg,#ff6a55 0%,#d9342b 55%,#9c1c18 100%);box-shadow:0 22px 44px -18px rgba(200,40,30,.65),inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1.5px 0 rgba(255,255,255,.5);animation:jlate 1.6s ease-in-out infinite}
+.ped.act.jcard .jliq::before{background:linear-gradient(180deg,rgba(255,170,130,.95),rgba(240,80,60,.9) 30%,rgba(170,30,25,.9))}
+.ped.act.jcard .jliq::after{background:linear-gradient(180deg,rgba(255,220,200,.5),rgba(255,120,90,.35) 30%,rgba(160,30,25,.3))}
+.ped.act.jcard .jacav .bt.rojo2{background:#fff;color:#B3261E;border-color:#fff;font-weight:700}
+@keyframes jlate{50%{box-shadow:0 22px 44px -18px rgba(200,40,30,.65),0 0 0 7px rgba(224,43,43,.2),inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1.5px 0 rgba(255,255,255,.5)}}
+@media(prefers-reduced-motion:reduce){.jliq::before,.jliq::after,.jchip u,.ped.act.jcard{animation:none}}
+.jacav{display:flex;gap:8px;flex-wrap:wrap}.jacav .bt{flex:0 0 auto;width:auto;padding:12px 14px}.jacg{display:grid;grid-template-columns:130px 1fr;gap:8px}
+@media(max-width:560px){.jacav{flex:1 0 100%}.jacav .bt{flex:1 0 auto}.jacg{grid-template-columns:1fr}}
 .op.todas{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18);color:var(--tinta)}.zcu{font-size:12.5px;font-weight:700;background:#7d52d9;color:#fff;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle;letter-spacing:0}
 .ped.zona{background:#F3EEFF}.ped.zona .x{background:#7d52d9}.ped.act{background:var(--rojof);box-shadow:0 0 0 3px rgba(224,43,43,.22);animation:latechk 1.2s infinite}.ped.act .x{background:var(--rojot)}.ped.act .d b{color:#B3261E}
 .prioaut{margin-top:8px;font-size:13.5px;color:var(--gris)}.prioaut b{color:var(--tinta);text-transform:capitalize}
@@ -355,14 +381,14 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612120738';
+const BUILD='202612120831';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
 function NORM(h){migrar.habs=[];for(const n in h){const c=h[n].cam, q=Array.isArray(c)?c.map(nuevoN):c?nuevoN(c):c;if(JSON.stringify(q)!==JSON.stringify(c)){h[n].cam=q;migrar.habs.push(n)}}return h}
 function NNOM(o){const r={};for(const k in o){const q=nuevoN(k);if(!(q in r)||q===k)r[q]=o[k]}return r}
 const AIRE=['Instalación','Mantenimiento','No enfría','Está goteando','Hace mucho ruido','Recarga de gas','Ductos o áreas comunes'], esAire=(c,s)=>c==='Aire acondicionado'&&s?' · '+s:'';
-const NV=()=>S.novs.filter(n=>n.para!=='rep'&&n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'), IG=()=>S.novs.filter(n=>n.para==='ing'&&!n.elim), ZN=()=>S.novs.filter(n=>n.para==='zon'), PD=()=>S.novs.filter(n=>n.para==='ped'), RP=()=>S.novs.filter(n=>n.para==='rep');
+const NV=()=>S.novs.filter(n=>n.para!=='rep'&&n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'), IG=()=>S.novs.filter(n=>n.para==='ing'&&!n.elim), ZN=()=>S.novs.filter(n=>n.para==='zon'), PD=()=>S.novs.filter(n=>n.para==='ped'), RP=()=>S.novs.filter(n=>n.para==='rep');
 ICO.rep=ICO.revisar;ICO.rd=ICO.revisar;
 const INS=['Jabón','Toallas','Papel higiénico','Bolsas de basura','Controles','Estado de la habitación'], ZONAS=['Sillas','Jacuzzi','Piscina','Lockers'];
 let rd={hab:'',f:[],txt:'',z:'',ztxt:''};
@@ -456,7 +482,7 @@ function pedCambios(a,b){if(!yo)return false;const A=a.novs.filter(n=>n.para==='
  if(yo.rol==='recep'){const ac=B.filter(x=>x.por&&!x.ok&&(!ant(x.id)||ant(x.id).por!==x.por));if(ac.length){aviso(nom(ac[0].por)+' aceptó el pedido de la '+ac[0].hab,4500);sonar('listo');return true}
   const en=B.filter(x=>x.ok&&!x.canc&&ant(x.id)&&!ant(x.id).ok);if(en.length){aviso(nom(en[0].okQuien||'')+' entregó el pedido de la '+en[0].hab,4500);sonar('listo');return true}}
  return false}
-function avisarCambios(a,b){if(pedCambios(a,b))return;if(zonCambios(a,b))return;a={...a,novs:a.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv')};b={...b,novs:b.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv')};
+function avisarCambios(a,b){if(pedCambios(a,b))return;if(zonCambios(a,b))return;a={...a,novs:a.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac')};b={...b,novs:b.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac')};
  if(yo&&(yo.rol==='recep'||yo.rol==='admin')){const v=a.novs.map(n=>n.id), nr=b.novs.filter(n=>n.para==='rep'&&!v.includes(n.id));
   if(nr.length){aviso(nom(nr[0].quien)+' reportó la '+nr[0].hab+': '+nr[0].txt,7000);sonar('alerta');return}
   if(yo.rol==='admin'){const nd=b.novs.filter(n=>n.para!=='rep'&&!n.ok&&!v.includes(n.id));if(nd.length){aviso('Nuevo daño en '+nd[0].hab+': '+nd[0].tipo,6000);sonar(nd[0].pri?'urgente':'dano')}return}}
@@ -568,12 +594,42 @@ function verPiscina(){const d=pisc(), hoy=pisHoy().slice().reverse(), pend=ZN().
  ${med?`<div class="caja pzmed"><div><small>Cloro</small><b>${med.reg.cl!==undefined?esc(String(med.reg.cl)):'–'}</b></div><div><small>pH</small><b>${med.reg.ph!==undefined?esc(String(med.reg.ph)):'–'}</b></div><div><small>Última medida de hoy</small><b style="font-size:15px">${esc(med.hab.replace(' · piso 1',''))} · ${esc(med.ok)}</b></div></div>`:''}
  ${pend.length?`<h2>Tareas pendientes</h2>${pend.map(x=>`<div class="nov mnt"><div class="x">${I('pis',20)}</div><div class="d"><em>${esc(x.hab.replace(' · piso 1',''))}</em><b>${esc(x.tipo)}</b>${x.txt?' · '+esc(x.txt):''}<small>Responsable ${esc(nom(x.cam))} · asignada ${esc(x.hora)}</small></div><div class="mbts"><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',15)}Registrar</button></div></div>`).join('')}`:''}
  <h2>Hecho hoy</h2>${hoy.map(x=>fila(x)).join('')||'<div class="vacio">Todavía no se ha registrado nada hoy.</div>'}
- <h2>Inventario de productos</h2>${poco.length?`<div class="lobav" style="margin:0 0 10px">${I('nov',15)}Hay que comprar: <b>${poco.map(k=>k+(d.inv[k]?' (queda '+d.inv[k]+')':' (agotado)')).join(', ')}</b></div>`:''}
+ ${jacSeccion()}<h2>Inventario de productos</h2>${poco.length?`<div class="lobav" style="margin:0 0 10px">${I('nov',15)}Hay que comprar: <b>${poco.map(k=>k+(d.inv[k]?' (queda '+d.inv[k]+')':' (agotado)')).join(', ')}</b></div>`:''}
  <div class="caja pzinv">${PPROD.map((k,i)=>{const n=d.inv[k], m=d.max[k], pc=Math.max(0,Math.min(100,Math.round(n/m*100))), col=n<=0?'var(--rojot)':n<=1?'#ff9f0a':'var(--ok)';return `<div class="pzi"><div class="pzin"><b>${k}</b><small style="color:${col}">${n<=0?'Agotado':n>=m?'Completo':n<=1?'Queda poco':'Bien'} · ${n} de ${m}</small><div class="pzbar"><i style="width:${pc}%;background:${col}"></i></div></div>
  ${pzMax?`<div class="pzst"><button onclick="pisMax(PPROD[${i}],-1)">−</button><i>${m}</i><button onclick="pisMax(PPROD[${i}],1)">+</button></div>`:`<div class="pzbt"><button onclick="pisInv(PPROD[${i}],-1)" aria-label="Quitar uno">−</button><button onclick="pisInv(PPROD[${i}],1)" aria-label="Reponer uno">+</button><button class="c" onclick="pisInv(PPROD[${i}],0,1)">Completo</button></div>`}</div>`}).join('')}</div>
  <div class="bts"><button class="bt sec" style="flex:1" onclick="pisInvTodo()">${I('okok',17)}Llegó todo: dejar el inventario completo</button><button class="bt sec" style="flex:1" onclick="pzMax=!pzMax;pintar()">${pzMax?'Listo':'Cambiar cuánto es «completo»'}</button></div>
  ${d.log.length?`<details style="margin-top:12px"><summary style="font-weight:700;font-size:14px;color:var(--azul)">Movimientos del inventario (${d.log.length})</summary><div style="font-size:13.5px;line-height:1.8;margin-top:6px">${d.log.slice().reverse().map(x=>`<div>${esc(x.f||'')} ${esc(x.h)} · ${esc(x.t)}</div>`).join('')}</div></details>`:''}
  <div class="bts"><button class="bt sec" style="flex:1" onclick="pzDias=!pzDias;if(pzDias&&!dias)cargarDias();else pintar()">${pzDias?'Ocultar días anteriores':'Ver registros de días anteriores'}</button></div>${ant}`}
+/* ---------- Jacuzzi: turno de un huésped con temporizador ---------- */
+const JAC_AB=9, JAC_CI=21, JMIN=[[30,'30 min'],[60,'1 hora'],[90,'1 h 30'],[120,'2 horas'],[180,'3 horas']], JAVISA=()=>[...SUPS,'Oficios varios'];
+const JG=()=>S.novs.filter(n=>n.para==='jac'), jacFin=x=>x.fin||(x.ini+x.min*60000), jacAct=()=>JG().filter(x=>!x.ok), jacVenc=()=>jacAct().filter(x=>Date.now()>=jacFin(x)), jacJefe=()=>!!yo&&(yo.rol==='recep'||yo.rol==='admin');
+const jacTxt=q=>{const a=Math.abs(q), h=Math.floor(a/3600), m=Math.floor(a%3600/60), s=a%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}, jacDur=m=>m%60===0?(m/60)+(m===60?' hora':' horas'):m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min';
+let jc={hab:'',hu:'',min:60};
+const jacResto=()=>{const d=new Date(), c=new Date(d);c.setHours(JAC_CI,0,0,0);return Math.floor((c-d)/60000)};
+function jacSug(){const n=NUM_DE[parseInt(jc.hab,10)];if(n&&!jc.hu.trim()){const x=igDe(n), l=LB();const hu=(x&&x.hu)||(l&&l.lleg[n]&&l.lleg[n].hu)||'';if(hu){jc.hu=hu;pintar()}}}
+function jacEmpezar(){const n=NUM_DE[parseInt(jc.hab,10)], hu=jc.hu.trim().replace(/·/g,' ').replace(/\s+/g,' ').slice(0,60), h=new Date().getHours();
+ if(!jc.hab.trim())return aviso('Escribe el número de la habitación');if(!n)return aviso('No existe la habitación '+jc.hab,3000);if(hu.length<3)return aviso('Escribe el nombre del huésped',3000);
+ if(h<JAC_AB||h>=JAC_CI)return aviso('El jacuzzi funciona de 9 a. m. a 9 p. m.',4000);
+ let min=jc.min;const r=jacResto(), corto=min>r;if(corto)min=Math.max(1,r);const ini=Date.now();
+ cambiar(s=>{s.novs.push({id:ini,para:'jac',hab:n,hu,min,ini,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} abrió el jacuzzi para la ${n} (${hu}) por ${jacDur(min)}`)});jc={hab:'',hu:'',min:60};aviso(corto?'Empezó. El tiempo se ajustó hasta las 9 p. m., que cierra el jacuzzi':'Empezó el tiempo de la '+n+' en el jacuzzi',4500)}
+function jacMas(id,m){const x0=S.novs.find(n=>n.id===id);if(!x0)return;const tope=Math.floor((new Date().setHours(JAC_CI,0,0,0)-x0.ini)/60000);if(x0.min>=tope)return aviso('No se puede: el jacuzzi cierra a las 9 p. m.',3500);cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.min=Math.min(tope,x.min+m);delete x.fin;reg(s,`${yo.nombre} le dio ${m} min más de jacuzzi a la ${x.hab}`)})}
+function jacTerminar(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.fin=Date.now();reg(s,`${yo.nombre} terminó antes el jacuzzi de la ${x.hab}`)})}
+function jacAvisar(id,c){cambiar(s=>{const x=s.novs.find(n=>n.id===id);if(!x||x.ok)return;x.ok=hora();x.av=c;x.avQ=yo.nombre;
+  s.novs.push({id:Date.now(),para:'zon',hab:'Jacuzzi',tipo:'Revisión',txt:`Salió la habitación ${x.hab} (${x.hu}): revisar, limpiar y apagar motores`.replace(/·/g,','),quien:yo.nombre,hora:hora(),cam:c,ok:null});
+  reg(s,`${yo.nombre} avisó a ${c} que se acabó el jacuzzi de la ${x.hab}: revisar, limpiar y apagar motores`)});aviso('Avisado a '+nom(c)+'. Le suena en su pantalla',4000)}
+function jacCerrarSin(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);if(!x||x.ok)return;x.ok=hora();x.av='';x.avQ=yo.nombre;reg(s,`${yo.nombre} cerró el jacuzzi de la ${x.hab} sin avisar a nadie`)})}
+const jacP=(x,now)=>{const f=jacFin(x);return Math.max(0,Math.min(1,(f-now)/Math.max(1,f-x.ini)))};
+function jacBanda(){if(!jacJefe())return '';const now=Date.now();return jacAct().map(x=>{const f=jacFin(x);return now>=f?
+  `<div class="ped act jcard" style="--p:1"><div class="jliq"></div><div class="jin"><div class="jtop"><span class="jchip">${I('campana',14)}Jacuzzi · se acabó el tiempo</span><span class="jhab">${esc(x.hab)}</span></div><b class="jtit">Se acabó el tiempo de jacuzzi de la ${esc(x.hab)}</b><div class="jhu">${esc(x.hu)}</div><i class="jact" data-jacf="${f}" data-jaci="${x.ini}">${jacTxt(Math.round((f-now)/1000))}</i><div class="jsub">pasado del tiempo · Avísale a quien va a revisar, limpiar y apagar los motores:</div><div class="jacav">${JAVISA().map((c,i)=>`<button class="bt rojo2" onclick="jacAvisar(${x.id},JAVISA()[${i}])">${esc(nom(c))}</button>`).join('')}<button class="bt sec" onclick="jacMas(${x.id},30)">+30 min</button></div></div></div>`
+  :`<div class="ped jac jcard" style="--p:${jacP(x,now).toFixed(4)}"><div class="jliq"></div><div class="jin"><div class="jtop"><span class="jchip"><u></u>Jacuzzi · en uso</span><span class="jhab">${esc(x.hab)}</span></div><div class="jhu">${esc(x.hu)}</div><i class="jact" data-jacf="${f}" data-jaci="${x.ini}">${jacTxt(Math.round((f-now)/1000))}</i><div class="jsub">Quedan · empezó ${esc(x.hora)} · ${jacDur(x.min)} · hasta ${new Date(f).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</div><div class="jacav"><button class="bt sec" onclick="jacMas(${x.id},30)">+30 min</button><button class="bt sec" onclick="jacTerminar(${x.id})">Ya salió</button></div></div></div>`}).join('')}
+setInterval(()=>{if(!S||!yo)return;let re=false;document.querySelectorAll('.jact').forEach(e=>{const q=Math.round((+e.dataset.jacf-Date.now())/1000), venc=!!e.closest('.ped.act');e.textContent=jacTxt(q);if(!venc){const c=e.closest('.jcard'), f=+e.dataset.jacf, i0=+e.dataset.jaci;if(c)c.style.setProperty('--p',Math.max(0,Math.min(1,(f-Date.now())/Math.max(1,f-i0))).toFixed(4))}if(q<=0&&!venc)re=true});if(re){pintar();if(yo.rol==='recep')sonar('alerta')}},1000);
+setInterval(()=>{if(S&&yo&&yo.rol==='recep'&&jacVenc().length){sonar('alerta');if(!document.querySelector('.ped.act .jact'))pintar()}},5000);
+function jacSeccion(){const l=JG().slice().reverse(), jefe=jacJefe(), h=new Date().getHours(), abierto=h>=JAC_AB&&h<JAC_CI;
+ return `<h2>Jacuzzi: turno de un huésped</h2>${jefe?`<div class="caja"><p class="ayuda" style="margin:0 0 10px">Escribe la habitación y el huésped, toca cuánto tiempo y «Empezar». Cuando se acabe te suena aquí para que le avises a Supervisión o a ${esc(nom('Oficios varios'))}. El jacuzzi funciona de 9 a. m. a 9 p. m.</p>
+ <div class="jacg"><input type="text" id="jchab" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Habitación" value="${esc(jc.hab)}" oninput="jc.hab=this.value;jacSug()"><input type="text" id="jchu" autocomplete="off" maxlength="60" placeholder="Nombre del huésped" value="${esc(jc.hu)}" oninput="jc.hu=this.value"></div>
+ <div class="ops" style="margin-top:10px">${JMIN.map(([m,t])=>`<button class="op ${jc.min===m?'on':''}" onclick="jc.min=${m};pintar()">${t}</button>`).join('')}</div>
+ <div class="bts"><button class="bt" onclick="jacEmpezar()" ${abierto?'':'style="opacity:.45"'}>${I('play',17)}Empezar el tiempo</button></div>${abierto?'':'<p class="ayuda" style="margin:8px 0 0;color:var(--rojot)">Ahora el jacuzzi está cerrado (abre de 9 a. m. a 9 p. m.).</p>'}</div>`:''}
+ ${l.length?l.map(x=>`<div class="nov mnt ${x.ok?'ok':''}"><div class="x">${esc(x.hab)}</div><div class="d"><b>${esc(x.hu)}</b><small>Empezó ${esc(x.hora)} · ${jacDur(x.min)} · lo abrió ${esc(nom(x.quien))}${x.ok?(x.av?' · se avisó a '+esc(nom(x.av))+' a las '+esc(x.ok):' · cerrado '+esc(x.ok)+' sin avisar'):Date.now()>=jacFin(x)?' · <b style="color:var(--rojot)">se acabó el tiempo: falta avisar</b>':' · en el jacuzzi ahora'}</small></div>${jefe&&!x.ok&&Date.now()>=jacFin(x)?`<div class="mbts"><button class="bt sec" onclick="jacCerrarSin(${x.id})">Cerrar sin avisar</button></div>`:''}</div>`).join(''):'<div class="vacio" style="padding:18px">Hoy nadie ha usado el jacuzzi.</div>'}`}
 /* PIN del puesto Oficios varios */
 let pin=null, pinDel=false;
 async function pinHash(k,v){const tx='b79|'+k+'|'+v;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(tx));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(let r=0;r<64;r++)for(const c of tx+r)h=(h*33^c.charCodeAt(0))>>>0;return 's'+h.toString(16)}}
@@ -752,7 +808,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh"><i class="gira"></i>Conectando…</div>';
  else if(!yo)h=inicio();
- else{if(IR_RANK){IR_RANK=false;tab='rank'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">${I('buzon',19)}Novedades</button>`:'')+(hoja?verHoja():'')}
+ else{if(IR_RANK){IR_RANK=false;tab='rank'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+jacBanda()+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">${I('buzon',19)}Novedades</button>`:'')+(hoja?verHoja():'')}
  const kv=(yo?yo.rol:'')+'|'+tab+'|'+!!S, hk=hoja?hoja.tipo+hoja.n:'', ap=$('#app');
  ap.className=(kv!==ultVista?'entra ':'')+(hk&&hk!==ultHoja?'abre':'');ultVista=kv;ultHoja=hk;
  ap.innerHTML=h;
