@@ -381,7 +381,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612120831';
+const BUILD='202612130137';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -438,7 +438,7 @@ if(!SOLO_CAM&&/supervis|leonel|karen/i.test(location.hash+location.search))local
 if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
-var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search);
+var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search), IR_PIS=/piscina|jacuzzi/i.test(location.hash+location.search);
 if(location.hash)history.replaceState(null,'',location.pathname);
 let gen=0, version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
@@ -808,7 +808,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh"><i class="gira"></i>Conectando…</div>';
  else if(!yo)h=inicio();
- else{if(IR_RANK){IR_RANK=false;tab='rank'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+jacBanda()+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">${I('buzon',19)}Novedades</button>`:'')+(hoja?verHoja():'')}
+ else{if(IR_RANK){IR_RANK=false;tab='rank'}if(IR_PIS){IR_PIS=false;if(yo&&PROL.includes(yo.rol))tab='pis'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+jacBanda()+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">${I('buzon',19)}Novedades</button>`:'')+(hoja?verHoja():'')}
  const kv=(yo?yo.rol:'')+'|'+tab+'|'+!!S, hk=hoja?hoja.tipo+hoja.n:'', ap=$('#app');
  ap.className=(kv!==ultVista?'entra ':'')+(hk&&hk!==ultHoja?'abre':'');ultVista=kv;ultHoja=hk;
  ap.innerHTML=h;
