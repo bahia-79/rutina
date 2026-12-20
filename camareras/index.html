@@ -410,7 +410,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612171004';
+const BUILD='202612201148';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -1239,4 +1239,13 @@ const HUES=(()=>{const w=document.createElement('div');w.id='huw';w.hidden=true;
  pintar();
  setInterval(()=>{const ver=typeof yo!=='undefined'&&!!yo&&['recep','admin'].includes(yo.rol);if(w.hidden===ver){w.hidden=!ver;if(!ver&&abierto)cerrar()}if(ver)traer()},500);
  return {abrir,cerrar,pon:v=>{hab=String(v).replace(/\D/g,'').slice(0,3);res()},ir:k=>{hab=String(k);const i=w.querySelector('#huhab');if(i)i.value=hab;res()},poner:l=>{L=l;ult=Date.now();if(abierto)res()}}})();
+
+/* ===== Pantalla siempre encendida ===== */
+let wl=null,wlPide=false;
+const wlToca=()=>(typeof SOLO_CAM!=='undefined'&&SOLO_CAM)||(!!yo&&['cam','sup','mant','ofi'].includes(yo.rol));
+async function wlOn(){if(!('wakeLock'in navigator)||wl||wlPide||document.visibilityState!=='visible'||!wlToca())return;wlPide=true;
+  try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}catch(e){}wlPide=false}
+document.addEventListener('visibilitychange',wlOn);
+document.addEventListener('pointerdown',wlOn);
+setInterval(wlOn,5000);
 </script></body></html>
