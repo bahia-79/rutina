@@ -380,7 +380,7 @@ details summary{cursor:pointer}
 .nopasa{display:flex;gap:10px;align-items:center;margin-top:14px;padding:13px 15px;border-radius:14px;background:#ffecec;color:#b3261e;font-weight:600;font-size:15px;line-height:1.3;animation:nopasa .35s ease-out}
 .nopasa svg{flex:none}
 @keyframes nopasa{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-</style></head><body>
+.urgsel{display:flex;gap:6px;margin-top:10px}.urgsel button{flex:1;width:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;border:0;border-radius:12px;background:rgba(128,128,128,.14);color:inherit;font:600 13.5px -apple-system,system-ui,sans-serif}.urgsel button:before{content:'';width:10px;height:10px;border-radius:50%;background:#0062CC;flex:none}.urgsel button.u:before{background:var(--rojot)}.urgsel button.on{background:#0062CC;color:#fff}.urgsel button.u.on{background:var(--rojot);color:#fff}.urgsel button.on:before{background:#fff}.fi.calma{outline:2px solid #0062CC;outline-offset:2px}.fi.urg{outline:3px solid var(--rojot);outline-offset:2px}.tarea.calma{box-shadow:0 0 0 2px #0062CC}.tarea.urg{box-shadow:0 0 0 3px var(--rojot);background:var(--rojof)}.et.calma{background:#E3F0FF;color:#004A99}.tarea.pronto{box-shadow:0 0 0 3px #FF9500;background:#FFF6E8}.et.pri.pronto{background:#FF9500!important;color:#2B1700!important}.fi.pronto{outline:3px solid #FF9500;outline-offset:2px}.tarea.urg{background:#FFD5D2!important;box-shadow:0 0 0 3px #D70015}.tarea.pronto{background:#FFE0AD!important;box-shadow:0 0 0 3px #E07800}.tarea.calma{background:#D3E7FF!important;box-shadow:0 0 0 3px #0062CC}.tarea.urg .x{background:#D70015!important;color:#fff!important}.tarea.pronto .x{background:#FF9500!important;color:#2B1700!important}.tarea.calma .x{background:#0062CC!important;color:#fff!important}.et.calma{background:#0062CC!important;color:#fff!important}.fi.urg{background:#D70015!important;color:#fff!important}.fi.pronto{background:#FF9500!important;color:#2B1700!important}.fi.calma{background:#0062CC!important;color:#fff!important}.urgsel button{background:#D3E7FF;color:#004A99}.urgsel button.u{background:#FFD5D2;color:#B00012}</style></head><body>
 <div id="app"></div>
 <script>
 /* ===== Íconos de línea (Lucide, licencia ISC) ===== */
@@ -409,8 +409,8 @@ const SB='https://ljuitaosizozpqwqwbhp.supabase.co', LLAVE='eyJhbGciOiJIUzI1NiIs
 const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
-const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null};
-const BUILD='202612201148';
+const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
+const BUILD='202612201235';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -468,6 +468,7 @@ if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setI
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
 var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search), IR_PIS=/piscina|jacuzzi/i.test(location.hash+location.search);
+const PUSH_DIR=location.hash+location.search;
 if(location.hash)history.replaceState(null,'',location.pathname);
 let gen=0, version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:codigo,...args})});
@@ -492,7 +493,7 @@ async function traer(forzar){if(!codigo)return;
 /* cambiar: aplica en pantalla al instante y manda a la base solo lo que cambió */
 let regs=[];
 function reg(s,t){const N={...NOM0,...(s.nombres||{})}, ks=Object.keys(N).filter(k=>N[k]&&N[k].toLowerCase()!==k.toLowerCase()).sort((a,b)=>b.length-a.length);if(ks.length)t=t.replace(new RegExp(ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),k=>N[k]+' ('+k+')');regs.push(t);s.historial.push({h:hora(),t})}
-function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S);pintar();
+function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S);pintar();try{empujar(antes,S)}catch(e){}
  const dif={};for(const n in S.habs){const x={};for(const k in S.habs[n])if(JSON.stringify(S.habs[n][k])!==JSON.stringify(antes.habs[n][k]))x[k]=S.habs[n][k];if(Object.keys(x).length)dif[n]=x}
  const env=[], h=hora(), r=[...regs];
  if(Object.keys(dif).length||r.length)env.push(()=>rpc('b79r_habs',{p_cambios:dif,p_hora:h,p_reg:r.join(' · ')||null}));
@@ -527,7 +528,8 @@ function avisarCambios(a,b){if(pedCambios(a,b))return;if(zonCambios(a,b))return;
  const chk=y.filter(n=>espera(b.habs[n])&&(!x.includes(n)||a.habs[n].env!==b.habs[n].env)), lib=yo.rol==='cam'?Object.keys(b.habs).filter(n=>b.habs[n].falt&&!a.habs[n].falt&&espera(b.habs[n])&&!y.includes(n)):[];
  if(chk.length){aviso('CHECKOUT · ve a la '+chk.map(n=>n+pisoTxt(n)).join(', ')+' y acéptalo',7000);sonar('checkout')}
  else if(lib.length){aviso('Checkout sin aceptar en la '+lib.map(n=>n+pisoTxt(n)).join(', ')+' · si estás libre, tómalo',7000);sonar('checkout')}
- else if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar('nueva')}
+ else if(y.some(n=>b.habs[n].urg&&b.habs[n].prog!=='hecha'&&(!x.includes(n)||!a.habs[n].urg))){aviso('URGENTE · '+y.filter(n=>b.habs[n].urg&&b.habs[n].prog!=='hecha'&&(!x.includes(n)||!a.habs[n].urg)).map(n=>'la '+n+pisoTxt(n)).join(', ')+' primero',8000);sonar('urgente')}
+  else if(nuevas.length){aviso('Recepción te mandó: '+nuevas.join(', '),4500);sonar('nueva')}
  else if(quit.length&&quit.every(n=>b.habs[n].rvco&&!a.habs[n].rvco)){}
  else if(quit.length&&quit.every(n=>paraTodas(b.habs[n])&&b.habs[n].acep)){aviso('Checkout de la '+quit.join(', ')+': ya lo aceptó '+nom(camsDe(b.habs[quit[0]])[0]||''),4500);sonar('cambio')}
  else if(quit.length){aviso('Recepción te quitó: '+quit.join(', '),4500);sonar('quita')}
@@ -942,12 +944,12 @@ function cabecera(){const p=NV().filter(n=>!n.ok).length, r=yo.rol==='recep';
 /* ----- Fase 1: recepción escribe los números y los reparte ----- */
 const EQ=()=>[...S.camareras,...SUPS];
 let repc={};
-const rc=c=>repc[c]||(repc[c]={aseo:'salida',txt:'',ing:false});
+const rc=c=>repc[c]||(repc[c]={aseo:'salida',txt:'',ing:false,urg:false});
 function enviarCol(i){const c=EQ()[i], r=rc(c), ns=(r.txt.match(/\d+/g)||[]), ok=[], malos=[];
  ns.forEach(x=>{const n=NUM_DE[parseInt(x,10)];if(!n)malos.push(x);else if(!ok.includes(n))ok.push(n)});
  if(malos.length)return aviso('No existe la habitación '+malos.join(', '),3000);
  if(!ok.length)return aviso('Escribe el número de la habitación');
- const ing=r.ing;r.txt='';r.ing=false;rep.cams=[c];rep.aseo=r.aseo;rep.ingreso=ing;rep.lista=ok;rep.txt='';enviarRep();setTimeout(()=>$('#rt'+i)&&$('#rt'+i).focus(),30)}
+ const ing=r.ing;rep.urg=!!r.urg;r.txt='';r.ing=false;r.urg=false;rep.cams=[c];rep.aseo=r.aseo;rep.ingreso=ing;rep.lista=ok;rep.txt='';enviarRep();setTimeout(()=>$('#rt'+i)&&$('#rt'+i).focus(),30)}
 function repartir(){const TA=[['salida','Salida','Salidas'],['limpieza','Limpieza','Limpiezas'],['retoque','Retoque','Retoques'],['toallas','Toallas','Toallas y basura']], V={salida:'sal',limpieza:'lim',retoque:'ret',toallas:'toa'}, H=Object.values(S.habs);
  return `<h2>Repartir</h2><div class="chips">${TA.map(([k,,t])=>{const x=H.filter(h=>h.aseo===k);return `<span class="chip"><i style="background:var(--${V[k]})"></i>${x.filter(h=>h.prog==='hecha').length}/${x.length} ${k==='salida'?'Salidas':t}</span>`}).join('')}<span class="chip"><i style="background:var(--rojot)"></i>${revHoy()} Checkouts revisados</span></div>
  ${(()=>{const sin=Object.entries(S.habs).filter(([n,h])=>h.aseo&&!camsDe(h).length&&h.prog!=='hecha');return sin.length?`<div class="sinasig"><b>${I('nov',17)}${sin.length} con orden y sin camarera</b><span>Toca el número y elige quién la hace.</span><div class="fichas">${sin.map(([n,h])=>`<button class="fi ${h.aseo}" onclick="abrir('${n}')">${n}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div></div>`:''})()}
@@ -957,9 +959,10 @@ function repartir(){const TA=[['salida','Salida','Salidas'],['limpieza','Limpiez
  ${pedCaja()}
  <div class="cols">${EQ().map((c,i)=>{const r=rc(c), t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="col"><div class="top"><i class="tile">${I(SUPS.includes(c)?'sup':'cam',20)}</i><b>${esc(nom(c))}${S.nombres[c]?`<small>${esc(c)}</small>`:''}</b><span>${ok} de ${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="lista">${TA.map(([k,,tt])=>{const g=t.filter(([n,h])=>h.aseo===k);return g.length?`<h3>${tt}</h3><div class="fichas">${g.map(([n,h])=>`<button onclick="abrir('${n}')" class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div>`:''}).join('')||(revDe(c).length?'':'<p class="sin">Sin habitaciones todavía</p>')}${revFichas(c)}</div>
+ <div class="lista">${TA.map(([k,,tt])=>{const g=t.filter(([n,h])=>h.aseo===k);return g.length?`<h3>${tt}</h3><div class="fichas">${g.map(([n,h])=>`<button onclick="abrir('${n}')" class="fi ${h.aseo} ${h.prog} ${h.prog!=='hecha'?(h.urg?'urg':h.ingreso?'pronto':'calma'):''} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</button>`).join('')}</div>`:''}).join('')||(revDe(c).length?'':'<p class="sin">Sin habitaciones todavía</p>')}${revFichas(c)}</div>
  <div class="add"><div class="tipos">${TA.map(([k,tc])=>`<button class="tp ${k} ${r.aseo===k?'on':''}" onclick="rc(EQ()[${i}]).aseo='${k}';pintar()">${I(k,18)}${tc}</button>`).join('')}</div>
  <div class="mini"><input type="text" id="rt${i}" inputmode="numeric" autocomplete="off" placeholder="N.º habitación" value="${esc(r.txt)}" oninput="rc(EQ()[${i}]).txt=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();enviarCol(${i})}"><button onclick="enviarCol(${i})" aria-label="Enviar a ${esc(c)}">${I('repartir',19)}</button></div>
+ <div class="urgsel"><button class="${r.urg?'':'on'}" onclick="rc(EQ()[${i}]).urg=false;pintar()">No tan urgente</button><button class="u ${r.urg?'on':''}" onclick="rc(EQ()[${i}]).urg=true;pintar()">${I('nov',15)}Urgente</button></div>
  <button class="ing ${r.ing?'on':''}" onclick="rc(EQ()[${i}]).ing=!rc(EQ()[${i}]).ing;pintar()">${I(r.ing?'ok':'ingreso',15)}Llega huésped hoy</button></div>${botonNombre(c,true)}</div>`}).join('')}</div>
  <p class="ayuda" style="margin:14px 0 0">Elige el tipo de aseo, escribe el número y toca enviar. Para pasar una habitación a otra camarera, ponerla en equipo o quitar la orden, toca su número.</p>
  <div class="pie"><button class="lk" onclick="editarPisos()">Pisos de las habitaciones</button><button class="lk" onclick="nuevoDia()">Empezar un día nuevo</button><button class="lk" style="color:var(--rojot)" onclick="borrarTodo()">Borrar todo y empezar de cero</button></div>`}
@@ -970,14 +973,14 @@ function agregarRep(){const ns=(rep.txt.match(/\d+/g)||[]), malos=[];rep.txt='';
  pintar();if(malos.length)aviso('No existe la habitación '+malos.join(', '),3000);setTimeout(()=>$('#reptxt')&&$('#reptxt').focus(),30)}
 function enviarRep(){if(rep.txt.trim())agregarRep();{const bq=rep.lista.filter(bloqueada);if(bq.length){rep.lista=rep.lista.filter(n=>!bloqueada(n));pintar();return aviso('Bloqueada por mantenimiento: '+bq.join(', ')+'. No se envió; primero la debe arreglar Mantenimiento',5500)}}if(!rep.cams.length)return aviso('Elige primero la camarera');if(!rep.lista.length)return aviso('Escribe al menos una habitación');
  {const fn=faltaNombre(rep.cams);if(fn)return exigirNombre(fn,enviarRep)}
- const l=[...rep.lista], cs=[...rep.cams], c=cs.join(' + '), a=rep.aseo, ing=rep.ingreso;rep.lista=[];rep.ingreso=false;
+ const l=[...rep.lista], cs=[...rep.cams], c=cs.join(' + '), a=rep.aseo, ing=rep.ingreso, urg=!!rep.urg;rep.urg=false;rep.lista=[];rep.ingreso=false;
  cambiar(s=>{const mov=[];l.forEach(n=>{const h=s.habs[n];if(camsDe(h).length&&camTxt(h)!==c&&h.aseo)mov.push(`${n} (antes ${camTxt(h)})`);
-  Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,fints:null,env:null,acep:null,falt:false,estado:a==='salida'?'salida':a==='retoque'?'vacia':'ocupada'});if(ing)h.ingreso=true});
-  reg(s,`Recepción mandó a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
+  Object.assign(h,{rev:null,revHora:null,dev:'',antes:h.aseo?h.antes:h.estado,cam:unoOVarias(cs),aseo:a,prog:'pendiente',ini:null,fin:null,fints:null,env:null,acep:null,falt:false,urg,estado:a==='salida'?'salida':a==='retoque'?'vacia':'ocupada'});if(ing)h.ingreso=true});
+  reg(s,`Recepción mandó${urg?' URGENTE':''} a ${c} · ${NOMBRE[a]}: ${l.join(', ')}${mov.length?' · movidas: '+mov.join(', '):''}`)});
  aviso(`Enviado a ${cs.length>1?'las tabletas':'la tableta'} de ${c}`,2500)}
 function tarjetaCam(c,tocar){const t=tareasDe(c).sort((a,b)=>orden[a[1].prog]-orden[b[1].prog]), ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam"><div class="n"><span>${esc(nomL(c))}</span><span>${ok}/${t.length}</span></div><div class="barra"><i style="width:${t.length?ok/t.length*100:0}%"></i></div>
- <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
+ <div class="fichas">${t.map(([n,h])=>`<${tocar?`button onclick="abrir('${n}')"`:'span'} class="fi ${h.aseo} ${h.prog} ${h.prog!=='hecha'?(h.urg?'urg':h.ingreso?'pronto':'calma'):''} ${h.dev&&h.prog!=='hecha'?'devuelta':''}" title="${h.fin?'Terminó '+h.fin:h.ini?'Empezó '+h.ini:''}">${n}${h.rev==='ok'?I('okok',14):''}${camsDe(h).length>1?(paraTodas(h)&&!h.acep?' <small>para todas</small>':' <small>en equipo</small>'):''}${h.ingreso?I('ingreso',13):''}</${tocar?'button':'span'}>`).join('')||'<span style="color:var(--gris);font-size:13.5px">Sin habitaciones</span>'}</div></div>`}
 
 function tablero(soloVer){const H=Object.values(S.habs), c=e=>H.filter(h=>h.estado===e).length;
  const pend=H.filter(h=>h.aseo&&h.prog!=='hecha').length, hechas=H.filter(h=>h.aseo&&h.prog==='hecha').length;
@@ -1001,17 +1004,17 @@ const revPend=h=>paraTodas(h)&&!!h.acep&&!h.rvco&&h.prog==='pendiente', revDe=c=
 function revisarCo(n,obj){cambiar(s=>{const h=s.habs[n];h.rvco={q:yo.nombre,h:hora(),obj:!!obj};h.cam=null;h.env=null;h.acep=null;h.todas=null;h.lib=null;h.falt=false;reg(s,`${yo.nombre} revisó el checkout de la ${n}${obj?' y bajó a recepción lo que dejó el huésped':''}`)});aviso(obj?'Anotado. Entrega en recepción lo que bajaste y sigue con tu trabajo':'Anotado. Sigue con tu trabajo',4500)}
 function revFichas(c){const l=revDe(c);return l.length?`<h3 style="color:var(--rojot)">Checkouts revisados</h3><div class="fichas">${l.map(([n,h])=>`<span class="fi rvco" title="Revisada ${esc(h.rvco.h)}${h.rvco.obj?' · bajó objetos':''}">${n}${h.rvco.obj?I('regalo',13):''}</span>`).join('')}</div>`:''}
 function revMias(){if(!yo||(yo.rol!=='cam'&&yo.rol!=='sup'))return '';const l=revDe(yo.nombre);return l.length?`<div class="caja" style="margin-top:14px"><div class="n"><span style="color:var(--rojot);font-weight:700">Checkouts que revisaste hoy</span><span>${l.length}</span></div><div class="fichas" style="margin-top:8px">${l.map(([n,h])=>`<span class="fi rvco">${n} <small>${esc(h.rvco.h)}</small></span>`).join('')}</div></div>`:''}
-function mias0(){const t=tareasDe(yo.nombre).sort((a,b)=>(espera(b[1])?1:0)-(espera(a[1])?1:0)||orden[a[1].prog]-orden[b[1].prog]||(b[1].ingreso-a[1].ingreso)||(PESO[a[1].aseo]-PESO[b[1].aseo]));
+function mias0(){const t=tareasDe(yo.nombre).sort((a,b)=>(espera(b[1])?1:0)-(espera(a[1])?1:0)||(b[1].urg&&b[1].prog!=='hecha'?1:0)-(a[1].urg&&a[1].prog!=='hecha'?1:0)||orden[a[1].prog]-orden[b[1].prog]||(b[1].ingreso-a[1].ingreso)||(PESO[a[1].aseo]-PESO[b[1].aseo]));
  if(!t.length)return '<div class="vacio">Todavía no te han asignado habitaciones.<br>Aparecen aquí solas cuando recepción las mande.<br>No tienes que bajar.</div>';
  const ok=t.filter(([n,h])=>h.prog==='hecha').length;
  return `<div class="caja cam" style="margin-bottom:14px"><div class="n"><span>Tu avance de hoy</span><span>${ok} de ${t.length}</span></div><div class="barra" style="margin-bottom:0"><i style="width:${ok/t.length*100}%"></i></div></div>
- ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog} ${espera(h)?'chkp':''}"><div class="f"><div class="x">${n}</div><div class="d"><b>${espera(h)||revPend(h)?'Checkout · solo revisar la habitación':h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}${pisoTxt(n)}</span>
- ${camsDe(h).length>1&&!(paraTodas(h)&&!h.acep)?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?(paraTodas(h)?'<span class="et pri">Checkout para todas · si estás libre, acéptalo ya</span>':'<span class="et pri">Checkout · acéptalo ya</span>'):''}${h.ingreso||((LB()||{lleg:{}}).lleg[n])?'<span class="et pri">Llega huésped hoy · primero</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
+ ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog} ${espera(h)?'chkp':''} ${h.prog!=='hecha'&&!espera(h)&&!revPend(h)?(h.urg?'urg':h.ingreso||((LB()||{lleg:{}}).lleg[n])?'pronto':'calma'):''}"><div class="f"><div class="x">${n}</div><div class="d"><b>${espera(h)||revPend(h)?'Checkout · solo revisar la habitación':h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}${pisoTxt(n)}</span>
+ ${camsDe(h).length>1&&!(paraTodas(h)&&!h.acep)?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?(paraTodas(h)?'<span class="et pri">Checkout para todas · si estás libre, acéptalo ya</span>':'<span class="et pri">Checkout · acéptalo ya</span>'):''}${h.ingreso||((LB()||{lleg:{}}).lleg[n])?'<span class="et pri pronto">Llega huésped hoy · primero</span>':''}${h.urg&&h.prog!=='hecha'?'<span class="et pri">URGENTE · haz esta primero</span>':h.prog!=='hecha'&&!espera(h)&&!revPend(h)&&!h.ingreso&&!((LB()||{lleg:{}}).lleg[n])?'<span class="et inf calma">No tan urgente</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
  ${espera(h)||revPend(h)?'<div class="expl" style="background:var(--rojof);color:#8a1c12"><b>No es para hacer el aseo.</b> Ve, revisa cómo quedó la habitación y baja a recepción TODO lo que el huésped haya dejado, sin preguntar. Después sigues con tu trabajo.</div>':''}${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.dev&&h.prog!=='hecha'?`<div class="dev">Supervisión la devolvió: ${esc(h.dev)}</div>`:''}${h.rev==='ok'?'<div class="expl" style="background:var(--limf);color:#17642f">Revisada y aprobada por Supervisión</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
  <div class="bts">${espera(h)?`<button class="bt rojo2" onclick="aceptar('${n}')">${I('campana',18)}Aceptar checkout</button>`:revPend(h)?`<button class="bt verde" onclick="revisarCo('${n}',false)">${I('ok',18)}Revisada · no dejaron nada</button><button class="bt rojo2" onclick="revisarCo('${n}',true)">${I('regalo',17)}Revisada · bajé lo que dejaron</button>`:h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">${I('play',17)}Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">${I('ok',19)}Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">${I('undo',16)}Lista ${esc(h.fin||'')} · deshacer</button>`}
  <button class="bt sec" onclick="rd.hab='${n}';tab='rd';pintar();scrollTo(0,0)">${I('rep',17)}Revisión</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div>${espera(h)?`<div class="cuenta" data-env="${h.env}">${cuentaTxt(h.env)}</div>`:''}${h.prog==='en_curso'&&h.inits&&conTiempo(h)?`<div class="crono" data-ini="${h.inits}">${cronoTxt(h.inits)}</div>`:''}${h.prog==='pendiente'&&conTiempo(h)&&!espera(h)&&!revPend(h)?`<div class="cuenta">Tiempo para hacerla: ${TAV} min · límite ${TLIM}</div>`:''}</div>`).join('')}`}
 function cuentaTxt(env){const q=Math.round((env+10*60000-Date.now())/1000), a=Math.abs(q), mm=Math.floor(a/60)+':'+String(a%60).padStart(2,'0');return q>=0?'Quedan '+mm+' para aceptar':'Se venció el tiempo hace '+mm}
-setInterval(()=>document.querySelectorAll('.cuenta').forEach(e=>{const v=+e.dataset.env;e.textContent=cuentaTxt(v);e.classList.toggle('venc',Date.now()>v+10*60000);e.classList.toggle('poco',Date.now()>v+8*60000)}),1000);
+setInterval(()=>document.querySelectorAll('.cuenta[data-env]').forEach(e=>{const v=+e.dataset.env;e.textContent=cuentaTxt(v);e.classList.toggle('venc',Date.now()>v+10*60000);e.classList.toggle('poco',Date.now()>v+8*60000)}),1000);
 
 const porRevisar=()=>Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.prog==='hecha'&&h.rev!=='ok');
 function revisar(){const l=porRevisar(), ya=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.rev==='ok'), dev=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.dev&&h.prog!=='hecha');
@@ -1149,6 +1152,7 @@ function verHoja(){const n=hoja.n,h=S.habs[n];
  <h3>Estado</h3><div class="ops">${o('estado','vacia','Vacía','vacia')}${o('estado','ocupada','Ocupada','ocupada')}${o('estado','salida','Salida hoy','salida')}${o('estado','noclear','No clear','noclear')}</div>
  <h3>Aseo de hoy</h3><div class="ops">${o('aseo',null,'Ninguno')}${o('aseo','salida','Salida (completo)','salida')}${o('aseo','limpieza','Limpieza','limpieza')}${o('aseo','retoque','Retoque (vacía hace tiempo)','retoque')}${o('aseo','toallas','Toallas y basura','toallas')}</div>
  <h3>Quién la hace (puedes marcar varias)</h3><div class="ops">${EQ().map(c=>`<button class="op ${camsDe(h).includes(c)?'on':''}" onclick="alternarCam('${n}','${esc(c)}')">${esc(nom(c))}</button>`).join('')}<button class="op ${camsDe(h).length?'':'on'}" onclick="alternarCam('${n}',null)">Sin asignar</button></div>
+ ${h.aseo?`<h3>Prioridad</h3><div class="urgsel"><button class="${h.urg?'':'on'}" onclick="poner('${n}','urg',false)">No tan urgente</button><button class="u ${h.urg?'on':''}" onclick="poner('${n}','urg',true)">${I('nov',15)}Urgente</button></div>`:''}
  <h3>Marcas</h3><div class="ops">${m('ingreso','Ingreso hoy')}${m('airbnb','Airbnb')}</div>
  <h3>Extensión</h3><input type="text" id="ext" value="${esc(hoja.ext??h.ext)}" placeholder="Ej.: 1 noche" oninput="hoja.ext=this.value">
  <h3>Nota para la camarera</h3><textarea id="nota" rows="2" placeholder="Ej.: cambiar las pilas de los controles" oninput="hoja.nota=this.value">${esc(hoja.nota??h.nota)}</textarea>
@@ -1158,13 +1162,13 @@ function cerrarHoja(av){const n=hoja.n, e=hoja.ext, t=hoja.nota, h=S.habs[n];hoj
  if(av)aviso('Guardado. Ya se ve en las tabletas')}
 
 /* ===== Acciones ===== */
-function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;
+function poner(n,k,v){cambiar(s=>{const h=s.habs[n], antes=h[k];h[k]=v;if(k==='urg'&&!!antes!==v)reg(s,`Recepción marcó la ${n} como ${v?'URGENTE':'no tan urgente'}`);if(k==='aseo'&&!v)h.urg=false;
  if(k==='estado'){if(v==='salida'){h.aseo='salida';h.prog=h.prog||'pendiente'} if(v==='vacia'&&h.prog!=='hecha'){h.aseo=null;h.prog=null} reg(s,`Recepción puso la ${n} como ${NOMBRE[v]}`)}
  if(k==='aseo'){h.prog=v?'pendiente':null;h.ini=h.fin=null;h.rev=h.revHora=null;h.dev='';reg(s,v?`Recepción pidió ${NOMBRE[v]} en la ${n}`:`Recepción quitó el aseo de la ${n}`)}
  if(k==='cam'&&v!==antes)reg(s,v?`Recepción asignó la ${n} a ${v}${antes?' (antes '+antes+')':''}`:`Recepción le quitó la ${n} a ${antes}`)})}
 function alternarCam(n,c){if(c!==null&&!camsDe(S.habs[n]).includes(c)&&faltaNombre([c]))return exigirNombre(c,()=>alternarCam(n,c));cambiar(s=>{const h=s.habs[n], a=camsDe(h), antes=camTxt(h);const nu=c===null?[]:a.includes(c)?a.filter(x=>x!==c):[...s.camareras,...SUPS].filter(x=>x===c||a.includes(x));h.cam=unoOVarias(nu);if(espera(h)){h.env=Date.now();h.falt=false;h.libre=!nu.some(q=>tareasDe(q).some(([x,y])=>y.prog==='en_curso'))}
  reg(s,nu.length?`Recepción dejó la ${n} con ${nu.join(' + ')}${antes?' (antes '+antes+')':''}`:`Recepción dejó la ${n} sin asignar (antes ${antes})`)})}
-function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,fints:null});
+function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,fints:null,urg:false});
  reg(s,`Recepción quitó la orden de la ${n}${c?' (la tenía '+c+', '+NOMBRE[a]+')':''}`)});aviso('Orden quitada. Ya no le sale a la camarera',3000)}
 function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
  if(p==='en_curso'){if(h.env&&!h.acep)aceptarEn(s,h,n);h.ini=hora();h.inits=Date.now();h.lenta=false;reg(s,`${yo.nombre} empezó la ${n}`)}
@@ -1248,4 +1252,48 @@ async function wlOn(){if(!('wakeLock'in navigator)||wl||wlPide||document.visibil
 document.addEventListener('visibilitychange',wlOn);
 document.addEventListener('pointerdown',wlOn);
 setInterval(wlOn,5000);
+
+/* ===== Avisos con la pantalla apagada (push) ===== */
+const PUSH_URL=SB+'/functions/v1/rutina-push';
+if(/[?&#]push=1/.test(PUSH_DIR))localStorage.setItem('b79r_push','1');
+if(/[?&#]push=0/.test(PUSH_DIR))localStorage.removeItem('b79r_push');
+async function pushPide(d){const r=await fetch(PUSH_URL,{method:'POST',headers:{apikey:LLAVE,Authorization:'Bearer '+LLAVE,'Content-Type':'application/json'},body:JSON.stringify({codigo,...d})});
+  if(!r.ok)throw new Error('push '+r.status);return r.json()}
+/* qué se le avisa a quién: mismas reglas que las alarmas en pantalla */
+function avisosDe(a,b){const out=[], n=h=>h+pisoTxt(h);
+  const A=id=>a.novs.find(x=>x.id===id);
+  b.novs.forEach(x=>{if(A(x.id)||x.ok)return;
+    if(x.para==='ped'&&!x.por)out.push({t:'PEDIDO DE HUÉSPED · hab '+x.hab,b:pdQue(x),k:'ped'+x.id});
+    if(x.para==='zon'&&x.cam)out.push({para:[x.cam],t:'Zona común para ti: '+x.hab,b:x.tipo,k:'zon'+x.id})});
+  for(const num in b.habs){const h=b.habs[num], v=a.habs[num]||{}, c=camsDe(h), antes=v.aseo?camsDe(v):[], hoy=h.aseo?c:[];
+    const nuevas=hoy.filter(q=>!antes.includes(q)), siguen=hoy.filter(q=>antes.includes(q)), fuera=antes.filter(q=>!hoy.includes(q)), k='hab'+num;
+    const ck=espera(h)?[...nuevas,...(v.env!==h.env?siguen:[])]:[];
+    if(ck.length)out.push({para:ck,t:'CHECKOUT · hab '+n(num),b:'Ve a la habitación y acéptalo',k});
+    else if(h.falt&&!v.falt&&espera(h))out.push({t:'Checkout sin aceptar · hab '+n(num),b:'Si estás libre, tómalo',k});
+    else if(nuevas.length)out.push({para:nuevas,t:(h.urg?'URGENTE · ':'')+'Recepción te mandó la '+n(num),b:h.nota||'',k});
+    if(fuera.length&&!(h.rvco&&!v.rvco)&&!(paraTodas(h)&&h.acep))out.push({para:fuera,t:'Recepción te quitó la '+n(num),b:'',k});
+    if(!ck.length&&siguen.length){if(h.dev&&v.dev!==h.dev)out.push({para:siguen,t:'Supervisión te devolvió la '+n(num),b:'',k});
+      else if(v.nota!==h.nota||v.aseo!==h.aseo||v.ingreso!==h.ingreso||!!v.urg!==!!h.urg)out.push({para:siguen,t:(h.urg?'URGENTE · ':'')+'Recepción cambió la '+n(num),b:h.nota||'',k})}}
+  return out}
+function empujar(a,b){if(!yo||yo.rol==='cam'||yo.rol==='mant')return;
+  const avisos=avisosDe(a,b);if(avisos.length)pushPide({accion:'enviar',avisos}).catch(()=>{})}
+/* activar en la tableta: solo aparece donde se abrió con ?push=1 */
+const pushSirve=()=>location.hostname.endsWith('github.io')&&'serviceWorker'in navigator&&'PushManager'in window;
+let pushQuien=null,pushOcupado=false;
+async function pushGuardar(probar){const reg=await navigator.serviceWorker.register('/rutina/sw.js');await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){const {publica}=await pushPide({accion:'llave'});
+    const bin=atob(publica.replace(/-/g,'+').replace(/_/g,'/'));
+    sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(bin,c=>c.charCodeAt(0))})}
+  const rol=yo?yo.rol:'cam', puesto=yo?yo.nombre:'';
+  await pushPide({accion:'sub',sub:sub.toJSON(),puesto,rol,probar});pushQuien=rol+'|'+puesto}
+async function pushRevisa(){if(!pushSirve()||localStorage.getItem('b79r_push')!=='1'||pushOcupado)return;
+  let bt=document.getElementById('btPush');
+  if(Notification.permission==='granted'){if(bt)bt.remove();const q=(yo?yo.rol:'cam')+'|'+(yo?yo.nombre:'');
+    if(q!==pushQuien){pushOcupado=true;try{await pushGuardar(pushQuien===null)}catch(e){}pushOcupado=false}return}
+  if(bt)return;bt=document.createElement('button');bt.id='btPush';bt.textContent='🔔 Activar avisos en esta tableta';
+  bt.style.cssText='position:fixed;left:16px;right:16px;bottom:88px;z-index:9999;padding:18px;border:0;border-radius:18px;background:#0a84ff;color:#fff;font:700 18px -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)';
+  bt.onclick=async()=>{const p=await Notification.requestPermission();if(p!=='granted')return aviso('Toca "Permitir" para recibir los avisos',6000);pushRevisa()};
+  document.body.appendChild(bt)}
+setTimeout(pushRevisa,1500);setInterval(pushRevisa,5000);
 </script></body></html>
