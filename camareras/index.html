@@ -381,13 +381,41 @@ details summary{cursor:pointer}
 .nopasa svg{flex:none}
 @keyframes nopasa{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .urgsel{display:flex;gap:6px;margin-top:10px}.urgsel button{flex:1;width:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;border:0;border-radius:12px;background:rgba(128,128,128,.14);color:inherit;font:600 13.5px -apple-system,system-ui,sans-serif}.urgsel button:before{content:'';width:10px;height:10px;border-radius:50%;background:#0062CC;flex:none}.urgsel button.u:before{background:var(--rojot)}.urgsel button.on{background:#0062CC;color:#fff}.urgsel button.u.on{background:var(--rojot);color:#fff}.urgsel button.on:before{background:#fff}.fi.calma{outline:2px solid #0062CC;outline-offset:2px}.fi.urg{outline:3px solid var(--rojot);outline-offset:2px}.tarea.calma{box-shadow:0 0 0 2px #0062CC}.tarea.urg{box-shadow:0 0 0 3px var(--rojot);background:var(--rojof)}.et.calma{background:#E3F0FF;color:#004A99}.tarea.pronto{box-shadow:0 0 0 3px #FF9500;background:#FFF6E8}.et.pri.pronto{background:#FF9500!important;color:#2B1700!important}.fi.pronto{outline:3px solid #FF9500;outline-offset:2px}.tarea.urg{background:#FFD5D2!important;box-shadow:0 0 0 3px #D70015}.tarea.pronto{background:#FFE0AD!important;box-shadow:0 0 0 3px #E07800}.tarea.calma{background:#D3E7FF!important;box-shadow:0 0 0 3px #0062CC}.tarea.urg .x{background:#D70015!important;color:#fff!important}.tarea.pronto .x{background:#FF9500!important;color:#2B1700!important}.tarea.calma .x{background:#0062CC!important;color:#fff!important}.et.calma{background:#0062CC!important;color:#fff!important}.fi.urg{background:#D70015!important;color:#fff!important}.fi.pronto{background:#FF9500!important;color:#2B1700!important}.fi.calma{background:#0062CC!important;color:#fff!important}.urgsel button{background:#D3E7FF;color:#004A99}.urgsel button.u{background:#FFD5D2;color:#B00012}.jor{display:flex;flex-direction:column;gap:6px}.jf{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#F2F2F4;font-size:13px;line-height:1.3}.jf b{font-size:16px;min-width:30px}.jf span{flex:1}.jf small{color:var(--gris);white-space:nowrap}.jf.rv{background:#FDE7E5}.jf.ok{background:#E4F5E9}.jmov{font-size:13.5px;line-height:1.7;max-height:190px;overflow:auto}
+/* ===== Mejoras ===== */
+.subt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.subt button{padding:9px 14px;border-radius:99px;background:var(--panel);font-weight:600;font-size:14px;color:#424245}
+.subt button.on{background:var(--link);color:#fff}
+.chl{margin-top:14px;background:#fff;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px var(--linea)}
+.chl>.n{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.chf{display:flex;align-items:stretch;gap:8px;margin-top:6px}
+.chf .m{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;min-height:50px;padding:8px 12px;border-radius:13px;background:var(--panel);font-size:15.5px;font-weight:600}
+.chf .m i{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #aeaeb2;display:grid;place-items:center;color:#fff}
+.chf.on .m{background:var(--limf);color:var(--limt)}.chf.on .m i{background:var(--ok);box-shadow:none}
+.chf .c{flex:none;width:58px;border-radius:13px;background:var(--ocuf);color:var(--ocut);display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:700;line-height:1.15}
+.chf .c img,.mini2 img{width:100%;height:100%;object-fit:cover;display:block}
+.mini2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mini2 button{width:74px;height:74px;border-radius:13px;overflow:hidden;background:var(--panel2);position:relative}
+.mini2 button small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;font-weight:600;padding:2px 4px}
+.nov.mnt .mini2{flex:1 0 100%;margin-top:0}
+.fotob{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--ocuf);color:var(--ocut);font-weight:700;font-size:15.5px;text-align:left}
+.fotob img{width:64px;height:64px;border-radius:11px;object-fit:cover}
+.dato{background:var(--panel);border-radius:13px;padding:10px 13px;font-size:14.5px;margin-top:10px;line-height:1.55}
+.dato.mal{background:var(--rojof);color:#8a1c12;font-weight:600}
+.ajf{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}.ajf:last-child{border:0}
+.ajf>span{flex:1;min-width:0;font-weight:600;font-size:15.5px}.ajf small{display:block;color:var(--gris);font-weight:500;font-size:13px;margin-top:2px}
+.sw{flex:none;width:54px;height:32px;border-radius:99px;background:#c7c7cc;position:relative;transition:background .18s}.sw:after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s}.sw.on{background:var(--ok)}.sw.on:after{transform:translateX(22px)}
+.edf{display:flex;gap:7px;align-items:center;margin-top:7px}.edf input{flex:1;min-width:0}.edf button{flex:none;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:var(--panel2);font-weight:700;font-size:13px}.edf button.on{background:var(--ocu);color:#fff}
+.sel{width:100%;padding:13px;border-radius:13px;border:1px solid var(--linea);font:600 16px inherit;background:#fff}
+.verf{position:fixed;inset:0;z-index:9995;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:16px}.verf img{max-width:100%;max-height:88vh;border-radius:12px}.verf button{position:absolute;top:14px;right:14px;background:#fff;border-radius:99px;padding:12px 18px;font-weight:700}
+#pruebaT{position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:9990;background:#1d1d1f;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 14px;pointer-events:none;opacity:.88;white-space:nowrap}
+@media(max-width:620px){.tarea .bts{flex-wrap:wrap}}
 /* El color identifica el tipo de aseo. La urgencia solo pone borde rojo y etiqueta; ya no tapa el color. */
 .fi.salida{background:#ffe6c2!important;color:var(--salt)!important}.fi.limpieza{background:#d3f1da!important;color:var(--limt)!important}.fi.retoque{background:#ead6f7!important;color:var(--rett)!important}.fi.toallas{background:#cdecf2!important;color:var(--toat)!important}
 .fi.calma,.fi.pronto{outline:0}.fi.urg{outline:3px solid var(--rojot);outline-offset:2px}
 .tarea.calma,.tarea.pronto,.tarea.urg{background:#fff!important;box-shadow:var(--sombra)}.tarea.urg{box-shadow:0 0 0 3px var(--rojot)}
 .tarea.calma.en_curso,.tarea.pronto.en_curso{box-shadow:0 0 0 3px rgba(255,159,10,.18),var(--sombra)}
 .tarea.salida .x{background:#ffe6c2!important;color:var(--salt)!important}.tarea.limpieza .x{background:#d3f1da!important;color:var(--limt)!important}.tarea.retoque .x{background:#ead6f7!important;color:var(--rett)!important}.tarea.toallas .x{background:#cdecf2!important;color:var(--toat)!important}
-.tarea .d span.et.calma{background:var(--panel2)!important;color:#424245!important}.tarea .d span.et.pri.pronto{background:var(--tinta)!important;color:#fff!important}</style></head><body>
+.tarea .d span.et.calma{background:var(--panel2)!important;color:#424245!important}.tarea .d span.et.pri.pronto{background:var(--tinta)!important;color:#fff!important}
+</style></head><body>
 <div id="app"></div>
 <script>
 /* ===== Íconos de línea (Lucide, licencia ISC) ===== */
@@ -417,14 +445,14 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612211114';
+const BUILD='202612211222';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
 function NORM(h){migrar.habs=[];for(const n in h){const c=h[n].cam, q=Array.isArray(c)?c.map(nuevoN):c?nuevoN(c):c;if(JSON.stringify(q)!==JSON.stringify(c)){h[n].cam=q;migrar.habs.push(n)}}return h}
 function NNOM(o){const r={};for(const k in o){const q=nuevoN(k);if(!(q in r)||q===k)r[q]=o[k]}return r}
 const AIRE=['Instalación','Mantenimiento','No enfría','Está goteando','Hace mucho ruido','Recarga de gas','Ductos o áreas comunes'], esAire=(c,s)=>c==='Aire acondicionado'&&s?' · '+s:'';
-const NV=()=>S.novs.filter(n=>n.para!=='rep'&&n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres'), IG=()=>S.novs.filter(n=>n.para==='ing'&&!n.elim), ZN=()=>S.novs.filter(n=>n.para==='zon'), PD=()=>S.novs.filter(n=>n.para==='ped'), RP=()=>S.novs.filter(n=>n.para==='rep');
+const NV=()=>S.novs.filter(n=>n.para!=='rep'&&n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres'&&n.para!=='cfg'&&n.para!=='age'), IG=()=>S.novs.filter(n=>n.para==='ing'&&!n.elim), ZN=()=>S.novs.filter(n=>n.para==='zon'), PD=()=>S.novs.filter(n=>n.para==='ped'), RP=()=>S.novs.filter(n=>n.para==='rep');
 ICO.rep=ICO.revisar;ICO.rd=ICO.revisar;
 const INS=['Jabón','Toallas','Papel higiénico','Bolsas de basura','Controles','Estado de la habitación'], ZONAS=['Sillas','Jacuzzi','Piscina','Lockers'];
 let rd={hab:'',f:[],txt:'',z:'',ztxt:''};
@@ -438,8 +466,8 @@ const limpio=t=>String(t||'').trim().replace(/[|·]/g,' ').replace(/\s+/g,' ').s
 function rdTog(i){const t=INS[i];rd.f=rd.f.includes(t)?rd.f.filter(x=>x!==t):[...rd.f,t];pintar()}
 function rdHab(ok){const x=String(rd.hab).trim(), n=NUM_DE[parseInt(x,10)];if(!x)return aviso('Escribe el número de la habitación');if(!n)return aviso('No existe la habitación '+x,3000);
  if(!ok&&!rd.f.length)return aviso('Toca lo que falta o está mal');
- const nota=limpio(rd.txt), fs=INS.filter(i=>rd.f.includes(i));rd={...rd,hab:'',f:[],txt:''};
- cambiar(s=>{if(ok)reg(s,`${yo.nombre} revisó la ${n}: todo bien`);else{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Revisión diaria',txt:fs.join(', ')+(nota?' — '+nota:''),quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó la ${n}: falta ${fs.join(', ')}${nota?' | '+nota:''}`)}});
+ const foto=rd.foto||'', nota=limpio(rd.txt), fs=INS.filter(i=>rd.f.includes(i));rd={...rd,hab:'',f:[],txt:'',foto:''};
+ cambiar(s=>{if(ok)reg(s,`${yo.nombre} revisó la ${n}: todo bien`);else{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Revisión diaria',foto,txt:fs.join(', ')+(nota?' — '+nota:''),quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó la ${n}: falta ${fs.join(', ')}${nota?' | '+nota:''}`)}});
  aviso(ok?'Guardado: todo bien en la '+n:'Enviado a recepción y a administración',3000)}
 function rdZona(z,ok){const nota=limpio(rd.ztxt);if(!ok&&!nota)return aviso('Escribe qué encontraste');rd={...rd,z:'',ztxt:''};
  cambiar(s=>{if(!ok)s.novs.push({id:Date.now(),para:'rep',hab:'ZS',tipo:'Zona social: '+z,txt:nota,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó zona ${z}: ${ok?'bien':'novedad | '+nota}`)});aviso(ok?z+': todo bien':'Enviado a recepción y a administración',3000)}
@@ -449,7 +477,7 @@ function rdForm(){const H=parseRD(HOYD()), mias=H.det.concat([]).reverse();
  <div class="caja"><input type="text" id="rdhab" inputmode="numeric" autocomplete="off" placeholder="N.º de habitación" value="${esc(rd.hab)}" oninput="rd.hab=this.value">
  <h3 style="margin-top:14px">¿Qué falta o está mal?</h3><div class="ops">${INS.map((t,i)=>`<button class="op ${rd.f.includes(t)?'on':''}" onclick="rdTog(${i})">${t}</button>`).join('')}</div>
  <textarea id="rdtxt" rows="2" style="margin-top:10px" placeholder="Detalle (opcional). Ej.: el control del aire no tiene pilas" oninput="rd.txt=this.value">${esc(rd.txt)}</textarea>
- <div class="bts"><button class="bt verde" onclick="rdHab(true)">${I('ok',18)}Todo bien</button><button class="bt" onclick="rdHab(false)">${I('repartir',18)}Enviar lo que falta</button></div></div>
+ ${window.MAS?MAS.botFoto(rd.foto,'MAS.fotoFalta()',false):''}<div class="bts"><button class="bt verde" onclick="rdHab(true)">${I('ok',18)}Todo bien</button><button class="bt" onclick="rdHab(false)">${I('repartir',18)}Enviar lo que falta</button></div></div>
  <h2>Zonas sociales</h2><p class="ayuda">Una vez al día: toca «Bien» o «Novedad» en cada una.</p>${ZONAS.map((z,i)=>{const u=(H.zon[z]||{}).ult;return `<div class="nov mnt ${u&&u.e==='bien'?'ok':''}"><div class="d"><b>${z}</b><small>${u?(u.e==='bien'?'Bien':'Con novedad: '+esc(u.t))+' · '+esc(u.h)+' · '+esc(u.q):'Sin revisar hoy'}</small>${rd.z===z?`<textarea id="rdz" rows="2" style="margin-top:8px" placeholder="¿Qué encontraste?" oninput="rd.ztxt=this.value">${esc(rd.ztxt||'')}</textarea>`:''}</div><div class="mbts">${rd.z===z?`<button class="bt" onclick="rdZona(ZONAS[${i}],false)">Enviar</button><button class="bt sec" onclick="rd.z='';pintar()">Cancelar</button>`:`<button class="bt verde" onclick="rdZona(ZONAS[${i}],true)">Bien</button><button class="bt sec" onclick="rd.z=ZONAS[${i}];rd.ztxt='';pintar()">Novedad</button>`}</div></div>`}).join('')}
  <h2>Novedades de hoy</h2>${mias.length?mias.map(e=>`<div class="nov"><div class="d"><b>${esc(e.l)}</b> · ${esc(e.t)}<small>${esc(e.h||'')} · ${esc(e.q)}</small></div></div>`).join(''):'<div class="vacio">Hoy no se ha reportado nada.</div>'}`}
 function rdReporte(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
@@ -519,7 +547,7 @@ function pedCambios(a,b){if(!yo)return false;const A=a.novs.filter(n=>n.para==='
  if(yo.rol==='recep'){const ac=B.filter(x=>x.por&&!x.ok&&(!ant(x.id)||ant(x.id).por!==x.por));if(ac.length){aviso(nom(ac[0].por)+' aceptó el pedido de la '+ac[0].hab,4500);sonar('listo');return true}
   const en=B.filter(x=>x.ok&&!x.canc&&ant(x.id)&&!ant(x.id).ok);if(en.length){aviso(nom(en[0].okQuien||'')+' entregó el pedido de la '+en[0].hab,4500);sonar('listo');return true}}
  return false}
-function avisarCambios(a,b){if(pedCambios(a,b))return;if(zonCambios(a,b))return;a={...a,novs:a.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres')};b={...b,novs:b.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres')};
+function avisarCambios(a,b){if(pedCambios(a,b))return;if(zonCambios(a,b))return;a={...a,novs:a.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres'&&n.para!=='cfg'&&n.para!=='age')};b={...b,novs:b.novs.filter(n=>n.para!=='ped'&&n.para!=='zon'&&n.para!=='ing'&&n.para!=='pinv'&&n.para!=='jac'&&n.para!=='jres'&&n.para!=='cfg'&&n.para!=='age')};
  if(yo&&(yo.rol==='recep'||yo.rol==='admin')){const v=a.novs.map(n=>n.id), nr=b.novs.filter(n=>n.para==='rep'&&!v.includes(n.id));
   if(nr.length){aviso(nom(nr[0].quien)+' reportó la '+nr[0].hab+': '+nr[0].txt,7000);sonar('alerta');return}
   if(yo.rol==='admin'){const nd=b.novs.filter(n=>n.para!=='rep'&&!n.ok&&!v.includes(n.id));if(nd.length){aviso('Nuevo daño en '+nd[0].hab+': '+nd[0].tipo,6000);sonar(nd[0].pri?'urgente':'dano')}return}}
@@ -878,7 +906,7 @@ setInterval(()=>{if(!S||!yo||document.hidden)return;
   else if(tab==='repartir'&&!hoja&&Object.values(S.habs).some(espera))pintar()}},20000);
 /* la página se actualiza sola cuando hay versión nueva (si nadie está escribiendo) */
 setInterval(async()=>{if(location.protocol==='file:'||document.hidden||hoja||pendientes)return;
- if(coTxt||buzonTxt||mt.txt||mt.lug||Object.values(repc).some(r=>r.txt))return;
+ if((window.MAS&&MAS.ocupado())||coTxt||buzonTxt||mt.txt||mt.lug||Object.values(repc).some(r=>r.txt))return;
  try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(), m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]>BUILD)location.replace(location.pathname+'?v='+m[1]+location.hash)}catch(e){}},120000);
 function sonarViejo(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.12)});navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 setInterval(()=>{if(!document.hidden)traer()},4000);
@@ -918,7 +946,7 @@ function pintar(){
  let h;
  if(!codigo)h=pedirCodigo(); else if(!S)h='<div class="vacio" style="padding-top:30vh"><i class="gira"></i>Conectando…</div>';
  else if(!yo)h=inicio();
- else{if(IR_RANK){IR_RANK=false;tab='rank'}if(IR_PIS){IR_PIS=false;if(yo&&PROL.includes(yo.rol))tab='pis'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+jrBanda()+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='buzon'&&!hoja?`<button class="flota" onclick="tab='buzon';cargarBuzon();pintar();scrollTo(0,0)">${I('buzon',19)}Novedades</button>`:'')+(hoja?verHoja():'')}
+ else{if(IR_RANK){IR_RANK=false;tab='rank'}if(IR_PIS){IR_PIS=false;if(yo&&PROL.includes(yo.rol))tab='pis'}const v={pis:verPiscina,ing:verIngresos,zon:verZonas,rd:verRD,rep:verReportes,rank:verAdmin,buzon:verBuzon,revisar,repartir,tablero,equipo,nov:novedades,mias,todas:()=>tablero(true),dias:verDias,...(window.MAS?MAS.vistas:{})};h=cabecera();h+='<main>'+bloqBanda()+pedBanda()+zonBanda()+pisBanda()+jrBanda()+(window.MAS?MAS.banda():'')+(yo.rol==='recep'&&(tab==='repartir'||tab==='tablero')?lobPanel():'')+(window.MAS?MAS.arriba():'')+v[tab]()+'<div class="minombre"><span>'+esc(yo.nombre)+'</span>'+botonNombre(yo.nombre)+'</div></main>'+(yo.rol==='recep'&&tab!=='rpt'&&!hoja?`<button class="flota" onclick="tab='rpt';pintar();scrollTo(0,0)">${I('nov',19)}Reportar</button>`:'')+(hoja?verHoja():'')}
  const kv=(yo?yo.rol:'')+'|'+tab+'|'+!!S, hk=hoja?hoja.tipo+hoja.n:'', ap=$('#app');
  ap.className=(kv!==ultVista?'entra ':'')+(hk&&hk!==ultHoja?'abre':'');ultVista=kv;ultHoja=hk;
  ap.innerHTML=h;
@@ -939,12 +967,12 @@ function inicio(){const r=(ic,fn,t,d)=>`<button class="rol" onclick="${fn}"><i c
  ${SOLO_CAM?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
  ${SOLO_CAM?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
 function cabecera(){const p=NV().filter(n=>!n.ok).length, r=yo.rol==='recep';
- const ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='ofi'?[['ing','Ingresos'],['nov','Mantenimiento'],['todas','Todas']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
+ let ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='ofi'?[['ing','Ingresos'],['nov','Mantenimiento'],['todas','Todas']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
  if(PROL.includes(yo.rol)){const i=ts.findIndex(t=>t[0]==='zon');ts.splice(i>=0?i+1:Math.min(1,ts.length),0,['pis','Piscina y jacuzzi'])}
- if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
+ if(window.MAS)ts=MAS.menu(ts);else if(!ts.some(t=>t[0]===tab))tab=ts[0][0];
  return `<header><div class="h1"><div class="marca"><button class="tile volver" onclick="salir()" title="Volver al inicio" aria-label="Volver al inicio">${LOGO}</button><div><b>Bahía 79 <span>Rutina diaria</span></b><small><i class="vivo ${enLinea?'':'off'}"></i>${(f=>f[0].toUpperCase()+f.slice(1))(fechaLarga(S.fecha))}</small></div></div>
  <button class="quien" onclick="salir()">${I(yo.rol==='ofi'?'user':yo.rol,16)}<span>${esc(nom(yo.nombre))}</span><em>Cambiar</em></button></div>
- <div class="tabs">${ts.map(([k,t])=>`<button class="${tab===k?'on':''} ${k==='buzon'?'naranja':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();if(tab==='buzon')cargarBuzon();pintar()">${I(k==='nov'?'mant':k==='zon'?'tablero':k==='ing'?'ingreso':k,17)}<span>${t}</span>${k==='nov'&&p?`<b>${p}</b>`:''}${k==='rep'&&yo.rol!=='sup'&&RP().filter(n=>!n.ok).length?`<b>${RP().filter(n=>!n.ok).length}</b>`:''}${k==='mias'&&yo.rol==='sup'&&porHacer(yo.nombre)?`<b>${porHacer(yo.nombre)}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
+ <div class="tabs">${ts.map(([k,t])=>`<button class="${(window.MAS?MAS.grupo(tab):tab)===k?'on':''} ${k==='buzon'?'naranja':''}" onclick="tab='${k}';if(tab==='dias')cargarDias();if(tab==='buzon')cargarBuzon();pintar()">${I(k==='nov'?'mant':k==='zon'?'tablero':k==='ing'?'ingreso':k,17)}<span>${t}</span>${k==='nov'&&p?`<b>${p}</b>`:''}${window.MAS?MAS.globo(k):''}${k==='rep'&&yo.rol!=='sup'&&RP().filter(n=>!n.ok).length?`<b>${RP().filter(n=>!n.ok).length}</b>`:''}${k==='mias'&&yo.rol==='sup'&&porHacer(yo.nombre)?`<b>${porHacer(yo.nombre)}</b>`:''}${k==='revisar'&&porRevisar().length?`<b>${porRevisar().length}</b>`:''}</button>`).join('')}</div></header>
  ${enLinea?'':'<div class="sinred">Sin conexión. Revisa el internet; lo que marques ahora puede no guardarse.</div>'}
  ${r&&S.fecha!==hoy()?`<div class="otrodia">Este tablero es del ${fechaLarga(S.fecha)}. <button onclick="nuevoDia()">Empezar el día de hoy</button></div>`:''}`}
 
@@ -1029,8 +1057,8 @@ function mias0(){const t=tareasDe(yo.nombre).sort((a,b)=>(espera(b[1])?1:0)-(esp
  ${t.map(([n,h])=>`<div class="tarea ${h.aseo} ${h.prog} ${espera(h)?'chkp':''} ${h.prog!=='hecha'&&!espera(h)&&!revPend(h)?(h.urg?'urg':h.ingreso||((LB()||{lleg:{}}).lleg[n])?'pronto':'calma'):''}"><div class="f"><div class="x">${n}</div><div class="d"><b>${espera(h)||revPend(h)?'Checkout · solo revisar la habitación':h.aseo==='salida'?'Salida · aseo completo':h.aseo==='retoque'?'Retoque · lleva tiempo vacía':h.aseo==='toallas'?'Toallas y basura · huésped adentro':'Limpieza · huésped adentro'}</b><span>${TIPO_DE[n]}${pisoTxt(n)}</span>
  ${camsDe(h).length>1&&!(paraTodas(h)&&!h.acep)?`<span class="et inf">En equipo con ${esc(camsDe(h).filter(x=>x!==yo.nombre).map(nom).join(' y '))}</span>`:''}${espera(h)?(paraTodas(h)?'<span class="et pri">Checkout para todas · si estás libre, acéptalo ya</span>':'<span class="et pri">Checkout · acéptalo ya</span>'):''}${h.ingreso||((LB()||{lleg:{}}).lleg[n])?'<span class="et pri pronto">Llega huésped hoy · primero</span>':''}${h.urg&&h.prog!=='hecha'?'<span class="et pri">URGENTE · haz esta primero</span>':h.prog!=='hecha'&&!espera(h)&&!revPend(h)&&!h.ingreso&&!((LB()||{lleg:{}}).lleg[n])?'<span class="et inf calma">No tan urgente</span>':''}${h.ext?`<span class="et inf">Extiende ${esc(h.ext)}</span>`:''}</div></div>
  ${espera(h)||revPend(h)?'<div class="expl" style="background:var(--rojof);color:#8a1c12"><b>No es para hacer el aseo.</b> Ve, revisa cómo quedó la habitación y baja a recepción TODO lo que el huésped haya dejado, sin preguntar. Después sigues con tu trabajo.</div>':''}${h.aseo==='retoque'?'<div class="expl">Esta habitación lleva mucho tiempo vacía. Hazle un repaso para dejarla lista.</div>':''}${h.aseo==='toallas'?'<div class="expl toa">Solo cambia las toallas y saca la basura. No es limpieza completa.</div>':''}${h.dev&&h.prog!=='hecha'?`<div class="dev">Supervisión la devolvió: ${esc(h.dev)}</div>`:''}${h.rev==='ok'?'<div class="expl" style="background:var(--limf);color:#17642f">Revisada y aprobada por Supervisión</div>':''}${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
- <div class="bts">${espera(h)?`<button class="bt rojo2" onclick="aceptar('${n}')">${I('campana',18)}Aceptar checkout</button>`:revPend(h)?`<button class="bt verde" onclick="revisarCo('${n}',false)">${I('ok',18)}Revisada · no dejaron nada</button><button class="bt rojo2" onclick="revisarCo('${n}',true)">${I('regalo',17)}Revisada · bajé lo que dejaron</button>`:h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">${I('play',17)}Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">${I('ok',19)}Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">${I('undo',16)}Lista ${esc(h.fin||'')} · deshacer</button>`}
- <button class="bt sec" onclick="rd.hab='${n}';tab='rd';pintar();scrollTo(0,0)">${I('rep',17)}Revisión</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div>${espera(h)?`<div class="cuenta" data-env="${h.env}">${cuentaTxt(h.env)}</div>`:''}${h.prog==='en_curso'&&h.inits&&conTiempo(h)?`<div class="crono" data-ini="${h.inits}">${cronoTxt(h.inits)}</div>`:''}${h.prog==='pendiente'&&conTiempo(h)&&!espera(h)&&!revPend(h)?`<div class="cuenta">Tiempo para hacerla: ${TAV} min · límite ${TLIM}</div>`:''}</div>`).join('')}`}
+ ${window.MAS?MAS.lista(n,h):''}<div class="bts">${espera(h)?`<button class="bt rojo2" onclick="aceptar('${n}')">${I('campana',18)}Aceptar checkout</button>`:revPend(h)?`<button class="bt verde" onclick="revisarCo('${n}',false)">${I('ok',18)}Revisada · no dejaron nada</button><button class="bt rojo2" onclick="revisarCo('${n}',true)">${I('regalo',17)}Revisada · bajé lo que dejaron</button>`:h.prog==='pendiente'?`<button class="bt oro" onclick="prog('${n}','en_curso')">${I('play',17)}Empezar</button>`:h.prog==='en_curso'?`<button class="bt verde" onclick="prog('${n}','hecha')">${I('ok',19)}Terminé</button>`:`<button class="bt sec" style="flex:1" onclick="prog('${n}','pendiente')">${I('undo',16)}Lista ${esc(h.fin||'')} · deshacer</button>`}
+ <button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Reportar</button></div>${espera(h)?`<div class="cuenta" data-env="${h.env}">${cuentaTxt(h.env)}</div>`:''}${h.prog==='en_curso'&&h.inits&&conTiempo(h)?`<div class="crono" data-ini="${h.inits}">${cronoTxt(h.inits)}</div>`:''}${h.prog==='pendiente'&&conTiempo(h)&&!espera(h)&&!revPend(h)?`<div class="cuenta">Tiempo para hacerla: ${TAV} min · límite ${TLIM}</div>`:''}</div>`).join('')}`}
 function cuentaTxt(env){const q=Math.round((env+10*60000-Date.now())/1000), a=Math.abs(q), mm=Math.floor(a/60)+':'+String(a%60).padStart(2,'0');return q>=0?'Quedan '+mm+' para aceptar':'Se venció el tiempo hace '+mm}
 setInterval(()=>document.querySelectorAll('.cuenta[data-env]').forEach(e=>{const v=+e.dataset.env;e.textContent=cuentaTxt(v);e.classList.toggle('venc',Date.now()>v+10*60000);e.classList.toggle('poco',Date.now()>v+8*60000)}),1000);
 
@@ -1038,7 +1066,7 @@ const porRevisar=()=>Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.prog==='he
 function revisar(){const l=porRevisar(), ya=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.rev==='ok'), dev=Object.entries(S.habs).filter(([n,h])=>h.aseo&&h.dev&&h.prog!=='hecha');
  return `<h2>Terminadas, por revisar</h2>${l.map(([n,h])=>`<div class="tarea ${h.aseo}"><div class="f"><div class="x">${n}</div><div class="d"><b>${NOMBRE[h.aseo]} · ${esc(camTxt(h)||'Sin camarera')}</b><span>${TIPO_DE[n]} · Terminó ${esc(h.fin||'')}</span>${h.ingreso?'<span class="et pri">Llega huésped hoy</span>':''}</div></div>
  ${h.nota?`<div class="nota">${esc(h.nota)}</div>`:''}
- <div class="bts"><button class="bt verde" onclick="aprobar('${n}')">${I('ok',19)}Aprobar</button><button class="bt rojo2" onclick="hoja={tipo:'dev',n:'${n}'};pintar()">${I('undo',17)}Devolver</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Avisar algo</button></div></div>`).join('')||'<div class="vacio">No hay habitaciones por revisar.<br>Aparecen aquí solas cuando una camarera toca "Terminé".</div>'}
+ ${window.MAS?MAS.revision(n,h):''}<div class="bts"><button class="bt verde" onclick="aprobar('${n}')">${I('ok',19)}Aprobar</button><button class="bt rojo2" onclick="hoja={tipo:'dev',n:'${n}'};pintar()">${I('undo',17)}Devolver</button><button class="bt sec" onclick="reportar('${n}')">${I('nov',17)}Reportar</button></div></div>`).join('')||'<div class="vacio">No hay habitaciones por revisar.<br>Aparecen aquí solas cuando una camarera toca "Terminé".</div>'}
  ${dev.length?`<h2>Devueltas, esperando a la camarera</h2><div class="caja"><div class="fichas">${dev.map(([n,h])=>`<span class="fi ${h.aseo} devuelta" title="${esc(h.dev)}">${n} <small>${esc(camTxt(h).replace(/Camarera /g,'C'))}</small></span>`).join('')}</div></div>`:''}
  ${ya.length?`<h2>Aprobadas hoy</h2><div class="caja"><div class="fichas">${ya.map(([n,h])=>`<span class="fi ${h.aseo}">${n} ${I('okok',14)} <small>${esc(h.revHora||'')}</small></span>`).join('')}</div></div>`:''}`}
 function aprobar(n){cambiar(s=>{const h=s.habs[n];h.rev='ok';h.revHora=hora();h.dev='';reg(s,`${yo.nombre} aprobó la ${n} (${camTxt(h)||'sin camarera'})`)});aviso('Aprobada')}
@@ -1099,8 +1127,8 @@ function reportarFalla(){const x=rf.hab.trim(), n=NUM_DE[parseInt(x,10)], t=rf.t
  cambiar(s=>{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Falla de aseo',txt:t.slice(0,300),cam:c,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} reportó falla de aseo en la ${n} de ${c||'sin camarera'}: ${t.slice(0,160)}`)});aviso('Reporte enviado a recepción y a administración',3500)}
 function vistoRep(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} vio el reporte de supervisión de la ${x.hab}`)})}
 function verReportes(){const sup=yo.rol==='sup', l=RP().reverse(), pe=l.filter(n=>!n.ok), he=l.filter(n=>n.ok);
- const fila=n=>`<div class="nov mnt ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b> · ${esc(n.txt)}<small>${n.cam?'La hizo '+esc(n.cam.split(' + ').map(nom).join(' + '))+' · ':''}Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok?' · Visto '+esc(n.ok)+(n.okQuien?' por '+esc(nom(n.okQuien)):''):''}</small></div>${!sup&&!n.ok?`<div class="mbts"><button class="bt verde" onclick="vistoRep(${n.id})">${I('ok',15)}Visto</button></div>`:''}</div>`;
- return (sup?`<h2>Reportar una falla de aseo</h2><p class="ayuda">Si encuentras algo mal hecho en una habitación, escríbelo aquí. Le llega a recepción y a administración, y queda en el ranking de la camarera. Si es un daño de la habitación, usa «Avisar algo» para Mantenimiento.</p>
+ const fila=n=>`<div class="nov mnt ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b> · ${esc(n.txt)}<small>${n.cam?'La hizo '+esc(n.cam.split(' + ').map(nom).join(' + '))+' · ':''}Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok?' · Visto '+esc(n.ok)+(n.okQuien?' por '+esc(nom(n.okQuien)):''):''}</small></div>${window.MAS?MAS.mini([[n.foto,"Foto"]]):""}${!sup&&!n.ok?`<div class="mbts"><button class="bt verde" onclick="vistoRep(${n.id})">${I('ok',15)}Visto</button></div>`:''}</div>`;
+ return (sup?`<h2>Reportar una falla de aseo</h2><p class="ayuda">Si encuentras algo mal hecho en una habitación, escríbelo aquí. Le llega a recepción y a administración, y queda en el ranking de la camarera. Si es un daño de la habitación, usa «Un daño».</p>
  <div class="caja"><input type="text" id="rfhab" inputmode="numeric" autocomplete="off" placeholder="N.º de habitación" value="${esc(rf.hab)}" oninput="rf.hab=this.value">
  <textarea id="rftxt" rows="2" style="margin-top:10px" placeholder="Ej.: quedó polvo debajo de la cama y faltó cambiar las toallas" oninput="rf.txt=this.value">${esc(rf.txt)}</textarea>
  <div class="bts"><button class="bt" onclick="reportarFalla()">${I('repartir',18)}Enviar a recepción y administración</button></div></div>`:'')
@@ -1189,7 +1217,7 @@ function alternarCam(n,c){if(c!==null&&!camsDe(S.habs[n]).includes(c)&&faltaNomb
  reg(s,nu.length?`Recepción dejó la ${n} con ${nu.join(' + ')}${antes?' (antes '+antes+')':''}`:`Recepción dejó la ${n} sin asignar (antes ${antes})`)})}
 function quitar(n){hoja=null;cambiar(s=>{const h=s.habs[n], c=camTxt(h), a=h.aseo;Object.assign(h,{estado:h.antes||(h.estado==='salida'?'ocupada':h.estado),antes:null,aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,fints:null,urg:false});
  reg(s,`Recepción quitó la orden de la ${n}${c?' (la tenía '+c+', '+NOMBRE[a]+')':''}`)});aviso('Orden quitada. Ya no le sale a la camarera',3000)}
-function prog(n,p){cambiar(s=>{const h=s.habs[n];h.prog=p;
+function prog(n,p){if(window.MAS&&!MAS.puede(n,p))return;cambiar(s=>{const h=s.habs[n];h.prog=p;if(window.MAS)MAS.alMover(s,h,n,p);
  if(p==='en_curso'){if(h.env&&!h.acep)aceptarEn(s,h,n);h.ini=hora();h.inits=Date.now();h.lenta=false;reg(s,`${yo.nombre} empezó la ${n}`)}
  if(p==='hecha'){h.fin=hora();h.fints=Date.now();h.dev='';if(h.aseo==='salida')h.estado='vacia';const mn=h.inits&&conTiempo(h)?Math.round((Date.now()-h.inits)/60000):null;reg(s,`${yo.nombre} terminó la ${n}${mn!==null?' en '+mn+' min':''}${h.aseo==='salida'?' · queda lista':''}`);if(mn!==null&&mn>=TLIM&&!h.lenta){h.lenta=true;reg(s,`TARDE: ${camsDe(h).join(' + ')} pasó de ${TLIM} min en la ${n}`)}}
  if(p==='pendiente'){h.ini=h.fin=null;h.inits=null;h.rev=h.revHora=null;if(h.aseo==='salida')h.estado='salida';reg(s,`${yo.nombre} deshizo la ${n}`)}});
@@ -1315,4 +1343,263 @@ async function pushRevisa(){if(!pushSirve()||localStorage.getItem('b79r_push')!=
   bt.onclick=async()=>{const p=await Notification.requestPermission();if(p!=='granted')return aviso('Toca "Permitir" para recibir los avisos',6000);pushRevisa()};
   document.body.appendChild(bt)}
 setTimeout(pushRevisa,1500);setInterval(pushRevisa,5000);
+</script>
+<script>/* ===== Mejoras de la Rutina: tiempo mínimo, lista por puntos, fotos, alarma de daños viejos, cierre de Supervisión, agenda, Excel y menú unido.
+   Todo se guarda en las mismas listas que la Rutina ya usa (habs y novs). ===== */
+const CFG_ID = 79000004, AGE_ID = 79000003, EN_VIVO = true // en vivo no hay donde guardar fotos: se ocultan
+Object.assign(ICO, { rpt: ICO.nov, inf: ICO.dias, aj: ICO.lapiz, age: ICO.reloj })
+const CFG0 = {
+  min: { salida: 15, limpieza: 8, retoque: 0, toallas: 0 }, horas: 24, dias: 3, fotoDano: false, fotoArreglo: true,
+  chk: {
+    salida: [['Baño limpio y desinfectado'], ['Toallas, papel y jabón completos'], ['Cama tendida con sábanas limpias'], ['Debajo de la cama revisado'], ['Polvo y superficies limpias'], ['Nevera y cocina limpias'], ['Controles, luces y aire funcionando'], ['Ventanas y balcón cerrados'], ['Piso barrido y trapeado'], ['Basura afuera']],
+    limpieza: [['Cama tendida'], ['Baño limpio'], ['Toallas, papel y jabón repuestos'], ['Piso y superficies limpias'], ['Basura afuera']],
+    retoque: [['Habitación ventilada y sin olores'], ['Polvo repasado'], ['Baño repasado']],
+    toallas: [['Toallas cambiadas'], ['Basura afuera']]
+  }
+}
+const MAS = window.MAS = (() => {
+  const G = { recep: 1, admin: 1 }, CADA = { dia: 'Todos los días', sem: 'Cada semana', mes: 'Cada mes' }, DS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
+  const esH = x => /^\d+$/.test(x), lug = x => esH(x) ? 'la ' + x : x, corta = (t, n = 200) => String(t || '').replace(/[·|]/g, ',').replace(/\s+/g, ' ').trim().slice(0, n)
+  const nx = id => S.novs.find(x => x.id === id)
+  let mot = {}, subInf = '', subiendo = 0, ed = null, ag = null, xlsOc = false
+
+  /* ---------- ajustes ---------- */
+  const cfg = s => { const c = ((s || S).novs.find(n => n.para === 'cfg') || {}).c || {}; return { ...CFG0, ...c, ...(EN_VIVO ? { fotoDano: false, fotoArreglo: false } : {}), min: { ...CFG0.min, ...(c.min || {}) }, chk: { ...CFG0.chk, ...(c.chk || {}) } } }
+  function ponCfg(fn, txt) { cambiar(s => { let x = s.novs.find(n => n.para === 'cfg'); const c = JSON.parse(JSON.stringify(cfg(s))); fn(c); if (!x) { x = { id: CFG_ID, para: 'cfg', hab: 'Rutina', tipo: 'Ajustes guardados (no es un daño)', ok: null }; s.novs.push(x) } x.c = c; if (txt) reg(s, yo.nombre + ' ' + txt) }) }
+  const items = a => (cfg().chk[a] || []).map(([t]) => ({ t }))
+
+  /* ---------- fotos ---------- */
+  let inp = null
+  function tomar(listo) {
+    if (subiendo) return aviso('Espera: se está guardando la otra foto', 3000)
+    if (inp) inp.remove(); inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment'); inp.hidden = true; inp.id = 'masfoto'; document.body.appendChild(inp)
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return; subiendo = 1; aviso('Guardando la foto…', 15000)
+      try {
+        const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, mal) => { im.onload = ok; im.onerror = mal; im.src = u })
+        const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u)
+        const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .74)), r = await fetch('/fotos', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b }); if (!r.ok) throw 0
+        const id = (await r.json()).id; subiendo = 0; aviso('Foto guardada', 1500); listo(id)
+      } catch (e) { subiendo = 0; aviso('La foto no se guardó. Inténtalo otra vez', 4000) }
+    }
+    inp.click()
+  }
+  const IDF = /^[a-f0-9]{24}$/, src = id => IDF.test(id || '') ? '/fotos/' + id : ''
+  function ver(id) { const e = document.createElement('div'); e.className = 'verf'; e.innerHTML = `<img src="${src(id)}" alt="Foto"><button>Cerrar</button>`; e.onclick = () => e.remove(); document.body.appendChild(e) }
+  const mini = l => { const x = l.filter(([id]) => src(id)); return x.length ? `<div class="mini2">${x.map(([id, t]) => `<button onclick="MAS.ver('${id}')" aria-label="Ver foto: ${esc(t)}"><img src="${src(id)}" alt=""><small>${esc(t)}</small></button>`).join('')}</div>` : '' }
+  const botFoto = (id, fn, ob) => EN_VIVO ? '' : `<button class="fotob" onclick="${fn}">${src(id) ? `<img src="${src(id)}" alt="">Cambiar la foto` : `<span style="font-size:24px">📷</span>Tomar foto${ob ? ' (obligatoria)' : ' (opcional)'}`}</button>`
+
+  /* ---------- aseo: lista por puntos, fotos, tiempo mínimo ---------- */
+  function lista(n, h) {
+    if (h.prog !== 'en_curso') return ''; const l = items(h.aseo), c = h.chk || {}; if (!l.length) return ''
+    const ok = l.filter(i => c[i.t]).length
+    return `<div class="chl"><div class="n"><span>Toca cada punto cuando lo hagas</span><span>${ok} de ${l.length}</span></div><div class="barra" style="margin-bottom:4px"><i style="width:${ok / l.length * 100}%"></i></div>${l.map((i, k) => `<div class="chf ${c[i.t] ? 'on' : ''}"><button class="m" onclick="MAS.punto('${n}',${k})"><i>${c[i.t] ? I('ok', 15) : ''}</i><span>${esc(i.t)}</span></button></div>`).join('')}</div>`
+  }
+  function punto(n, k) { const h = S.habs[n], i = items(h.aseo)[k]; if (!i || h.prog !== 'en_curso') return; cambiar(s => { const y = s.habs[n], c = { ...(y.chk || {}) }; if (c[i.t]) delete c[i.t]; else c[i.t] = 1; y.chk = c }) }
+  const minutos = h => h.inits ? (Date.now() - h.inits) / 60000 : null
+  function puede(n, p) {
+    const h = S.habs[n], C = cfg()
+    if (p !== 'hecha') return true
+    const l = items(h.aseo), c = h.chk || {}, fa = l.filter(i => !c[i.t])
+    if (fa.length) { aviso('Falta marcar: ' + fa.slice(0, 2).map(i => i.t).join(', ') + (fa.length > 2 ? ' y ' + (fa.length - 2) + ' más' : ''), 4500); return false }
+    const m = minutos(h), mn = +C.min[h.aseo] || 0
+    if (m !== null && m < mn && !h.dev && !mot[n]) { hoja = { tipo: 'rapido', n, m: Math.floor(m), mn, txt: '' }; pintar(); return false }
+    return true
+  }
+  function rapido() { const n = hoja.n, t = corta(hoja.txt, 160); if (t.length < 5) return aviso('Escribe por qué terminaste tan rápido', 3000); mot[n] = t; hoja = null; prog(n, 'hecha') }
+  function alMover(s, h, n, p) {
+    if (p === 'en_curso') { if (!h.dev && !h.chkG) { h.chk = {} } h.chkG = false; h.rap = ''; delete mot[n] }
+    if (p === 'pendiente') h.chkG = true
+    if (p === 'hecha' && mot[n]) { const m = Math.floor(minutos(h) || 0); h.rap = mot[n]; delete mot[n]; s.novs.push({ id: Date.now(), para: 'rep', hab: n, tipo: 'Terminó muy rápido', txt: `${m} min. Motivo: ${h.rap}`, cam: camTxt(h), quien: yo.nombre, hora: hora(), ok: null }); reg(s, `${yo.nombre} acabó muy rápido la ${n} (${m} min): ${h.rap}`) }
+  }
+  function revision(n, h) {
+    const l = items(h.aseo), c = h.chk || {}, m = h.inits && h.fints ? Math.round((h.fints - h.inits) / 60000) : null
+    return `<div class="dato">${m !== null ? `Tardó <b>${m} min</b>` : 'Sin tiempo registrado'}${l.length && h.chk ? ` · Marcó <b>${l.filter(i => c[i.t]).length} de ${l.length}</b> puntos` : ''}</div>${h.rap ? `<div class="dato mal">${I('nov', 15)} Terminó muy rápido. Dijo: ${esc(h.rap)}</div>` : ''}`
+  }
+
+  /* ---------- reportar: un solo lugar ---------- */
+  let rp = 'dano'
+  const RQ = () => [['dano', 'Un daño'], ...(yo.rol === 'cam' || yo.rol === 'sup' ? [['falta', 'Falta algo / revisión']] : []), ...(yo.rol === 'sup' ? [['aseo', 'Aseo mal hecho']] : []), ...(G[yo.rol] ? [['nov', 'Novedad o sugerencia']] : [])]
+  const RA = { dano: 'Le llega a Mantenimiento.', falta: 'Le llega a recepción y a Administración.', aseo: 'Le llega a recepción y a Administración, y queda en el reporte del equipo.', nov: 'Queda guardada con fecha y hora.' }
+  function verRpt() {
+    const q = RQ(); if (!q.some(x => x[0] === rp)) rp = 'dano'
+    return `<h2>¿Qué quieres reportar?</h2><div class="ops">${q.map(([k, t]) => `<button class="op grande ${rp === k ? 'on' : ''}" onclick="MAS.que('${k}')">${t}</button>`).join('')}</div><p class="ayuda" style="margin:10px 0 0">${RA[rp]}</p>${rp === 'dano' ? formDano() : rp === 'falta' ? rdForm() : rp === 'aseo' ? verReportes() : verBuzon()}`
+  }
+  function que(k) { rp = k; if (k === 'nov' && !buzon) cargarBuzon(); pintar() }
+  function formDano() {
+    return `<h2>Reportar un daño</h2><div class="caja"><input type="text" id="mtlug" autocomplete="off" placeholder="Habitación o lugar · ej.: 22, pasillo piso 3" value="${esc(mt.lug)}" oninput="mt.lug=this.value">
+ <h3 style="margin-top:14px">¿Qué es?</h3><div class="ops">${NOVS.map((t, i) => `<button class="op ${mt.cat === t ? 'on' : ''}" onclick="mt.cat=NOVS[${i}];pintar()">${t}</button>`).join('')}</div>
+ ${mt.cat === 'Aire acondicionado' ? `<h3 style="margin-top:14px">¿Qué necesita el aire?</h3><div class="ops">${AIRE.map((t, i) => `<button class="op ${mt.sub === t ? 'on' : ''}" onclick="mt.sub=AIRE[${i}];pintar()">${t}</button>`).join('')}</div>` : ''}
+ <h3 style="margin-top:14px">¿Qué pasa?</h3><textarea id="mttxt" rows="2" placeholder="Ej.: el aire acondicionado no enfría" oninput="mt.txt=this.value;const e=$('#mtprio');if(e)e.innerHTML=prioTxt()">${esc(mt.txt)}</textarea><div id="mtprio" class="prioaut">${prioTxt()}</div>
+ ${botFoto(mt.foto, 'MAS.fotoDano()', cfg().fotoDano)}
+ ${yo.rol !== 'cam' ? `<button class="ing ${mt.bloq ? 'on urg' : ''}" style="margin-top:10px" onclick="mt.bloq=!mt.bloq;pintar()">${I('candado', 15)}Bloquear la habitación mientras se arregla</button>` : ''}
+ <div class="ordfila"><button class="ing ${mt.pri ? 'on urg' : ''}" onclick="mt.pri=!mt.pri;pintar()">${I('nov', 15)}Es urgente</button><button class="bt" onclick="enviarMant()">${I('repartir', 18)}Enviar a Mantenimiento</button></div></div>`
+  }
+  reportar = n => { hoja = null; rp = 'dano'; mt = { ...mt, lug: n }; tab = 'rpt'; pintar(); scrollTo(0, 0) }
+  enviarMant = () => {
+    const l = corta(mt.lug, 40), t = corta(mt.txt, 300), sub = esAire(mt.cat, mt.sub); if (!l) return aviso('Escribe la habitación o el lugar')
+    let hab = l; if (esH(l)) { hab = NUM_DE[parseInt(l, 10)]; if (!hab) return aviso('No existe la habitación ' + l + '. Si es un área común, escríbela con palabras', 4000) }
+    if (!t && !sub) return aviso('Escribe qué pasa'); if (cfg().fotoDano && !mt.foto) return aviso('Falta la foto del daño', 3500)
+    const bq = !!mt.bloq && yo.rol !== 'cam'; if (bq && !esH(hab)) return aviso('Solo se puede bloquear una habitación: escribe su número', 4000)
+    const ya = NV().find(x => !x.ok && x.hab === hab && x.tipo === mt.cat + sub); if (ya && !mt.rep) { mt.rep = true; return aviso('Ya hay un reporte abierto de ' + ya.tipo + ' en ' + lug(hab) + '. Si es otro daño, toca enviar otra vez', 6500) }
+    const tipo = mt.cat + sub, prio = mt.pri ? 'alta' : prioDe(tipo, t), pri = prio === 'alta' ? 'urgente' : '', foto = mt.foto || ''; mt = { lug: '', cat: NOVS[0], txt: '', pri: false }
+    cambiar(s => { s.novs.push({ id: Date.now(), hab, tipo, txt: t, pri, prio, bloq: bq, foto, quien: yo.nombre, hora: hora(), ok: null }); if (bq) reg(s, `${yo.nombre} bloqueó la ${hab} por mantenimiento`); reg(s, `${yo.nombre} reportó a Mantenimiento en ${lug(hab)}: ${tipo}${pri ? ' (urgente)' : ''}${t ? ' · ' + t.slice(0, 160) : ''}`) }); aviso('Enviado a Mantenimiento')
+  }
+
+  /* ---------- mantenimiento con cierre de Supervisión ---------- */
+  const edad = x => x.id > 1.6e12 ? Date.now() - x.id : 0, hace = ms => { const h = Math.floor(ms / 3.6e6); return h < 1 ? 'hace menos de 1 hora' : h < 48 ? `hace ${h} ${h === 1 ? 'hora' : 'horas'}` : `hace ${Math.floor(h / 24)} días` }
+  const porCerrar = () => NV().filter(x => !x.ok && x.est === 'por_cerrar'), viejas = () => NV().filter(x => !x.ok && x.est !== 'por_cerrar' && (x.est === 'en_curso' ? edad(x) > cfg().dias * 864e5 : edad(x) > cfg().horas * 3.6e6))
+  const cierra = x => (yo.rol === 'sup' || yo.rol === 'admin') && x.listoPor !== yo.nombre
+  novedades = () => {
+    const l = NV().slice().reverse(), pu = yo.rol !== 'cam', V = viejas(), pr = (a, b) => PRK[prioN(a)] - PRK[prioN(b)] || a.id - b.id
+    const pe = l.filter(n => !n.ok && !['en_curso', 'por_cerrar'].includes(n.est)).sort(pr), en = l.filter(n => !n.ok && n.est === 'en_curso').sort(pr), pc = l.filter(n => !n.ok && n.est === 'por_cerrar'), he = l.filter(n => n.ok)
+    const fila = n => `<div class="nov mnt ${n.ok ? 'ok' : ''} ${!n.ok && (n.pri || V.includes(n)) ? 'urg' : ''}"><div class="x">${esH(n.hab) ? esc(n.hab) : I('mant', 20)}</div><div class="d">${esH(n.hab) ? '' : `<em>${esc(n.hab)}</em>`}<b>${esc(n.tipo)}</b>${n.txt ? ' · ' + esc(n.txt) : ''}${n.ok ? '' : `<span class="et ${prioN(n) === 'alta' ? 'pri' : 'inf'}">Prioridad ${prioN(n)}</span>`}${V.includes(n) ? '<span class="et pri">Atrasado</span>' : ''}${n.bloq && !n.ok ? '<span class="et pri">Habitación bloqueada</span>' : ''}${n.bloq && n.ok ? `<span class="et inf">${n.act ? 'Activada en LobbyPMS ' + esc(n.act) : 'Falta activarla en LobbyPMS'}</span>` : ''}
+ <small>Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok ? '' : ' · ' + hace(edad(n))}${n.ini ? ' · Empezó ' + esc(nom(n.quienIni || '')) + ' ' + esc(n.ini) : ''}${n.listoH ? ' · Arregló ' + esc(nom(n.listoPor)) + ' ' + esc(n.listoH) : ''}${n.ok ? ' · Cerrado ' + esc(n.ok) + (n.cerro ? ' por ' + esc(nom(n.cerro)) : '') : ''}</small>${n.hecho ? `<small><b>Qué se hizo:</b> ${esc(n.hecho)}</small>` : ''}${n.dev && !n.ok ? `<small style="color:var(--rojot);font-weight:700">Supervisión lo devolvió: ${esc(n.dev)}</small>` : ''}</div>
+ ${mini([[n.foto, 'Antes'], [n.foto2, 'Después']])}
+ ${n.ok || !pu ? '' : n.est === 'por_cerrar' ? (cierra(n) ? `<div class="mbts"><button class="bt verde" onclick="MAS.cerrar(${n.id})">${I('ok', 15)}Quedó bien, cerrar</button><button class="bt rojo" onclick="MAS.abreDev(${n.id})">${I('undo', 15)}Devolver</button></div>` : '') : `<div class="mbts">${n.est === 'en_curso' ? '' : `<button class="bt oro" onclick="empezarMant(${n.id})">${I('play', 15)}Empezar</button>`}<button class="bt verde" onclick="resolver(${n.id})">${I('ok', 15)}Ya lo arreglé</button></div>`}</div>`
+    return `<h2>Mantenimiento</h2><div class="chips"><span class="chip"><i style="background:var(--sal)"></i>${pe.length} pendientes</span><span class="chip"><i style="background:var(--ocu)"></i>${en.length} en arreglo</span><span class="chip"><i style="background:var(--ret)"></i>${pc.length} por revisar</span><span class="chip"><i style="background:var(--lim)"></i>${he.length} cerrados</span></div>
+ <div class="bts"><button class="bt" onclick="reportar('')">${I('nov', 18)}Reportar un daño</button></div>
+ ${pc.length ? `<h2>Arreglados, falta que Supervisión los revise</h2>${pc.map(fila).join('')}` : ''}<h2>Pendientes</h2>${pe.map(fila).join('') || '<div class="vacio">Sin daños pendientes.</div>'}${en.length ? `<h2>En arreglo</h2>${en.map(fila).join('')}` : ''}${he.length ? `<h2>Cerrados hoy</h2>${he.map(fila).join('')}` : ''}`
+  }
+  resolver = id => { hoja = { tipo: 'arreglo', n: id, txt: '', foto: '' }; pintar() }
+  function arreglado() {
+    const id = hoja.n, t = corta(hoja.txt, 200), f = hoja.foto; if (t.length < 3) return aviso('Escribe qué hiciste'); if (cfg().fotoArreglo && !f) return aviso('Falta la foto de cómo quedó', 3500); hoja = null
+    cambiar(s => { const x = s.novs.find(n => n.id === id); Object.assign(x, { est: 'por_cerrar', listoH: hora(), listoPor: yo.nombre, hecho: t, foto2: f, dev: '' }); reg(s, `${yo.nombre} arregló ${x.tipo.replace(' · ', ', ')} en ${lug(x.hab)}: ${t}`) }); aviso('Listo. Ahora Supervisión lo revisa', 3000)
+  }
+  function cerrar(id) { const y = nx(id); if (!y || y.ok || !cierra(y)) return; cambiar(s => { const x = s.novs.find(n => n.id === id); x.ok = hora(); x.okQuien = x.listoPor; x.cerro = yo.nombre; reg(s, `${yo.nombre} revisó y cerró el arreglo de ${x.tipo.replace(' · ', ', ')} en ${lug(x.hab)}`); if (x.bloq) reg(s, `La ${x.hab} ya se puede activar en LobbyPMS`) }); aviso('Cerrado') }
+  const abreDev = id => { hoja = { tipo: 'devm', n: id, txt: '' }; pintar() }
+  function devMant() { const id = hoja.n, t = corta(hoja.txt, 160); if (t.length < 3) return aviso('Escribe qué quedó mal'); hoja = null; cambiar(s => { const x = s.novs.find(n => n.id === id); x.est = ''; x.dev = t; x.listoH = x.listoPor = x.hecho = x.foto2 = ''; reg(s, `${yo.nombre} devolvió a Mantenimiento el arreglo de ${lug(x.hab)}: ${t}`) }); aviso('Devuelto a Mantenimiento') }
+
+  /* ---------- agenda ---------- */
+  const A = s => ((s || S).novs.find(n => n.para === 'age') || {}).l || []
+  function ponA(fn, txt) { cambiar(s => { let x = s.novs.find(n => n.para === 'age'); if (!x) { x = { id: AGE_ID, para: 'age', hab: 'Rutina', tipo: 'Agenda guardada (no es un daño)', ok: null, l: [] }; s.novs.push(x) } const l = JSON.parse(JSON.stringify(x.l || [])); fn(l, s); x.l = l; if (txt) reg(s, yo.nombre + ' ' + txt) }) }
+  const toca = (a, f) => { const d = new Date(f + 'T12:00:00'); if (a.cada === 'dia') return true; if (a.cada === 'sem') return a.d === d.getDay(); const u = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return d.getDate() === Math.min(a.d, u) }
+  function correAgenda() {
+    if (!S || !yo || !(G[yo.rol] || yo.rol === 'sup') || !enLinea || pendientes || S.fecha !== hoy()) return
+    const f = hoy(), d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), l = A().filter(a => a.on && a.ult !== f && a.h <= hm && toca(a, f)); if (!l.length) return
+    ponA((L, s) => l.forEach(q => {
+      const a = L.find(x => x.id === q.id); if (!a || a.ult === f) return; a.ult = f; if (s.novs.some(n => n.para === 'zon' && !n.ok && n.age === a.id)) return // la anterior sigue sin hacer: no se repite
+      const id = Number(String(a.id).slice(-9) + f.slice(2).replace(/-/g, '')); if (!s.novs.some(n => n.id === id)) s.novs.push({ id, para: 'zon', hab: a.z, tipo: a.t, txt: '', quien: 'Agenda', hora: hora(), cam: a.c, ok: null, age: a.id }); reg(s, `La agenda le puso a ${a.c}: ${a.t} en ${a.z.replace(' · ', ', ')}`)
+    }))
+  }
+  const cuando = a => (a.cada === 'dia' ? 'Todos los días' : a.cada === 'sem' ? 'Cada ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][a.d] : 'El día ' + a.d + ' de cada mes') + ' a las ' + a.h
+  function verAge() {
+    ag = ag || { t: '', z: ZC[0], c: '', cada: 'dia', d: 1, h: '08:00' }; const P = zPers(), l = A()
+    return `<h2>Tareas que se repiten</h2><p class="ayuda">Escríbela una vez. El día que toca, la tarea le llega sola a esa persona.</p><div class="caja"><input type="text" id="agt" maxlength="80" autocomplete="off" placeholder="Ej.: regar las plantas" value="${esc(ag.t)}" oninput="MAS.ag('t',this.value,1)">
+ <h3 style="margin-top:14px">¿Dónde?</h3><div class="ops">${ZC.map((z, i) => `<button class="op ${ag.z === z ? 'on' : ''}" onclick="MAS.ag('z',ZC[${i}])">${z}</button>`).join('')}</div>
+ <h3 style="margin-top:14px">¿Quién?</h3><div class="ops">${P.map((c, i) => `<button class="op ${ag.c === c ? 'on' : ''}" onclick="MAS.ag('c',zPers()[${i}])">${esc(nom(c))}</button>`).join('')}</div>
+ <h3 style="margin-top:14px">¿Cada cuánto?</h3><div class="ops">${Object.entries(CADA).map(([k, t]) => `<button class="op ${ag.cada === k ? 'on' : ''}" onclick="MAS.ag('cada','${k}')">${t}</button>`).join('')}</div>
+ ${ag.cada === 'sem' ? `<div class="ops" style="margin-top:8px">${DS.map((t, i) => `<button class="op ${ag.d === i ? 'on' : ''}" onclick="MAS.ag('d',${i})">${t}</button>`).join('')}</div>` : ag.cada === 'mes' ? `<h3 style="margin-top:14px">Día del mes</h3><input type="text" id="agd" inputmode="numeric" maxlength="2" value="${esc(ag.d)}" oninput="MAS.ag('d',+this.value.replace(/\\D/g,''),1)">` : ''}
+ <h3 style="margin-top:14px">Hora</h3><input type="time" id="agh" class="sel" value="${esc(ag.h)}" oninput="MAS.ag('h',this.value,1)"><div class="bts"><button class="bt" onclick="MAS.agGuarda()">${I('mas', 18)}Agregar a la agenda</button></div></div>
+ <h2>En la agenda · ${l.length}</h2>${l.map(a => `<div class="nov mnt ${a.on ? '' : 'ok'}"><div class="x">${I('reloj', 20)}</div><div class="d"><em>${esc(a.z)}</em><b>${esc(a.t)}</b><small>${esc(nom(a.c))} · ${esc(cuando(a))}${a.ult ? ' · última: ' + esc(a.ult === hoy() ? 'hoy' : a.ult) : ''}${a.on ? '' : ' · APAGADA'}</small></div><div class="mbts"><button class="bt sec" onclick="MAS.agOn(${a.id})">${a.on ? 'Apagar' : 'Encender'}</button><button class="bt rojo" onclick="MAS.agQuita(${a.id})">${ag.q === a.id ? '¿Seguro?' : 'Quitar'}</button></div></div>`).join('') || '<div class="vacio">Todavía no hay tareas en la agenda.</div>'}`
+  }
+  function agSet(k, v, mudo) { ag[k] = v; if (k === 'cada') ag.d = 1; if (!mudo) pintar() }
+  function agGuarda() {
+    const t = corta(ag.t, 80); if (t.length < 3) return aviso('Escribe qué hay que hacer'); if (!ag.c) return aviso('Toca quién la hace'); if (!/^\d\d:\d\d$/.test(ag.h)) return aviso('Pon la hora'); if (ag.cada === 'mes' && !(ag.d >= 1 && ag.d <= 31)) return aviso('El día va de 1 a 31')
+    const a = { id: Date.now(), t, z: ag.z, c: ag.c, cada: ag.cada, d: ag.d, h: ag.h, on: true, ult: '' }; ag = null; ponA(l => l.push(a), `agregó a la agenda: ${t}`); aviso('Agregada. ' + cuando(a), 3500); setTimeout(correAgenda, 1500)
+  }
+  function agOn(id) { ponA(l => { const a = l.find(x => x.id === id); if (a) a.on = !a.on }) }
+  function agQuita(id) { if (ag.q !== id) { ag.q = id; return pintar() } ag.q = 0; ponA(l => { const i = l.findIndex(x => x.id === id); if (i >= 0) l.splice(i, 1) }, 'quitó una tarea de la agenda') }
+
+  /* ---------- ajustes (Administración) ---------- */
+  function verAj() {
+    const C = cfg(), sw = (k, t, d) => `<div class="ajf"><span>${t}<small>${d}</small></span><button class="sw ${C[k] ? 'on' : ''}" role="switch" aria-checked="${!!C[k]}" aria-label="${t}" onclick="MAS.sw('${k}')"></button></div>`
+    const nu = (r, t, d, v, u) => `<div class="ajf"><span>${t}<small>${d}</small></span><div class="pzst"><button onclick="MAS.num('${r}',-1)" aria-label="Menos">−</button><i>${v}</i><button onclick="MAS.num('${r}',1)" aria-label="Más">+</button></div><small style="width:46px">${u}</small></div>`
+    ed = ed || { a: 'salida', l: null }; const l = ed.l || C.chk[ed.a]
+    return `<h2>Tiempo mínimo del aseo</h2><p class="ayuda">Si terminan antes, deben escribir por qué y le llega a Supervisión. En 0 no se controla.</p><div class="caja">${['salida', 'limpieza', 'retoque', 'toallas'].map(k => nu('min.' + k, NOMBRE[k], 'Mínimo para terminar', C.min[k], 'min')).join('')}</div>
+ <h2>Alarmas de Mantenimiento</h2><div class="caja">${nu('horas', 'Daño sin atender', 'Suena si nadie lo empieza', C.horas, 'horas')}${nu('dias', 'Arreglo sin terminar', 'Suena si sigue en arreglo', C.dias, 'días')}</div>
+ ${EN_VIVO ? '' : `<h2>Fotos</h2><div class="caja">${sw('fotoDano', 'Foto obligatoria al reportar un daño', 'Apagado: la foto es opcional')}${sw('fotoArreglo', 'Foto obligatoria del arreglo terminado', 'Sin foto no pasa a Supervisión')}</div>`}
+ <h2>Listas de chequeo</h2><div class="ops">${['salida', 'limpieza', 'retoque', 'toallas'].map(k => `<button class="op ${ed.a === k ? 'on' : ''}" onclick="MAS.edTipo('${k}')">${NOMBRE[k]}</button>`).join('')}</div>
+ <div class="caja" style="margin-top:12px">${l.map(([t], i) => `<div class="edf"><input type="text" id="edp${i}" maxlength="80" value="${esc(t)}" aria-label="Punto ${i + 1}" oninput="MAS.edTxt(${i},this.value)"><button onclick="MAS.edSube(${i})" aria-label="Subir">↑</button><button onclick="MAS.edQuita(${i})" aria-label="Quitar">✕</button></div>`).join('') || '<div class="vacio" style="padding:14px">Sin puntos: no se pide lista.</div>'}
+ <div class="bts"><button class="bt sec" onclick="MAS.edMas()">${I('mas', 17)}Agregar punto</button><button class="bt ${ed.l ? 'verde' : 'apag'}" onclick="MAS.edGuarda()">${I('ok', 18)}Guardar lista</button></div></div>`
+  }
+  function num(r, d) { const [k, q] = r.split('.'); ponCfg(c => { if (q) c[k][q] = Math.max(0, Math.min(60, (+c[k][q] || 0) + d)); else c[k] = Math.max(1, Math.min(k === 'horas' ? 240 : 60, c[k] + d)) }) }
+  const sw = k => ponCfg(c => { c[k] = !c[k] }, `cambió un ajuste: ${({ fotoDano: 'foto al reportar un daño', fotoArreglo: 'foto del arreglo' })[k]} ${cfg()[k] ? 'no' : 'sí'}`)
+  const edL = () => ed.l = ed.l || JSON.parse(JSON.stringify(cfg().chk[ed.a]))
+  const edTipo = k => { if (ed.l && ed.a !== k && !ed.av) { ed.av = 1; return aviso('No has guardado esta lista. Toca otra vez si no quieres guardarla', 4500) } ed = { a: k, l: null }; pintar() }
+  function edGuarda() { if (!ed.l) return; const l = ed.l.map(([t]) => [corta(t, 80)]).filter(x => x[0]); if (new Set(l.map(x => x[0].toLowerCase())).size !== l.length) return aviso('Hay dos puntos iguales', 3000); const a = ed.a; ed.l = null; ponCfg(c => { c.chk[a] = l }, `cambió la lista de chequeo de ${NOMBRE[a]}`); aviso('Lista guardada') }
+
+  /* ---------- Excel de verdad (.xlsx), sin programas aparte ---------- */
+  const XE = v => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), col = i => (i > 25 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26)
+  function xlsx(hojas) {
+    const N = 'http://schemas.openxmlformats.org/', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', fs = [
+      ['[Content_Types].xml', `<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${hojas.map((h, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="r1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `<workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${N}officeDocument/2006/relationships"><sheets>${hojas.map((h, i) => `<sheet name="${XE(h.n)}" sheetId="${i + 1}" r:id="r${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `<Relationships xmlns="${N}package/2006/relationships">${hojas.map((h, i) => `<Relationship Id="r${i + 1}" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rs" Type="${N}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `<styleSheet xmlns="${N}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf fontId="1" xfId="0" applyFont="1"/></cellXfs></styleSheet>`],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, `<worksheet xmlns="${N}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${h.f[0].map((c, j) => `<col min="${j + 1}" max="${j + 1}" width="${Math.min(48, Math.max(...h.f.slice(0, 200).map(r => String(r[j] ?? '').length)) + 3)}" customWidth="1"/>`).join('')}</cols><sheetData>${h.f.map((r, y) => `<row r="${y + 1}">${r.map((v, x) => typeof v === 'number' ? `<c r="${col(x)}${y + 1}"><v>${v}</v></c>` : `<c r="${col(x)}${y + 1}" t="inlineStr"${y ? '' : ' s="1"'}><is><t xml:space="preserve">${XE(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`])]
+    const T = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0 }), crc = b => { let c = ~0; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0 }
+    const L = (...p) => { const o = []; p.forEach(([v, n]) => { for (let i = 0; i < n; i++) o.push(Math.floor(v / 2 ** (8 * i)) & 255) }); return new Uint8Array(o) }, out = [], dir = []; let pos = 0, dl = 0
+    fs.forEach(([n, t]) => { const nb = new TextEncoder().encode(n), b = new TextEncoder().encode(X + t), c = crc(b), k = [[20, 2], [2048, 2], [0, 2], [0, 2], [33, 2], [c, 4], [b.length, 4], [b.length, 4], [nb.length, 2], [0, 2]]; out.push(L([0x04034b50, 4], ...k), nb, b); const d = L([0x02014b50, 4], [20, 2], ...k, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]); dir.push(d, nb); dl += d.length + nb.length; pos += 30 + nb.length + b.length })
+    return new Blob([...out, ...dir, L([0x06054b50, 4], [0, 2], [0, 2], [fs.length, 2], [fs.length, 2], [dl, 4], [pos, 4], [0, 2])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+  }
+  function hojasXls(p) {
+    const lim = new Date(Date.now() - (+p || 0) * 864e5).toLocaleDateString('sv-SE'), D = [{ fecha: S.fecha, datos: { habs: S.habs, novs: S.novs, recep: { nombres: S.nombres } } }, ...(p === 'hoy' ? [] : (dias || []).filter(d => d.fecha >= lim && d.fecha !== S.fecha))]
+    const as = [['Fecha', 'Habitación', 'Aseo', 'Quién', 'Empezó', 'Terminó', 'Minutos', 'Estado', 'Supervisión', 'Motivo si fue muy rápido']], vis = new Map()
+    D.forEach(d => { const nm = c => nomDia(d.datos, c); Object.entries(d.datos.habs || {}).sort((a, b) => a[0] - b[0]).forEach(([n, h]) => { if (h.aseo) as.push([d.fecha, n, NOMBRE[h.aseo], camsDe(h).map(nm).join(' + '), h.ini || '', h.fin || '', h.inits && h.fints && h.fints > h.inits ? Math.round((h.fints - h.inits) / 60000) : '', ({ hecha: 'Terminada', en_curso: 'En curso', pendiente: 'Pendiente' })[h.prog] || '', h.rev === 'ok' ? 'Aprobada ' + (h.revHora || '') : h.dev ? 'Devuelta: ' + h.dev : '', h.rap || '']) }); (d.datos.novs || []).filter(x => !x.para).forEach(x => { if (!vis.has(x.id)) vis.set(x.id, [d, x]) }) })
+    const da = [['Fecha', 'Lugar', 'Daño', 'Detalle', 'Prioridad', 'Reportó', 'Estado', 'Arregló', 'Qué se hizo', 'Cerró']]; vis.forEach(([d, x]) => da.push([x.id > 1.6e12 ? new Date(x.id).toLocaleDateString('sv-SE') : d.fecha, x.hab, x.tipo, x.txt || '', prioN(x), nom(x.quien), x.ok ? 'Cerrado' : x.est === 'por_cerrar' ? 'Falta que Supervisión lo revise' : x.est === 'en_curso' ? 'En arreglo' : 'Pendiente', nom(x.listoPor || x.okQuien || ''), x.hecho || '', x.cerro ? nom(x.cerro) : '']))
+    const { P, ev } = statsDe(p === 'hoy' ? [{ fecha: S.fecha, hist: S.historial }] : diasDe(+p))
+    return [{ n: 'Aseos', f: as }, { n: 'Daños', f: da }, { n: 'Equipo', f: [['Persona', 'Hechas', 'Minutos por habitación', 'Checkout sin aceptar', 'Devueltas o reportadas', 'Pasó de 40 min', 'Checkouts revisados', 'Puntos'], ...Object.entries(P).sort((a, b) => PTS(b[1]) - PTS(a[1])).map(([k, v]) => [k, v.h, v.nt ? Math.round(v.mn / v.nt) : '', v.f, v.d, v.l, v.c, PTS(v)])] }, { n: 'Faltas', f: [['Fecha', 'Hora', 'Persona', 'Qué pasó'], ...ev.map(e => [e.fecha, e.h || '', e.c, e.t])] }]
+  }
+  async function bajar() { if (xlsOc) return; xlsOc = true; try { if (adminP !== 'hoy' && !dias) await cargarDias(); const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(hojasXls(adminP))); a.download = `Rutina Bahia 79 ${S.fecha} ${adminP === 'hoy' ? 'hoy' : adminP + ' dias'}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); aviso('Excel descargado', 2500) } finally { xlsOc = false } }
+  const verXls = () => `<h2>Bajar a Excel</h2><p class="ayuda">Un archivo con cuatro hojas: aseos, daños, equipo y faltas.</p><div class="ops">${[['hoy', 'Hoy'], ['7', '7 días'], ['30', '30 días']].map(([k, t]) => `<button class="op ${adminP === k ? 'on' : ''}" onclick="adminP='${k}';pintar()">${t}</button>`).join('')}</div><div class="bts"><button class="bt verde" onclick="MAS.bajar()">${I('jfac', 18)}Bajar el Excel</button></div>`
+
+  /* ---------- menú unido ---------- */
+  const INF = { recep: ['equipo', 'rep', 'rd', 'rank', 'dias', 'xls'], admin: ['equipo', 'rep', 'rd', 'rank', 'dias', 'xls'], sup: ['equipo', 'rank'] }, NI = { equipo: 'Avance de hoy', rep: 'De Supervisión', rd: 'Lo que falta', rank: 'Equipo', dias: 'Días anteriores', xls: 'Excel', zon: 'De hoy', age: 'Agenda' }
+  const T = { repartir: 'Repartir', tablero: 'Habitaciones', ing: 'Ingresos', nov: 'Mantenimiento', zon: 'Zonas comunes', pis: 'Piscina y jacuzzi', rpt: 'Reportar', inf: 'Reportes', mias: 'Mis habitaciones', todas: 'Todas', revisar: 'Por revisar', rank: 'Reporte del equipo', aj: 'Ajustes' }
+  const MENU = { recep: ['repartir', 'tablero', 'ing', 'nov', 'zon', 'pis', 'rpt', 'inf'], cam: ['mias', 'rpt', 'nov', 'todas', 'rank'], sup: ['revisar', 'mias', 'ing', 'rpt', 'nov', 'pis', 'todas', 'inf'], ofi: ['ing', 'rpt', 'nov', 'pis', 'todas'], mant: ['nov', 'rpt', 'pis', 'todas', 'rank'], admin: ['inf', 'ing', 'nov', 'todas', 'zon', 'pis', 'rpt', 'aj'] }
+  const grupo = t => (INF[yo.rol] || []).includes(t) ? 'inf' : t === 'age' ? 'zon' : t
+  function menu() {
+    const m = MENU[yo.rol]
+    if (tab === 'rd' && !G[yo.rol]) { tab = 'rpt'; rp = 'falta' } if (tab === 'rep' && yo.rol === 'sup') { tab = 'rpt'; rp = 'aseo' } if (tab === 'buzon') { tab = 'rpt'; rp = 'nov' }
+    if (tab === 'inf') tab = subInf || (RP().some(n => !n.ok) && INF[yo.rol].includes('rep') ? 'rep' : INF[yo.rol][0]); if (!m.includes(grupo(tab)) || (tab === 'age' && !G[yo.rol])) tab = m[0] === 'inf' ? INF[yo.rol][0] : m[0]
+    if (tab === 'rpt' && rp === 'nov' && !buzon) { buzon = []; setTimeout(cargarBuzon, 0) }
+    return m.map(k => [k, T[k]])
+  }
+  function arriba() { const g = grupo(tab), l = g === 'inf' ? INF[yo.rol] : g === 'zon' && G[yo.rol] ? ['zon', 'age'] : null; return l ? `<div class="subt">${l.map(k => `<button class="${tab === k ? 'on' : ''}" onclick="MAS.ir('${k}')">${NI[k]}${k === 'rep' && RP().some(n => !n.ok) ? ' · ' + RP().filter(n => !n.ok).length : ''}</button>`).join('')}</div>` : '' }
+  function ir(k) { tab = k; if ((INF[yo.rol] || []).includes(k)) subInf = k; if (k === 'dias') cargarDias(); pintar() }
+  const globo = k => { const n = k === 'inf' && G[yo.rol] ? RP().filter(x => !x.ok).length : 0; return n ? `<b>${n}</b>` : '' }
+
+  /* ---------- avisos y alarmas ---------- */
+  function banda() {
+    let h = ''; const V = viejas(), pc = porCerrar().filter(cierra), b = (cl, t, d, s, id) => `<div class="ped ${cl}"><div class="x">${I('mant', 22)}</div><div class="d"><b>${t}</b><span>${d}</span><small>${s}</small></div>${tab === 'nov' ? '' : `<button class="bt ${cl === 'act' ? 'rojo2' : ''}" onclick="tab='nov';pintar();scrollTo(0,0)">Ver</button>`}</div>`
+    const LL = l => l.slice(0, 4).map(x => esc((esH(x.hab) ? x.hab + ': ' : x.hab + ', ') + x.tipo)).join(' · ') + (l.length > 4 ? ' y ' + (l.length - 4) + ' más' : '')
+    if (V.length && yo.rol !== 'cam' && yo.rol !== 'ofi') h += b('act', V.length === 1 ? 'Hay 1 daño atrasado' : `Hay ${V.length} daños atrasados`, LL(V), 'Esta alarma se quita cuando los atiendan')
+    if (pc.length) h += b('zona', pc.length === 1 ? '1 arreglo por revisar' : `${pc.length} arreglos por revisar`, LL(pc), 'Mira cómo quedó y ciérralo')
+    return h
+  }
+  const av0 = avisarCambios
+  avisarCambios = (a, b) => {
+    if (yo) {
+      const v = id => a.novs.find(x => x.id === id)
+      if (yo.rol === 'sup') { const r = b.novs.find(x => x.para === 'rep' && x.tipo === 'Terminó muy rápido' && !x.ok && !v(x.id)); if (r) { aviso('Terminaron muy rápido la ' + r.hab + '. Revísala', 7000); return sonar('alerta') } }
+      if (yo.rol === 'sup' || yo.rol === 'admin') { const c = b.novs.find(x => x.est === 'por_cerrar' && !x.ok && x.listoPor !== yo.nombre && v(x.id) && v(x.id).est !== 'por_cerrar'); if (c) { aviso('Arreglo listo en ' + lug(c.hab) + '. Ve a revisarlo', 7000); return sonar('listo') } }
+      if (yo.rol === 'mant') { const d = b.novs.find(x => !x.para && x.dev && !x.ok && v(x.id) && v(x.id).dev !== x.dev); if (d) { aviso('Supervisión devolvió el arreglo de ' + lug(d.hab) + ': ' + d.dev, 8000); return sonar('devuelta') } }
+    }
+    av0(a, b)
+  }
+  let ultA = 0
+  setInterval(() => { if (!S || !yo || !['recep', 'admin', 'mant'].includes(yo.rol) || !viejas().length) { if (S && yo) ultA = 0; return } if (Date.now() - ultA > 6e5) { ultA = Date.now(); sonar('alerta') } }, 10000)
+  setInterval(correAgenda, 15000)
+
+  /* ---------- hojas ---------- */
+  const H = (t, d, c) => `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b style="font-size:26px">${t}</b><span>${d}</span></div><button class="cerrar" onclick="hoja=null;pintar()" aria-label="Cerrar">${I('x', 17)}</button></div>${c}</div></div>`
+  const area = (id, p) => `<textarea id="${id}" rows="2" style="margin-top:12px" placeholder="${p}" oninput="hoja.txt=this.value">${esc(hoja.txt || '')}</textarea>`
+  const hojas = {
+    rapido: () => H(`La ${hoja.n} en ${hoja.m} min`, `Lo mínimo son ${hoja.mn} minutos`, `<div class="nopasa">${I('reloj', 20)}<span>Si te falta algo, cierra y sigue. Si de verdad ya quedó, escribe por qué fue tan rápido. Le llega a Supervisión.</span></div>${area('raptxt', 'Ej.: el huésped no usó la habitación')}<div class="bts"><button class="bt sec" onclick="hoja=null;pintar()">Seguir limpiando</button><button class="bt" onclick="MAS.rapido()">Enviar y terminar</button></div>`),
+    arreglo: () => { const x = nx(hoja.n); return H('Ya lo arreglé', `${esc(x.tipo)} · ${esc(lug(x.hab))}`, `${area('arrtxt', '¿Qué hiciste? Ej.: cambié el empaque')}${botFoto(hoja.foto, 'MAS.fotoArr()', cfg().fotoArreglo)}<div class="bts"><button class="bt verde" onclick="MAS.arreglado()">${I('ok', 18)}Enviar a Supervisión</button></div>`) },
+    devm: () => H('Devolver a Mantenimiento', '¿Qué quedó mal?', `${area('dmtxt', 'Ej.: sigue goteando')}<div class="bts"><button class="bt rojo2" onclick="MAS.devMant()">${I('undo', 17)}Devolver</button></div>`)
+  }
+  const h0 = verHoja; verHoja = () => hojas[hoja.tipo] ? hojas[hoja.tipo]() : h0()
+
+  if (!EN_VIVO) { const e = document.createElement('div'); e.id = 'pruebaT'; e.textContent = 'PRUEBA · datos inventados'; document.body.appendChild(e) }
+  return {
+    vistas: { rpt: verRpt, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, arreglado, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
+    fotoFalta: () => tomar(id => { rd.foto = id; pintar() }), fotoDano: () => tomar(id => { mt.foto = id; pintar() }), fotoArr: () => { const h = hoja; tomar(id => { h.foto = id; pintar() }) },
+    edTxt: (i, v) => { edL()[i][0] = v }, edSube: i => { const l = edL(); if (i) l.splice(i - 1, 0, l.splice(i, 1)[0]); pintar() }, edQuita: i => { edL().splice(i, 1); pintar() }, edMas: () => { edL().push(['']); pintar(); setTimeout(() => { const x = ed.l && $('#edp' + (ed.l.length - 1)); if (x) x.focus() }, 40) },
+    ocupado: () => !!(subiendo || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || Object.keys(mot).length)
+  }
+})()
+if (S) pintar()
 </script></body></html>
