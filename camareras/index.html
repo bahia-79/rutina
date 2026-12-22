@@ -445,7 +445,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612211222';
+const BUILD='202612221700';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -469,8 +469,8 @@ function rdHab(ok){const x=String(rd.hab).trim(), n=NUM_DE[parseInt(x,10)];if(!x
  const foto=rd.foto||'', nota=limpio(rd.txt), fs=INS.filter(i=>rd.f.includes(i));rd={...rd,hab:'',f:[],txt:'',foto:''};
  cambiar(s=>{if(ok)reg(s,`${yo.nombre} revisó la ${n}: todo bien`);else{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Revisión diaria',foto,txt:fs.join(', ')+(nota?' — '+nota:''),quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó la ${n}: falta ${fs.join(', ')}${nota?' | '+nota:''}`)}});
  aviso(ok?'Guardado: todo bien en la '+n:'Enviado a recepción y a administración',3000)}
-function rdZona(z,ok){const nota=limpio(rd.ztxt);if(!ok&&!nota)return aviso('Escribe qué encontraste');rd={...rd,z:'',ztxt:''};
- cambiar(s=>{if(!ok)s.novs.push({id:Date.now(),para:'rep',hab:'ZS',tipo:'Zona social: '+z,txt:nota,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó zona ${z}: ${ok?'bien':'novedad | '+nota}`)});aviso(ok?z+': todo bien':'Enviado a recepción y a administración',3000)}
+function rdZona(z,ok){const nota=limpio(rd.ztxt), zfoto=ok?'':(rd.zfoto||'');if(!ok&&!nota)return aviso('Escribe qué encontraste');rd={...rd,z:'',ztxt:'',zfoto:''};
+ cambiar(s=>{if(!ok)s.novs.push({id:Date.now(),para:'rep',hab:'ZS',tipo:'Zona social: '+z,foto:zfoto,txt:nota,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} revisó zona ${z}: ${ok?'bien':'novedad | '+nota}`)});aviso(ok?z+': todo bien':'Enviado a recepción y a administración',3000)}
 function verRD(){return yo.rol==='cam'||yo.rol==='sup'?rdForm():rdReporte()}
 function rdForm(){const H=parseRD(HOYD()), mias=H.det.concat([]).reverse();
  return `<h2>${I('rd',20)}Revisión diaria</h2><p class="ayuda">Es rápido: escribe la habitación y toca lo que falta o está mal. Si todo está bien, toca «Todo bien». Le llega a recepción y a la señora Dennis.</p>
@@ -478,7 +478,7 @@ function rdForm(){const H=parseRD(HOYD()), mias=H.det.concat([]).reverse();
  <h3 style="margin-top:14px">¿Qué falta o está mal?</h3><div class="ops">${INS.map((t,i)=>`<button class="op ${rd.f.includes(t)?'on':''}" onclick="rdTog(${i})">${t}</button>`).join('')}</div>
  <textarea id="rdtxt" rows="2" style="margin-top:10px" placeholder="Detalle (opcional). Ej.: el control del aire no tiene pilas" oninput="rd.txt=this.value">${esc(rd.txt)}</textarea>
  ${window.MAS?MAS.botFoto(rd.foto,'MAS.fotoFalta()',false):''}<div class="bts"><button class="bt verde" onclick="rdHab(true)">${I('ok',18)}Todo bien</button><button class="bt" onclick="rdHab(false)">${I('repartir',18)}Enviar lo que falta</button></div></div>
- <h2>Zonas sociales</h2><p class="ayuda">Una vez al día: toca «Bien» o «Novedad» en cada una.</p>${ZONAS.map((z,i)=>{const u=(H.zon[z]||{}).ult;return `<div class="nov mnt ${u&&u.e==='bien'?'ok':''}"><div class="d"><b>${z}</b><small>${u?(u.e==='bien'?'Bien':'Con novedad: '+esc(u.t))+' · '+esc(u.h)+' · '+esc(u.q):'Sin revisar hoy'}</small>${rd.z===z?`<textarea id="rdz" rows="2" style="margin-top:8px" placeholder="¿Qué encontraste?" oninput="rd.ztxt=this.value">${esc(rd.ztxt||'')}</textarea>`:''}</div><div class="mbts">${rd.z===z?`<button class="bt" onclick="rdZona(ZONAS[${i}],false)">Enviar</button><button class="bt sec" onclick="rd.z='';pintar()">Cancelar</button>`:`<button class="bt verde" onclick="rdZona(ZONAS[${i}],true)">Bien</button><button class="bt sec" onclick="rd.z=ZONAS[${i}];rd.ztxt='';pintar()">Novedad</button>`}</div></div>`}).join('')}
+ <h2>Zonas sociales</h2><p class="ayuda">Una vez al día: toca «Bien» o «Novedad» en cada una.</p>${ZONAS.map((z,i)=>{const u=(H.zon[z]||{}).ult;return `<div class="nov mnt ${u&&u.e==='bien'?'ok':''}"><div class="d"><b>${z}</b><small>${u?(u.e==='bien'?'Bien':'Con novedad: '+esc(u.t))+' · '+esc(u.h)+' · '+esc(u.q):'Sin revisar hoy'}</small>${rd.z===z?`<textarea id="rdz" rows="2" style="margin-top:8px" placeholder="¿Qué encontraste?" oninput="rd.ztxt=this.value">${esc(rd.ztxt||'')}</textarea>${window.MAS?MAS.botFoto(rd.zfoto,'MAS.fotoZona()',false):''}`:''}</div><div class="mbts">${rd.z===z?`<button class="bt" onclick="rdZona(ZONAS[${i}],false)">Enviar</button><button class="bt sec" onclick="rd.z='';pintar()">Cancelar</button>`:`<button class="bt verde" onclick="rdZona(ZONAS[${i}],true)">Bien</button><button class="bt sec" onclick="rd.z=ZONAS[${i}];rd.ztxt='';rd.zfoto='';pintar()">Novedad</button>`}</div></div>`}).join('')}
  <h2>Novedades de hoy</h2>${mias.length?mias.map(e=>`<div class="nov"><div class="d"><b>${esc(e.l)}</b> · ${esc(e.t)}<small>${esc(e.h||'')} · ${esc(e.q)}</small></div></div>`).join(''):'<div class="vacio">Hoy no se ha reportado nada.</div>'}`}
 function rdReporte(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
  const ds=adminP==='hoy'?HOYD():diasDe(+adminP), R=parseRD(ds), H=parseRD(HOYD()), st=statsDe(ds), per=adminP==='hoy'?'hoy':'en '+adminP+' días';
@@ -1121,17 +1121,17 @@ function verAdmin(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
  <b>Tiempo por habitación:</b> al tocar «Empezar» arranca el reloj. La meta es 30 minutos y el límite 40 (salidas y limpiezas). Pasar de 40 cuenta como una falta. «Minutos por habitación» es el promedio de cada persona.<br>
  <b>Recepción:</b> órdenes que quitó y habitaciones que tuvo que cambiar de camarera. Gana quien menos correcciones tenga.</div>
  ${adm||yo.rol==='recep'?`<div class="pie"><button class="lk" onclick="editarPisos()">Pisos de las habitaciones</button></div>`:''}`}
-let rf={hab:'',txt:''};
+let rf={hab:'',txt:'',foto:''};
 function reportarFalla(){const x=rf.hab.trim(), n=NUM_DE[parseInt(x,10)], t=rf.txt.trim();if(!x)return aviso('Escribe el número de la habitación');if(!n)return aviso('No existe la habitación '+x,3000);if(!t)return aviso('Escribe qué encontraste');
- const c=camTxt(S.habs[n]);rf={hab:'',txt:''};
- cambiar(s=>{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Falla de aseo',txt:t.slice(0,300),cam:c,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} reportó falla de aseo en la ${n} de ${c||'sin camarera'}: ${t.slice(0,160)}`)});aviso('Reporte enviado a recepción y a administración',3500)}
+ const c=camTxt(S.habs[n]), foto=rf.foto||'';rf={hab:'',txt:'',foto:''};
+ cambiar(s=>{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Falla de aseo',foto,txt:t.slice(0,300),cam:c,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} reportó falla de aseo en la ${n} de ${c||'sin camarera'}: ${t.slice(0,160)}`)});aviso('Reporte enviado a recepción y a administración',3500)}
 function vistoRep(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} vio el reporte de supervisión de la ${x.hab}`)})}
 function verReportes(){const sup=yo.rol==='sup', l=RP().reverse(), pe=l.filter(n=>!n.ok), he=l.filter(n=>n.ok);
  const fila=n=>`<div class="nov mnt ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b> · ${esc(n.txt)}<small>${n.cam?'La hizo '+esc(n.cam.split(' + ').map(nom).join(' + '))+' · ':''}Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok?' · Visto '+esc(n.ok)+(n.okQuien?' por '+esc(nom(n.okQuien)):''):''}</small></div>${window.MAS?MAS.mini([[n.foto,"Foto"]]):""}${!sup&&!n.ok?`<div class="mbts"><button class="bt verde" onclick="vistoRep(${n.id})">${I('ok',15)}Visto</button></div>`:''}</div>`;
  return (sup?`<h2>Reportar una falla de aseo</h2><p class="ayuda">Si encuentras algo mal hecho en una habitación, escríbelo aquí. Le llega a recepción y a administración, y queda en el ranking de la camarera. Si es un daño de la habitación, usa «Un daño».</p>
  <div class="caja"><input type="text" id="rfhab" inputmode="numeric" autocomplete="off" placeholder="N.º de habitación" value="${esc(rf.hab)}" oninput="rf.hab=this.value">
  <textarea id="rftxt" rows="2" style="margin-top:10px" placeholder="Ej.: quedó polvo debajo de la cama y faltó cambiar las toallas" oninput="rf.txt=this.value">${esc(rf.txt)}</textarea>
- <div class="bts"><button class="bt" onclick="reportarFalla()">${I('repartir',18)}Enviar a recepción y administración</button></div></div>`:'')
+ ${window.MAS?MAS.botFoto(rf.foto,'MAS.fotoRf()',false):''}<div class="bts"><button class="bt" onclick="reportarFalla()">${I('repartir',18)}Enviar a recepción y administración</button></div></div>`:'')
  +`<h2>${sup?'Reportes enviados':'Reportes de supervisión'}</h2>${sup?'':'<p class="ayuda">Aquí llega todo lo que Supervisión encuentra mal en el trabajo de las camareras. Toca «Visto» cuando lo hayas leído.</p>'}${pe.map(fila).join('')||'<div class="vacio">Sin reportes pendientes.</div>'}
  ${he.length?`<h2>Vistos</h2>${he.map(fila).join('')}`:''}`}
 function novedades(){const l=NV().reverse(), puede=yo.rol!=='cam', lug=n=>/^\d+$/.test(n.hab)?esc(n.hab):I('mant',20);
@@ -1346,7 +1346,8 @@ setTimeout(pushRevisa,1500);setInterval(pushRevisa,5000);
 </script>
 <script>/* ===== Mejoras de la Rutina: tiempo mínimo, lista por puntos, fotos, alarma de daños viejos, cierre de Supervisión, agenda, Excel y menú unido.
    Todo se guarda en las mismas listas que la Rutina ya usa (habs y novs). ===== */
-const CFG_ID = 79000004, AGE_ID = 79000003, EN_VIVO = true // en vivo no hay donde guardar fotos: se ocultan
+const CFG_ID = 79000004, AGE_ID = 79000003, EN_VIVO = true // en vivo las fotos se guardan en el servidor de JARVIS y son siempre opcionales
+const FOTOS_API = 'https://b79-proxy.onrender.com/'
 Object.assign(ICO, { rpt: ICO.nov, inf: ICO.dias, aj: ICO.lapiz, age: ICO.reloj })
 const CFG0 = {
   min: { salida: 15, limpieza: 8, retoque: 0, toallas: 0 }, horas: 24, dias: 3, fotoDano: false, fotoArreglo: true,
@@ -1369,25 +1370,64 @@ const MAS = window.MAS = (() => {
   const items = a => (cfg().chk[a] || []).map(([t]) => ({ t }))
 
   /* ---------- fotos ---------- */
+  /* Cada reporte guarda sus fotos y videos en un solo texto: «id id id». Los que terminan en v o w son videos (hasta 30 segundos). Máximo 5 por reporte */
   let inp = null
-  function tomar(listo) {
-    if (subiendo) return aviso('Espera: se está guardando la otra foto', 3000)
-    if (inp) inp.remove(); inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment'); inp.hidden = true; inp.id = 'masfoto'; document.body.appendChild(inp)
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return; subiendo = 1; aviso('Guardando la foto…', 15000)
+  const MAXF = 5, SEG = 30, IDF = /^(\d{8}-)?[a-f0-9]{24}[vw]?$/, ids = s => String(s || '').split(' ').filter(x => IDF.test(x)), esV = id => /[vw]$/.test(id)
+  const src = id => !IDF.test(id || '') ? '' : id.includes('-') ? FOTOS_API + '?action=rutina_foto_ver&id=' + id : '/fotos/' + id
+  /* a qué formulario pertenece cada botón */
+  const DEST = { Falta: () => [rd, 'foto'], Zona: () => [rd, 'zfoto'], Rf: () => [rf, 'foto'], Dano: () => [mt, 'foto'], Arr: () => [hoja, 'foto'] }
+  const llena = k => { const [o, c] = DEST[k](); if (ids(o[c]).length < MAXF) return false; aviso('Máximo ' + MAXF + ' por reporte', 3000); return true }
+  function suma(k, id) { const [o, c] = DEST[k](); o[c] = [...ids(o[c]), id].join(' '); pintar() }
+  function quitaF(k, id) { const [o, c] = DEST[k](); o[c] = ids(o[c]).filter(x => x !== id).join(' '); pintar() }
+  /* mientras se guarda no se puede tocar nada: así el reporte nunca sale sin su foto o su video */
+  function tapa(t) { let e = document.getElementById('guardav'); if (!t) { if (e) e.remove(); return } if (!e) { e = document.createElement('div'); e.id = 'guardav'; document.body.appendChild(e) } e.textContent = t }
+  const fallo = (e, q) => aviso(e === 401 ? 'No se guardó: vuelve a entrar con tu código' : e === 507 ? 'No hay más espacio para fotos y videos. Avísale a Administración' : e === 413 ? 'El video pesa mucho. Graba uno más corto' : q + ' no se guardó. Inténtalo otra vez', 5000)
+  const pide = async (accion, c) => { const ab = new AbortController(), tt = setTimeout(() => ab.abort(), 70000); /* el servidor puede estar dormido */ const r = await fetch(FOTOS_API + '?action=' + accion, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo, ...c }), signal: ab.signal }).finally(() => clearTimeout(tt)); if (!r.ok) throw r.status; return r.json() }
+  function elige(acepta, fn) { if (inp) inp.remove(); inp = document.createElement('input'); inp.type = 'file'; inp.accept = acepta; inp.setAttribute('capture', 'environment'); inp.hidden = true; inp.id = 'masfoto'; document.body.appendChild(inp); inp.onchange = () => { const f = inp.files[0]; if (f) fn(f) }; inp.click() }
+  function tomar(k) {
+    if (subiendo || llena(k)) return
+    elige('image/*', async f => {
+      subiendo = 1; tapa('Guardando la foto…')
       try {
         const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, mal) => { im.onload = ok; im.onerror = mal; im.src = u })
-        const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u)
-        const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .74)), r = await fetch('/fotos', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b }); if (!r.ok) throw 0
-        const id = (await r.json()).id; subiendo = 0; aviso('Foto guardada', 1500); listo(id)
-      } catch (e) { subiendo = 0; aviso('La foto no se guardó. Inténtalo otra vez', 4000) }
-    }
-    inp.click()
+        const q = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * q); c.height = Math.round(im.height * q); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u)
+        const id = (await pide('rutina_foto', { foto: c.toDataURL('image/jpeg', .74) })).id; if (!IDF.test(id || '')) throw 0; subiendo = 0; tapa(''); aviso('Foto guardada', 1500); suma(k, id)
+      } catch (e) { subiendo = 0; tapa(''); fallo(e, 'La foto') }
+    })
   }
-  const IDF = /^[a-f0-9]{24}$/, src = id => IDF.test(id || '') ? '/fotos/' + id : ''
-  function ver(id) { const e = document.createElement('div'); e.className = 'verf'; e.innerHTML = `<img src="${src(id)}" alt="Foto"><button>Cerrar</button>`; e.onclick = () => e.remove(); document.body.appendChild(e) }
-  const mini = l => { const x = l.filter(([id]) => src(id)); return x.length ? `<div class="mini2">${x.map(([id, t]) => `<button onclick="MAS.ver('${id}')" aria-label="Ver foto: ${esc(t)}"><img src="${src(id)}" alt=""><small>${esc(t)}</small></button>`).join('')}</div>` : '' }
-  const botFoto = (id, fn, ob) => EN_VIVO ? '' : `<button class="fotob" onclick="${fn}">${src(id) ? `<img src="${src(id)}" alt="">Cambiar la foto` : `<span style="font-size:24px">📷</span>Tomar foto${ob ? ' (obligatoria)' : ' (opcional)'}`}</button>`
+  async function subeVideo(k, b) {
+    subiendo = 1; tapa('Guardando el video…')
+    try {
+      const mp4 = /mp4|quicktime/.test(b.type), r = await pide('rutina_video', { tipo: mp4 ? 'mp4' : 'webm', bytes: b.size }); if (!IDF.test(r.id || '')) throw 0
+      await new Promise((ok, mal) => { const x = new XMLHttpRequest(); x.open('PUT', r.url); x.timeout = 240000; x.setRequestHeader('Content-Type', mp4 ? 'video/mp4' : 'video/webm'); x.upload.onprogress = e => { if (e.lengthComputable) tapa('Guardando el video… ' + Math.round(e.loaded / e.total * 100) + '%') }; x.onload = () => x.status < 300 ? ok() : mal(x.status); x.onerror = x.ontimeout = () => mal(0); x.send(b) })
+      subiendo = 0; tapa(''); aviso('Video guardado', 1500); suma(k, r.id); return true
+    } catch (e) { subiendo = 0; tapa(''); fallo(e, 'El video'); return false }
+  }
+  async function grabar(k) {
+    if (subiendo || document.getElementById('grabv') || llena(k)) return
+    const tipo = window.MediaRecorder ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) : ''
+    const porArchivo = () => elige('video/*', f => f.size > 48e6 ? fallo(413) : subeVideo(k, f))
+    if (!tipo || !navigator.mediaDevices) return porArchivo()
+    const cam = { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 24, max: 30 } }; let fl
+    try { fl = await navigator.mediaDevices.getUserMedia({ video: cam, audio: true }) } catch (e) { try { fl = await navigator.mediaDevices.getUserMedia({ video: cam }) } catch (x) { return aviso('Permite usar la cámara para grabar el video', 4500) } }
+    const e = document.createElement('div'); e.id = 'grabv'; e.innerHTML = '<video playsinline autoplay muted></video><b></b><div></div>'; document.body.appendChild(e)
+    const [v, r, bs] = e.children; let g = null, tz = [], n = 0, tm = 0, u = '', fuera = false
+    const fin = () => { fuera = true; clearInterval(tm); if (g && g.state !== 'inactive') g.stop(); fl.getTracks().forEach(x => x.stop()); if (u) URL.revokeObjectURL(u); e.remove() }
+    const bots = l => { bs.innerHTML = ''; l.forEach(([t, c, fn]) => { const b = document.createElement('button'); b.textContent = t; b.className = c; b.onclick = fn; bs.appendChild(b) }) }
+    const listo = () => { if (u) { URL.revokeObjectURL(u); u = '' } v.removeAttribute('src'); v.controls = false; v.muted = true; v.srcObject = fl; v.play().catch(() => {}); r.textContent = 'Hasta ' + SEG + ' segundos'; bots([['Cancelar', '', fin], ['Grabar', 'rojo', graba]]) }
+    function graba() {
+      tz = []; n = 0; try { g = new MediaRecorder(fl, { mimeType: tipo, videoBitsPerSecond: 1200000, audioBitsPerSecond: 64000 }) } catch (x) { fin(); return porArchivo() }
+      g.ondataavailable = x => { if (x.data && x.data.size) tz.push(x.data) }
+      g.onstop = () => { clearInterval(tm); if (fuera) return; const b = new Blob(tz, { type: tipo.split(';')[0] }); u = URL.createObjectURL(b); v.srcObject = null; v.src = u; v.muted = false; v.controls = true; r.textContent = n + (n === 1 ? ' segundo' : ' segundos'); bots([['Repetir', '', listo], ['Usar este video', 'verde', async () => { if (await subeVideo(k, b)) fin() }]]) }
+      g.start(1000); const pinta = () => { r.textContent = '● Grabando ' + n + ' de ' + SEG + ' s' }; pinta(); tm = setInterval(() => { n++; pinta(); if (n >= SEG) g.stop() }, 1000); bots([['Terminar', 'rojo', () => { if (g.state !== 'inactive') g.stop() }]])
+    }
+    listo()
+  }
+  function ver(id) { const e = document.createElement('div'); e.className = 'verf'; e.innerHTML = (esV(id) ? `<video src="${src(id)}" controls autoplay playsinline></video>` : `<img src="${src(id)}" alt="Foto">`) + '<button>Cerrar</button>'; e.onclick = x => { if (x.target.tagName !== 'VIDEO') e.remove() }; document.body.appendChild(e) }
+  const cara = id => esV(id) ? '<i class="pv">▶</i>' : `<img src="${src(id)}" alt="">`
+  const mini = l => { const x = l.flatMap(([s, t]) => ids(s).map(id => [id, esV(id) && t === 'Foto' ? 'Video' : t])); return x.length ? `<div class="mini2">${x.map(([id, t]) => `<button onclick="MAS.ver('${id}')" aria-label="Ver ${esV(id) ? 'video' : 'foto'}: ${esc(t)}">${cara(id)}<small>${esc(t)}</small></button>`).join('')}</div>` : '' }
+  const botFoto = (s, fn, ob) => { const k = fn.match(/foto(\w+)\(/)[1], l = ids(s); return `${l.length ? `<div class="mini2 pon">${l.map(id => `<span><button onclick="MAS.ver('${id}')" aria-label="Ver">${cara(id)}</button><button class="qx" onclick="MAS.quitaF('${k}','${id}')" aria-label="Quitar">✕</button></span>`).join('')}</div>` : ''}<div class="fvb"><button class="fotob" onclick="MAS.foto('${k}')"><span>📷</span>${l.length ? 'Otra foto' : 'Tomar foto'}</button><button class="fotob" onclick="MAS.video('${k}')"><span>🎥</span>Grabar video</button></div><p class="ayuda" style="margin:7px 0 0">${ob ? 'Obligatorio' : 'Opcional'}. Hasta ${MAXF} por reporte.</p>` }
+  { const st = document.createElement('style'); st.textContent = '.fvb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fvb .fotob{margin:0;gap:8px;padding:12px 10px;font-size:15px}.fvb .fotob span{font-size:22px}.pv{display:grid;place-items:center;width:100%;height:100%;background:#1d2733;color:#fff;font-size:24px;font-style:normal}.mini2.pon span{position:relative;display:block}.mini2 .qx{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;font-size:14px;font-weight:700}.verf video{max-width:100%;max-height:84vh;border-radius:12px;background:#000}#guardav{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;padding:24px;text-align:center}#grabv{position:fixed;inset:0;z-index:9996;background:#000;color:#fff;display:flex;flex-direction:column}#grabv video{flex:1;min-height:0;width:100%;object-fit:contain}#grabv b{text-align:center;padding:12px;font-size:18px}#grabv div{display:flex;gap:12px;justify-content:center;padding:0 16px max(22px,env(safe-area-inset-bottom))}#grabv button{flex:1;max-width:260px;padding:17px 12px;border-radius:15px;background:#3a3f47;color:#fff;font-size:17px;font-weight:700}#grabv .rojo{background:#d32f2f}#grabv .verde{background:#1e8e4a}'; document.head.appendChild(st) }
 
   /* ---------- aseo: lista por puntos, fotos, tiempo mínimo ---------- */
   function lista(n, h) {
@@ -1596,9 +1636,9 @@ const MAS = window.MAS = (() => {
   if (!EN_VIVO) { const e = document.createElement('div'); e.id = 'pruebaT'; e.textContent = 'PRUEBA · datos inventados'; document.body.appendChild(e) }
   return {
     vistas: { rpt: verRpt, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, arreglado, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
-    fotoFalta: () => tomar(id => { rd.foto = id; pintar() }), fotoDano: () => tomar(id => { mt.foto = id; pintar() }), fotoArr: () => { const h = hoja; tomar(id => { h.foto = id; pintar() }) },
+    foto: k => tomar(k), video: k => grabar(k), quitaF,
     edTxt: (i, v) => { edL()[i][0] = v }, edSube: i => { const l = edL(); if (i) l.splice(i - 1, 0, l.splice(i, 1)[0]); pintar() }, edQuita: i => { edL().splice(i, 1); pintar() }, edMas: () => { edL().push(['']); pintar(); setTimeout(() => { const x = ed.l && $('#edp' + (ed.l.length - 1)); if (x) x.focus() }, 40) },
-    ocupado: () => !!(subiendo || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || Object.keys(mot).length)
+    ocupado: () => !!(subiendo || document.getElementById('grabv') || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || rd.zfoto || rf.foto || Object.keys(mot).length)
   }
 })()
 if (S) pintar()
