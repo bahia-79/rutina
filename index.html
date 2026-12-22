@@ -445,7 +445,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612221800';
+const BUILD='202612221900';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -503,6 +503,8 @@ if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setI
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
 var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search), IR_PIS=/piscina|jacuzzi/i.test(location.hash+location.search);
+if(!SOLO_CAM&&/supervis|leonel|karen|recepcion|admin/i.test(location.hash+location.search))localStorage.setItem('b79r_eq',JSON.parse(localStorage.getItem('b79r_yo')).rol);
+const EQP=SOLO_CAM?'':(e=>['recep','sup','mant','admin'].includes(e)?e:'')(localStorage.getItem('b79r_eq')), eqVe=r=>!EQP||EQP===r;
 const PUSH_DIR=location.hash+location.search;
 if(location.hash)history.replaceState(null,'',location.pathname);
 let gen=0, version='', S=null, enLinea=true, pendientes=0, ultimoEnvio=0, huella='', errCodigo='';
@@ -943,6 +945,7 @@ const fechaLarga=f=>new Date(f+'T12:00').toLocaleDateString('es-CO',{weekday:'lo
 
 if(yo&&yo.rol==='ofi'){yo=null;localStorage.removeItem('b79r_yo')}
 if(SOLO_CAM&&yo&&yo.rol!=='cam'&&yo.rol!=='ofi'){yo=null;tab='mias'}
+if(yo&&!eqVe(yo.rol)){yo=null;localStorage.removeItem('b79r_yo')}
 function pintar(){
  const foco=document.activeElement, fid=foco&&foco.id, pos=foco&&foco.selectionStart, sh=$('.hoja')&&$('.hoja').scrollTop;
  let h;
@@ -962,12 +965,12 @@ function pedirCodigo(){return `<div class="inicio"><i class="tile logo">${LOGO}<
 function ponerCodigo(){const v=$('#cod').value.replace(/\D/g,'');if(!v)return;codigo=v;localStorage.setItem('b79r_codigo',v);pintar();traer(true)}
 function inicio(){const r=(ic,fn,t,d)=>`<button class="rol" onclick="${fn}"><i class="tile">${I(ic,21)}</i><span><b>${t}</b><small>${d}</small></span>${I('flecha',18)}</button>`;
  return `<div class="inicio"><i class="tile logo">${LOGO}</i><h1>Bahía 79 <span>Rutina diaria</span></h1><p>${SOLO_CAM?'Camareras · toca la tuya':'¿Quién eres?'}</p><div class="roles">
- ${SOLO_CAM?'':r('recep',"entrar('recep','Recepción')",esc(nom('Recepción')),(S.nombres['Recepción']?'Recepción · ':'')+'Reparte las habitaciones y ve el avance en vivo')}
- ${S.camareras.map(c=>r('cam',`entrar('cam','${esc(c)}')`,esc(nom(c)),(S.nombres[c]?esc(c)+' · ':'')+tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length+' habitaciones por hacer')).join('')}
- ${r('candado',"pinPedir('Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entra con su PIN · Entrega la habitación con la firma del huésped')}
- ${SOLO_CAM?'':SUPS.map(k=>r('sup',`entrar('sup','${k}')`,esc(nom(k)),`${nom(k)!==k?k+' · ':''}Revisa las habitaciones y reporta a recepción · ${porRevisar().length} por revisar${porHacer(k)?' · '+porHacer(k)+' para asear':''}`)).join('')}
- ${SOLO_CAM?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
- ${SOLO_CAM?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
+ ${SOLO_CAM||!eqVe('recep')?'':r('recep',"entrar('recep','Recepción')",esc(nom('Recepción')),(S.nombres['Recepción']?'Recepción · ':'')+'Reparte las habitaciones y ve el avance en vivo')}
+ ${(eqVe('cam')?S.camareras:[]).map(c=>r('cam',`entrar('cam','${esc(c)}')`,esc(nom(c)),(S.nombres[c]?esc(c)+' · ':'')+tareasDe(c).filter(([n,h])=>h.prog!=='hecha').length+' habitaciones por hacer')).join('')}
+ ${!eqVe('ofi')?'':r('candado',"pinPedir('Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entra con su PIN · Entrega la habitación con la firma del huésped')}
+ ${SOLO_CAM||!eqVe('sup')?'':SUPS.map(k=>r('sup',`entrar('sup','${k}')`,esc(nom(k)),`${nom(k)!==k?k+' · ':''}Revisa las habitaciones y reporta a recepción · ${porRevisar().length} por revisar${porHacer(k)?' · '+porHacer(k)+' para asear':''}`)).join('')}
+ ${SOLO_CAM||!eqVe('mant')?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
+ ${SOLO_CAM||!eqVe('admin')?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
 function cabecera(){const p=NV().filter(n=>!n.ok).length, r=yo.rol==='recep';
  let ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='ofi'?[['ing','Ingresos'],['nov','Mantenimiento'],['todas','Todas']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
  if(PROL.includes(yo.rol)){const i=ts.findIndex(t=>t[0]==='zon');ts.splice(i>=0?i+1:Math.min(1,ts.length),0,['pis','Piscina y jacuzzi'])}
