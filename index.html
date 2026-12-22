@@ -445,7 +445,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612221900';
+const BUILD='202612222000';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -1386,19 +1386,17 @@ const MAS = window.MAS = (() => {
   function quitaF(k, id) { const [o, c] = DEST[k](); o[c] = ids(o[c]).filter(x => x !== id).join(' '); pintar() }
   /* mientras se guarda no se puede tocar nada: así el reporte nunca sale sin su foto o su video */
   function tapa(t) { let e = document.getElementById('guardav'); if (!t) { if (e) e.remove(); return } if (!e) { e = document.createElement('div'); e.id = 'guardav'; document.body.appendChild(e) } e.textContent = t }
-  const fallo = (e, q) => aviso(e === 401 ? 'No se guardó: vuelve a entrar con tu código' : e === 507 ? 'No hay más espacio para fotos y videos. Avísale a Administración' : e === 413 ? 'El video pesa mucho. Graba uno más corto' : q + ' no se guardó. Inténtalo otra vez', 5000)
+  const fallo = (e, q) => aviso(e === 401 ? 'No se guardó: vuelve a entrar con tu código' : e === 507 ? 'No hay más espacio para fotos y videos. Avísale a Administración' : e === 415 ? 'Ese video no se puede leer aquí. Escoge otro o grábalo desde el reporte' : e === 413 ? 'El video pesa mucho. Usa uno más corto' : q + ' no se guardó. Inténtalo otra vez', 5000)
   const pide = async (accion, c) => { const ab = new AbortController(), tt = setTimeout(() => ab.abort(), 70000); /* el servidor puede estar dormido */ const r = await fetch(FOTOS_API + '?action=' + accion, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo, ...c }), signal: ab.signal }).finally(() => clearTimeout(tt)); if (!r.ok) throw r.status; return r.json() }
   function elige(acepta, fn) { if (inp) inp.remove(); inp = document.createElement('input'); inp.type = 'file'; inp.accept = acepta; inp.setAttribute('capture', 'environment'); inp.hidden = true; inp.id = 'masfoto'; document.body.appendChild(inp); inp.onchange = () => { const f = inp.files[0]; if (f) fn(f) }; inp.click() }
-  function tomar(k) {
-    if (subiendo || llena(k)) return
-    elige('image/*', async f => {
+  const tomar = k => { if (!subiendo && !llena(k)) elige('image/*', f => subeFoto(k, f)) }
+  async function subeFoto(k, f) {
       subiendo = 1; tapa('Guardando la foto…')
       try {
         const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, mal) => { im.onload = ok; im.onerror = mal; im.src = u })
         const q = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * q); c.height = Math.round(im.height * q); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u)
-        const id = (await pide('rutina_foto', { foto: c.toDataURL('image/jpeg', .74) })).id; if (!IDF.test(id || '')) throw 0; subiendo = 0; tapa(''); aviso('Foto guardada', 1500); suma(k, id)
-      } catch (e) { subiendo = 0; tapa(''); fallo(e, 'La foto') }
-    })
+        const id = (await pide('rutina_foto', { foto: c.toDataURL('image/jpeg', .74) })).id; if (!IDF.test(id || '')) throw 0; subiendo = 0; tapa(''); aviso('Foto guardada', 1500); suma(k, id); return true
+      } catch (e) { subiendo = 0; tapa(''); fallo(e, 'La foto'); return false }
   }
   async function subeVideo(k, b) {
     subiendo = 1; tapa('Guardando el video…')
@@ -1407,6 +1405,51 @@ const MAS = window.MAS = (() => {
       await new Promise((ok, mal) => { const x = new XMLHttpRequest(); x.open('PUT', r.url); x.timeout = 240000; x.setRequestHeader('Content-Type', mp4 ? 'video/mp4' : 'video/webm'); x.upload.onprogress = e => { if (e.lengthComputable) tapa('Guardando el video… ' + Math.round(e.loaded / e.total * 100) + '%') }; x.onload = () => x.status < 300 ? ok() : mal(x.status); x.onerror = x.ontimeout = () => mal(0); x.send(b) })
       subiendo = 0; tapa(''); aviso('Video guardado', 1500); suma(k, r.id); return true
     } catch (e) { subiendo = 0; tapa(''); fallo(e, 'El video'); return false }
+  }
+  /* Adjuntar: fotos y videos que ya estaban guardados. Se pueden escoger varios a la vez */
+  function adjuntar(k) {
+    if (subiendo || llena(k)) return
+    if (inp) inp.remove(); inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*'; inp.multiple = true; inp.hidden = true; inp.id = 'masfoto'; document.body.appendChild(inp)
+    inp.onchange = async () => {
+      const [o, c] = DEST[k](), l = [...inp.files], cabe = MAXF - ids(o[c]).length; let corto = false
+      for (const f of l.slice(0, cabe)) {
+        if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name)) {
+          let r; subiendo = 1; tapa('Preparando el video…')
+          try { r = await achica(f) } catch (e) { subiendo = 0; tapa(''); return fallo(e === 413 ? 413 : 415) }
+          if (!await subeVideo(k, r.b)) return
+          corto = corto || r.corto
+        } else if (!await subeFoto(k, f)) return
+      }
+      if (l.length > cabe) aviso('Solo caben ' + MAXF + ' por reporte: ' + (l.length - cabe) + ' no se ' + (l.length - cabe > 1 ? 'agregaron' : 'agregó'), 5000)
+      else if (corto) aviso('El video era largo: se guardaron los primeros ' + SEG + ' segundos', 5000)
+    }
+    inp.click()
+  }
+  /* Un video de la galería puede pesar 100 MB: se vuelve a grabar más liviano, igual que los del reporte, y como mucho 30 segundos */
+  async function achica(f) {
+    const u = URL.createObjectURL(f), v = document.createElement('video'); let ac = null, g = null, tm = 0
+    v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01'; document.body.appendChild(v)
+    try {
+      await new Promise((ok, mal) => { v.onloadeddata = ok; v.onerror = mal; setTimeout(mal, 20000); v.src = u; v.load() }); if (!v.videoWidth) throw 415
+      /* a algunos videos el celular no les escribe la duración: se busca el final para conocerla */
+      if (!isFinite(v.duration)) { await new Promise(r => { v.onseeked = r; setTimeout(r, 5000); v.currentTime = 1e7 }); const d = isFinite(v.duration) ? v.duration : v.currentTime; await new Promise(r => { v.onseeked = r; setTimeout(r, 5000); v.currentTime = 0 }); v.dura = d } else v.dura = v.duration
+      const largo = v.dura > SEG + 1, c = document.createElement('canvas')
+      if (f.size <= 6e6 && !largo && /mp4|webm/.test(f.type)) return { b: f, corto: false }
+      const tipo = window.MediaRecorder && c.captureStream ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) : ''
+      if (!tipo) { if (largo || f.size > 48e6) throw 413; return { b: f, corto: false } }
+      const q = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.round(v.videoWidth * q / 2) * 2; c.height = Math.round(v.videoHeight * q / 2) * 2
+      const x = c.getContext('2d'), s = c.captureStream(24)
+      /* el sonido pasa a la copia sin sonar en el celular; si el celular no deja, el video queda sin sonido */
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 1500))]); if (ac.state === 'running') { const d = ac.createMediaStreamDestination(); ac.createMediaElementSource(v).connect(d); s.addTrack(d.stream.getAudioTracks()[0]) } else v.muted = true } catch (e) { v.muted = true }
+      const tz = [], b = await new Promise((ok, mal) => {
+        g = new MediaRecorder(s, { mimeType: tipo, videoBitsPerSecond: 1200000, audioBitsPerSecond: 64000 }); g.ondataavailable = e => { if (e.data && e.data.size) tz.push(e.data) }; g.onerror = () => mal(415); g.onstop = () => ok(new Blob(tz, { type: tipo.split(';')[0] }))
+        let ult = -1, t = Date.now(); const total = Math.min(SEG, v.dura || SEG)
+        const paso = () => { x.drawImage(v, 0, 0, c.width, c.height); if (v.currentTime !== ult) { ult = v.currentTime; t = Date.now() } else if (Date.now() - t > 15000) return mal(415); tapa('Preparando el video… ' + Math.min(99, Math.round(ult / total * 100)) + '%'); if ((v.ended || v.currentTime >= SEG) && g.state !== 'inactive') { clearInterval(tm); g.stop() } }
+        v.play().catch(() => { v.muted = true; return v.play() }).then(() => { x.drawImage(v, 0, 0, c.width, c.height); g.start(1000); tm = setInterval(paso, 1000 / 24) }).catch(() => mal(415))
+      })
+      if (b.size < 1000) throw 415
+      return { b, corto: largo }
+    } finally { clearInterval(tm); if (g && g.state !== 'inactive') g.stop(); v.pause(); v.remove(); URL.revokeObjectURL(u); if (ac) ac.close().catch(() => {}) }
   }
   async function grabar(k) {
     if (subiendo || document.getElementById('grabv') || llena(k)) return
@@ -1431,8 +1474,8 @@ const MAS = window.MAS = (() => {
   function ver(id) { const e = document.createElement('div'); e.className = 'verf'; e.innerHTML = (esV(id) ? `<video src="${src(id)}" controls autoplay playsinline></video>` : `<img src="${src(id)}" alt="Foto">`) + '<button>Cerrar</button>'; e.onclick = x => { if (x.target.tagName !== 'VIDEO') e.remove() }; document.body.appendChild(e) }
   const cara = id => esV(id) ? '<i class="pv">▶</i>' : `<img src="${src(id)}" alt="">`
   const mini = l => { const x = l.flatMap(([s, t]) => ids(s).map(id => [id, esV(id) && t === 'Foto' ? 'Video' : t])); return x.length ? `<div class="mini2">${x.map(([id, t]) => `<button onclick="MAS.ver('${id}')" aria-label="Ver ${esV(id) ? 'video' : 'foto'}: ${esc(t)}">${cara(id)}<small>${esc(t)}</small></button>`).join('')}</div>` : '' }
-  const botFoto = (s, fn, ob) => { const k = fn.match(/foto(\w+)\(/)[1], l = ids(s); return `${l.length ? `<div class="mini2 pon">${l.map(id => `<span><button onclick="MAS.ver('${id}')" aria-label="Ver">${cara(id)}</button><button class="qx" onclick="MAS.quitaF('${k}','${id}')" aria-label="Quitar">✕</button></span>`).join('')}</div>` : ''}<div class="fvb"><button class="fotob" onclick="MAS.foto('${k}')"><span>📷</span>${l.length ? 'Otra foto' : 'Tomar foto'}</button><button class="fotob" onclick="MAS.video('${k}')"><span>🎥</span>Grabar video</button></div><p class="ayuda" style="margin:7px 0 0">${ob ? 'Obligatorio' : 'Opcional'}. Hasta ${MAXF} por reporte.</p>` }
-  { const st = document.createElement('style'); st.textContent = '.fvb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fvb .fotob{margin:0;gap:8px;padding:12px 10px;font-size:15px}.fvb .fotob span{font-size:22px}.pv{display:grid;place-items:center;width:100%;height:100%;background:#1d2733;color:#fff;font-size:24px;font-style:normal}.mini2.pon span{position:relative;display:block}.mini2 .qx{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;font-size:14px;font-weight:700}.verf video{max-width:100%;max-height:84vh;border-radius:12px;background:#000}#guardav{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;padding:24px;text-align:center}#grabv{position:fixed;inset:0;z-index:9996;background:#000;color:#fff;display:flex;flex-direction:column}#grabv video{flex:1;min-height:0;width:100%;object-fit:contain}#grabv b{text-align:center;padding:12px;font-size:18px}#grabv div{display:flex;gap:12px;justify-content:center;padding:0 16px max(22px,env(safe-area-inset-bottom))}#grabv button{flex:1;max-width:260px;padding:17px 12px;border-radius:15px;background:#3a3f47;color:#fff;font-size:17px;font-weight:700}#grabv .rojo{background:#d32f2f}#grabv .verde{background:#1e8e4a}'; document.head.appendChild(st) }
+  const botFoto = (s, fn, ob) => { const k = fn.match(/foto(\w+)\(/)[1], l = ids(s); return `${l.length ? `<div class="mini2 pon">${l.map(id => `<span><button onclick="MAS.ver('${id}')" aria-label="Ver">${cara(id)}</button><button class="qx" onclick="MAS.quitaF('${k}','${id}')" aria-label="Quitar">✕</button></span>`).join('')}</div>` : ''}<div class="fvb"><button class="fotob" onclick="MAS.foto('${k}')"><span>📷</span>${l.length ? 'Otra foto' : 'Tomar foto'}</button><button class="fotob" onclick="MAS.video('${k}')"><span>🎥</span>Grabar video</button><button class="fotob adj" onclick="MAS.adjuntar('${k}')"><span>🖼️</span>Adjuntar de la galería</button></div><p class="ayuda" style="margin:7px 0 0">${ob ? 'Obligatorio' : 'Opcional'}. Hasta ${MAXF} por reporte.</p>` }
+  { const st = document.createElement('style'); st.textContent = '.fvb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.fvb .fotob{margin:0;gap:8px;padding:12px 10px;font-size:15px}.fvb .adj{grid-column:1/-1}.fvb .fotob span{font-size:22px}.pv{display:grid;place-items:center;width:100%;height:100%;background:#1d2733;color:#fff;font-size:24px;font-style:normal}.mini2.pon span{position:relative;display:block}.mini2 .qx{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:#c62828;color:#fff;font-size:14px;font-weight:700}.verf video{max-width:100%;max-height:84vh;border-radius:12px;background:#000}#guardav{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;padding:24px;text-align:center}#grabv{position:fixed;inset:0;z-index:9996;background:#000;color:#fff;display:flex;flex-direction:column}#grabv video{flex:1;min-height:0;width:100%;object-fit:contain}#grabv b{text-align:center;padding:12px;font-size:18px}#grabv div{display:flex;gap:12px;justify-content:center;padding:0 16px max(22px,env(safe-area-inset-bottom))}#grabv button{flex:1;max-width:260px;padding:17px 12px;border-radius:15px;background:#3a3f47;color:#fff;font-size:17px;font-weight:700}#grabv .rojo{background:#d32f2f}#grabv .verde{background:#1e8e4a}'; document.head.appendChild(st) }
 
   /* ---------- aseo: lista por puntos, fotos, tiempo mínimo ---------- */
   function lista(n, h) {
@@ -1641,7 +1684,7 @@ const MAS = window.MAS = (() => {
   if (!EN_VIVO) { const e = document.createElement('div'); e.id = 'pruebaT'; e.textContent = 'PRUEBA · datos inventados'; document.body.appendChild(e) }
   return {
     vistas: { rpt: verRpt, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, arreglado, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
-    foto: k => tomar(k), video: k => grabar(k), quitaF,
+    foto: k => tomar(k), video: k => grabar(k), adjuntar, quitaF,
     edTxt: (i, v) => { edL()[i][0] = v }, edSube: i => { const l = edL(); if (i) l.splice(i - 1, 0, l.splice(i, 1)[0]); pintar() }, edQuita: i => { edL().splice(i, 1); pintar() }, edMas: () => { edL().push(['']); pintar(); setTimeout(() => { const x = ed.l && $('#edp' + (ed.l.length - 1)); if (x) x.focus() }, 40) },
     ocupado: () => !!(subiendo || document.getElementById('grabv') || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || rd.zfoto || rf.foto || Object.keys(mot).length)
   }
