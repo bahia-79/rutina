@@ -242,7 +242,7 @@ details summary{cursor:pointer}
 .nov.mnt{flex-wrap:wrap}.nov.mnt .d em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
 .nov.mnt .d .et.pri{background:var(--rojot);color:#fff;margin-left:8px}
 .nov.mnt.urg{box-shadow:inset 0 0 0 2px var(--rojot)}
-.mbts{display:flex;gap:7px;flex:none}.mbts .bt{flex:none;padding:11px 14px;font-size:14px}
+.mbts{display:flex;flex-wrap:wrap;gap:7px;flex:none}.mbts .bt{white-space:nowrap}.mbts .bt{flex:none;padding:11px 14px;font-size:14px}
 @media(max-width:620px){.mbts{width:100%}.mbts .bt{flex:1}.ordfila{flex-direction:column;align-items:stretch}}
 .cuenta{margin-top:9px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--tinta);opacity:.42;font-variant-numeric:tabular-nums}.cuenta.poco{color:var(--rojot);opacity:.7}.cuenta.venc{color:var(--rojot);opacity:.9}
 .chk.pedc .mini button{background:#0071e3}.pedc .chk1 b svg{color:var(--azul)}.pedo{grid-column:1/-1;margin:0}.pedt{grid-column:1/-1;background:#fff}
@@ -445,7 +445,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612222100';
+const BUILD='202612222200';
 const SOLO_CAM=true;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -456,7 +456,9 @@ const NV=()=>S.novs.filter(n=>n.para!=='rep'&&n.para!=='ped'&&n.para!=='zon'&&n.
 ICO.rep=ICO.revisar;ICO.rd=ICO.revisar;
 const INS=['Jabón','Toallas','Papel higiénico','Bolsas de basura','Controles','Estado de la habitación'], ZONAS=['Sillas','Jacuzzi','Piscina','Lockers'];
 let rd={hab:'',f:[],txt:'',z:'',ztxt:''};
-const HOYD=()=>[{fecha:S.fecha,hist:S.historial}];
+/* correcciones de Supervisión: el movimiento original no se borra, pero las cuentas usan el texto corregido */
+function HC(fecha,hist,novs){const c=(novs||[]).filter(n=>n&&n.cor&&n.cor[0]===fecha);if(!c.length||!hist)return hist;const l=hist.map(x=>({...x}));c.forEach(n=>{const e=l.find(x=>x.h===n.cor[1]&&String(x.t).includes(n.cor[2]));if(e)e.t=e.t.replace(n.cor[2],()=>n.cor[3])});return l}
+const HOYD=()=>[{fecha:S.fecha,hist:HC(S.fecha,S.historial,S.novs)}];
 function parseRD(ds){const it={}, habs={}, zon={}, qui={}, det=[];
  ds.forEach(({fecha,hist})=>(hist||[]).forEach(x=>{const t=String(x.t||'');let m;
   if(m=t.match(/^(.+?) revisó la (\S+): (todo bien|falta (.+?))(?: \| (.*))?$/)){qui[m[1]]=(qui[m[1]]||0)+1;const h=habs[m[2]]||(habs[m[2]]={r:0,f:0});h.r++;if(m[4]){h.f++;m[4].split(', ').forEach(i=>it[i]=(it[i]||0)+1);det.push({fecha,h:x.h,q:m[1],l:'Hab. '+m[2],t:m[4]+(m[5]?' — '+m[5]:'')})}}
@@ -479,7 +481,7 @@ function rdForm(){const H=parseRD(HOYD()), mias=H.det.concat([]).reverse();
  <textarea id="rdtxt" rows="2" style="margin-top:10px" placeholder="Detalle (opcional). Ej.: el control del aire no tiene pilas" oninput="rd.txt=this.value">${esc(rd.txt)}</textarea>
  ${window.MAS?MAS.botFoto(rd.foto,'MAS.fotoFalta()',false):''}<div class="bts"><button class="bt verde" onclick="rdHab(true)">${I('ok',18)}Todo bien</button><button class="bt" onclick="rdHab(false)">${I('repartir',18)}Enviar lo que falta</button></div></div>
  <h2>Zonas sociales</h2><p class="ayuda">Una vez al día: toca «Bien» o «Novedad» en cada una.</p>${ZONAS.map((z,i)=>{const u=(H.zon[z]||{}).ult;return `<div class="nov mnt ${u&&u.e==='bien'?'ok':''}"><div class="d"><b>${z}</b><small>${u?(u.e==='bien'?'Bien':'Con novedad: '+esc(u.t))+' · '+esc(u.h)+' · '+esc(u.q):'Sin revisar hoy'}</small>${rd.z===z?`<textarea id="rdz" rows="2" style="margin-top:8px" placeholder="¿Qué encontraste?" oninput="rd.ztxt=this.value">${esc(rd.ztxt||'')}</textarea>${window.MAS?MAS.botFoto(rd.zfoto,'MAS.fotoZona()',false):''}`:''}</div><div class="mbts">${rd.z===z?`<button class="bt" onclick="rdZona(ZONAS[${i}],false)">Enviar</button><button class="bt sec" onclick="rd.z='';pintar()">Cancelar</button>`:`<button class="bt verde" onclick="rdZona(ZONAS[${i}],true)">Bien</button><button class="bt sec" onclick="rd.z=ZONAS[${i}];rd.ztxt='';rd.zfoto='';pintar()">Novedad</button>`}</div></div>`}).join('')}
- <h2>Novedades de hoy</h2>${mias.length?mias.map(e=>`<div class="nov"><div class="d"><b>${esc(e.l)}</b> · ${esc(e.t)}<small>${esc(e.h||'')} · ${esc(e.q)}</small></div></div>`).join(''):'<div class="vacio">Hoy no se ha reportado nada.</div>'}`}
+ <h2>Novedades de hoy</h2>${mias.length?mias.map(e=>{const r=window.MAS&&MAS.edDe(e);return `<div class="nov mnt"><div class="d"><b>${esc(e.l)}</b> · ${esc(e.t)}<small>${esc(e.h||'')} · ${esc(e.q)}</small>${r?MAS.edNota(r):''}</div>${r?'<div class="mbts">'+MAS.edBot(r)+'</div>':''}</div>`}).join(''):'<div class="vacio">Hoy no se ha reportado nada.</div>'}`}
 function rdReporte(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
  const ds=adminP==='hoy'?HOYD():diasDe(+adminP), R=parseRD(ds), H=parseRD(HOYD()), st=statsDe(ds), per=adminP==='hoy'?'hoy':'en '+adminP+' días';
  const its=Object.entries(R.it).sort((a,b)=>b[1]-a[1]), mx=its.length?its[0][1]:1, totI=its.reduce((n,x)=>n+x[1],0);
@@ -529,7 +531,8 @@ async function traer(forzar){if(!codigo)return;
   else if(enLinea){enLinea=false;pintar()}}}
 /* cambiar: aplica en pantalla al instante y manda a la base solo lo que cambió */
 let regs=[];
-function reg(s,t){const N={...NOM0,...(s.nombres||{})}, ks=Object.keys(N).filter(k=>N[k]&&N[k].toLowerCase()!==k.toLowerCase()).sort((a,b)=>b.length-a.length);if(ks.length)t=t.replace(new RegExp(ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),k=>N[k]+' ('+k+')');regs.push(t);s.historial.push({h:hora(),t})}
+function nomReg(s,t){const N={...NOM0,...(s.nombres||{})}, ks=Object.keys(N).filter(k=>N[k]&&N[k].toLowerCase()!==k.toLowerCase()).sort((a,b)=>b.length-a.length);if(ks.length)t=t.replace(new RegExp(ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),k=>N[k]+' ('+k+')');return t}
+function reg(s,t){t=nomReg(s,t);regs.push(t);s.historial.push({h:hora(),t})}
 function cambiar(fn){const a=JSON.stringify(S), antes=JSON.parse(a);regs=[];fn(S);jornada(antes,S);pintar();try{empujar(antes,S)}catch(e){}
  const dif={};for(const n in S.habs){const x={};for(const k in S.habs[n])if(JSON.stringify(S.habs[n][k])!==JSON.stringify(antes.habs[n][k]))x[k]=S.habs[n][k];if(Object.keys(x).length)dif[n]=x}
  const env=[], h=hora(), r=[...regs];
@@ -1094,7 +1097,7 @@ function statsDe(ds){const P={}, Rr={}, ev=[], vis=new Set(), p=k=>P[k]||(P[k]={
   else if(/^movidas: /.test(t)&&ult)r(ult).m+=t.split(', ').length})}));
  return {P,Rr,ev,co}}
 const PTS=v=>v.h+(v.c||0)-2*(v.f+v.d+(v.l||0));
-function diasDe(n){const ds=[{fecha:S.fecha,hist:S.historial}], lim=new Date(Date.now()-n*864e5).toLocaleDateString('sv-SE');(dias||[]).forEach(d=>{if(d.fecha>=lim&&d.fecha!==S.fecha)ds.push({fecha:d.fecha,hist:(d.datos||{}).historial})});return ds}
+function diasDe(n){const ds=HOYD(), lim=new Date(Date.now()-n*864e5).toLocaleDateString('sv-SE');(dias||[]).forEach(d=>{if(d.fecha>=lim&&d.fecha!==S.fecha){const x=d.datos||{};ds.push({fecha:d.fecha,hist:HC(d.fecha,x.historial,[...S.novs,...(x.novs||[]).filter(n=>!S.novs.some(y=>y.id===n.id))])})}});return ds}
 function camino(){const d30=diasDe(30).filter(d=>(d.hist||[]).length), s30=statsDe(d30), f30=Object.values(s30.P).reduce((n,v)=>n+v.f,0), pct=s30.co?Math.round((1-Math.min(f30,s30.co)/s30.co)*100):null, nd=Math.min(30,d30.length);
  const s7=statsDe(diasDe(7)), per=Object.entries(s7.P), rec=Object.entries(s7.Rr), quien=l=>l.length?l.map(([k])=>esc(k)).join(', '):'Nadie todavía';
  const mas=per.slice().sort((a,b)=>b[1].h-a[1].h)[0];
@@ -1112,7 +1115,7 @@ function camino(){const d30=diasDe(30).filter(d=>(d.hist||[]).length), s30=stats
 function miPuesto(per,rec,ks){if(yo.rol==='admin')return '';const R=yo.rol==='recep', l=R?rec:per, i=l.findIndex(([k])=>ks.includes(k)), v=i<0?null:l[i][1];
  return `<div class="caja" style="display:flex;align-items:center;gap:16px;margin:14px 0 4px;background:#1d1d1f;color:#fff"><b style="font-size:44px;line-height:1;min-width:54px;text-align:center;font-variant-numeric:tabular-nums">${v?i+1:'–'}</b><div><b style="font-size:18px;display:block">${v?'Vas en el puesto '+(i+1)+' de '+l.length+(R?' en Recepción':''):'Todavía no apareces en este periodo'}</b><span style="font-size:14px;opacity:.75">${v?(R?'Correcciones: '+(v.q+v.m)+' · gana quien tenga menos':'Hechas '+v.h+' · Faltas '+(v.f+v.d)+' · Puntos '+PTS(v)):(R?'Apareces cuando repartas o avises un checkout.':'Apareces cuando termines tu primera habitación.')}</span></div></div>`}
 function verAdmin(){if(!adminOk){adminOk=true;setTimeout(cargarDias,0)}
- const adm=yo.rol==='admin', ks=[yo.nombre,nom(yo.nombre),typeof S.recep==='string'&&yo.rol==='recep'?S.recep:''].filter(Boolean), TU='<span class="et" style="background:#1d1d1f;color:#fff">Tú</span>', ds=adminP==='hoy'?[{fecha:S.fecha,hist:S.historial}]:diasDe(+adminP);
+ const adm=yo.rol==='admin', ks=[yo.nombre,nom(yo.nombre),typeof S.recep==='string'&&yo.rol==='recep'?S.recep:''].filter(Boolean), TU='<span class="et" style="background:#1d1d1f;color:#fff">Tú</span>', ds=adminP==='hoy'?HOYD():diasDe(+adminP);
  const {P,Rr,ev}=statsDe(ds), per=Object.entries(P).sort((a,b)=>PTS(b[1])-PTS(a[1])||b[1].h-a[1].h), rec=Object.entries(Rr).sort((a,b)=>(a[1].q+a[1].m)-(b[1].q+b[1].m)), tot=per.reduce((n,[k,v])=>n+v.f+v.d+v.l,0), peor=per.slice().sort((a,b)=>(b[1].f+b[1].d)-(a[1].f+a[1].d))[0];
  return `<h2>${I('rank',20)}Reporte del equipo</h2>${miPuesto(per,rec,ks)}<div class="ops">${[['hoy','Hoy'],['7','7 días'],['30','30 días']].map(([k,t])=>`<button class="op ${adminP===k?'on':''}" onclick="adminP='${k}';pintar()">${t}</button>`).join('')}</div>
  <p class="ayuda" style="margin:12px 0 0">${adminP==='hoy'?'Solo el día de hoy.':!dias?'Cargando los días guardados…':ds.length+' días con datos (hoy y los días guardados).'} Total de faltas: <b>${tot}</b></p>
@@ -1134,7 +1137,7 @@ function reportarFalla(){const x=rf.hab.trim(), n=NUM_DE[parseInt(x,10)], t=rf.t
  cambiar(s=>{s.novs.push({id:Date.now(),para:'rep',hab:n,tipo:'Falla de aseo',foto,txt:t.slice(0,300),cam:c,quien:yo.nombre,hora:hora(),ok:null});reg(s,`${yo.nombre} reportó falla de aseo en la ${n} de ${c||'sin camarera'}: ${t.slice(0,160)}`)});aviso('Reporte enviado a recepción y a administración',3500)}
 function vistoRep(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;reg(s,`${yo.nombre} vio el reporte de supervisión de la ${x.hab}`)})}
 function verReportes(){const sup=yo.rol==='sup', l=RP().reverse(), pe=l.filter(n=>!n.ok), he=l.filter(n=>n.ok);
- const fila=n=>`<div class="nov mnt ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b> · ${esc(n.txt)}<small>${n.cam?'La hizo '+esc(n.cam.split(' + ').map(nom).join(' + '))+' · ':''}Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok?' · Visto '+esc(n.ok)+(n.okQuien?' por '+esc(nom(n.okQuien)):''):''}</small></div>${window.MAS?MAS.mini([[n.foto,"Foto"]]):""}${!sup&&!n.ok?`<div class="mbts"><button class="bt verde" onclick="vistoRep(${n.id})">${I('ok',15)}Visto</button></div>`:''}</div>`;
+ const fila=n=>`<div class="nov mnt ${n.ok?'ok':''}"><div class="x">${esc(n.hab)}</div><div class="d"><b>${esc(n.tipo)}</b> · ${esc(n.txt)}<small>${n.cam?'La hizo '+esc(n.cam.split(' + ').map(nom).join(' + '))+' · ':''}Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok?' · Visto '+esc(n.ok)+(n.okQuien?' por '+esc(nom(n.okQuien)):''):''}</small>${window.MAS?MAS.edNota(n):''}</div>${window.MAS?MAS.mini([[n.foto,"Foto"]]):""}${!sup&&!n.ok?`<div class="mbts"><button class="bt verde" onclick="vistoRep(${n.id})">${I('ok',15)}Visto</button></div>`:''}${window.MAS&&MAS.edBot(n)?'<div class="mbts">'+MAS.edBot(n)+'</div>':''}</div>`;
  return (sup?`<h2>Reportar una falla de aseo</h2><p class="ayuda">Si encuentras algo mal hecho en una habitación, escríbelo aquí. Le llega a recepción y a administración, y queda en el ranking de la camarera. Si es un daño de la habitación, usa «Un daño».</p>
  <div class="caja"><input type="text" id="rfhab" inputmode="numeric" autocomplete="off" placeholder="N.º de habitación" value="${esc(rf.hab)}" oninput="rf.hab=this.value">
  <textarea id="rftxt" rows="2" style="margin-top:10px" placeholder="Ej.: quedó polvo debajo de la cama y faltó cambiar las toallas" oninput="rf.txt=this.value">${esc(rf.txt)}</textarea>
@@ -1382,7 +1385,7 @@ const MAS = window.MAS = (() => {
   const MAXF = 5, SEG = 30, IDF = /^(\d{8}-)?[a-f0-9]{24}[vw]?$/, ids = s => String(s || '').split(' ').filter(x => IDF.test(x)), esV = id => /[vw]$/.test(id)
   const src = id => !IDF.test(id || '') ? '' : id.includes('-') ? FOTOS_API + '?action=rutina_foto_ver&id=' + id : '/fotos/' + id
   /* a qué formulario pertenece cada botón */
-  const DEST = { Falta: () => [rd, 'foto'], Zona: () => [rd, 'zfoto'], Rf: () => [rf, 'foto'], Dano: () => [mt, 'foto'], Arr: () => [hoja, 'foto'], Dev: () => [hoja, 'foto'] }
+  const DEST = { Falta: () => [rd, 'foto'], Zona: () => [rd, 'zfoto'], Rf: () => [rf, 'foto'], Dano: () => [mt, 'foto'], Arr: () => [hoja, 'foto'], Dev: () => [hoja, 'foto'], Ed: () => [hoja, 'foto'] }
   const llena = k => { const [o, c] = DEST[k](); if (ids(o[c]).length < MAXF) return false; aviso('Máximo ' + MAXF + ' por reporte', 3000); return true }
   function suma(k, id) { const [o, c] = DEST[k](); o[c] = [...ids(o[c]), id].join(' '); pintar() }
   function quitaF(k, id) { const [o, c] = DEST[k](); o[c] = ids(o[c]).filter(x => x !== id).join(' '); pintar() }
@@ -1536,6 +1539,84 @@ const MAS = window.MAS = (() => {
     cambiar(s => { s.novs.push({ id: Date.now(), hab, tipo, txt: t, pri, prio, bloq: bq, foto, quien: yo.nombre, hora: hora(), ok: null }); if (bq) reg(s, `${yo.nombre} bloqueó la ${hab} por mantenimiento`); reg(s, `${yo.nombre} reportó a Mantenimiento en ${lug(hab)}: ${tipo}${pri ? ' (urgente)' : ''}${t ? ' · ' + t.slice(0, 160) : ''}`) }); aviso('Enviado a Mantenimiento')
   }
 
+  /* ---------- Supervisión puede corregir un reporte que quedó mal anotado ---------- */
+  const edPuede = x => !!yo && yo.rol === 'sup' && (!x.para || (x.para === 'rep' && x.tipo !== 'Terminó muy rápido'))
+  const edBot = x => edPuede(x) ? `<button class="bt sec" onclick="MAS.edAbre(${x.id})">${I('lapiz', 15)}Editar</button>` : ''
+  const edNota = x => x.ed ? `<small>Corregido por ${esc(nom(x.ed.q))} · ${esc(x.ed.h)}${x.ed.de ? ' · antes decía ' + esc(x.ed.de) : ''}</small>` : ''
+  const edSitio = x => x.hab === 'ZS' ? x.tipo.replace('Zona social: ', '') : lug(x.hab)
+  function edAbre(id) {
+    const x = nx(id); if (!x || !edPuede(x)) return
+    const h = { tipo: 'edrep', n: id, hab: String(x.hab), txt: x.txt || '', foto: x.foto || '', k: x.para ? x.tipo : 'dano' }
+    if (!x.para) { const [c, s] = x.tipo.split(' · '), aire = c === 'Aire acondicionado' && AIRE.includes(s); h.cat = aire ? c : x.tipo; h.sub = aire ? s : ''; h.ops = NOVS.includes(h.cat) ? NOVS : [h.cat, ...NOVS]; h.bloq = !!x.bloq; h.pri = !!x.pri && prioDe(x.tipo, x.txt) !== 'alta' }
+    else if (x.tipo === 'Revisión diaria') { const [a, ...b] = h.txt.split(' — '); h.f = a.split(', ').filter(Boolean); h.ops = [...INS, ...h.f.filter(i => !INS.includes(i))]; h.txt = b.join(' — ') }
+    else if (/^Zona social: /.test(x.tipo)) { h.k = 'zona'; h.z = x.tipo.slice(13); h.ops = ZONAS.includes(h.z) ? ZONAS : [h.z, ...ZONAS] }
+    if (x.para && !x.cor && !dias && !edLinea(x, S.historial)) cargarDias()
+    hoja = h; pintar()
+  }
+  /* el movimiento guardado de donde salen el ranking y «Lo que falta»: se anota cómo queda corregido, sin borrar el original */
+  const edRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  function edPat(x) {
+    const T = n => edRe(nomReg(S, String(x.txt || '').slice(0, n)))
+    if (x.tipo === 'Falla de aseo') return new RegExp('reportó falla de aseo en la ' + x.hab + ' de (.+?): ' + T(160))
+    if (x.tipo === 'Devuelta a la camarera') return new RegExp('devolvió la ' + x.hab + ' a (.+?): ' + T(300))
+    if (x.tipo === 'Revisión diaria') { const [a, ...b] = String(x.txt).split(' — '); return new RegExp('revisó la ' + x.hab + ': falta ' + edRe(nomReg(S, a + (b.length ? ' | ' + b.join(' — ') : '')))) }
+    return new RegExp('revisó zona ' + edRe(x.tipo.slice(13)) + ': novedad \\| ' + T(160))
+  }
+  function edLinea(x, hist) { const re = edPat(x); for (const e of hist || []) { if (e.h !== x.hora) continue; const m = String(e.t).match(re); if (m) return [e.h, m[0], m[1] || ''] } return null }
+  function edCor(s, x, n) {
+    let o = x.cor ? [x.cor[0], x.cor[1], x.cor[2]] : null, cam = x.cor ? x.cor[4] : ''
+    if (!o) for (const [f, h] of [[s.fecha, s.historial], ...(dias || []).map(d => [d.fecha, (d.datos || {}).historial])]) { const l = edLinea(x, h); if (l) { o = [f, l[0], l[1]]; cam = l[2]; break } }
+    if (!o) return x.cor
+    if (n.hab !== x.hab) cam = nomReg(s, n.cam || 'sin camarera')
+    const t = nomReg(s, n.txt), [a, ...b] = t.split(' — ')
+    return [...o, x.tipo === 'Falla de aseo' ? 'reportó falla de aseo en la ' + n.hab + ' de ' + cam + ': ' + t.slice(0, 160) : x.tipo === 'Devuelta a la camarera' ? 'devolvió la ' + n.hab + ' a ' + cam + ': ' + t : x.tipo === 'Revisión diaria' ? 'revisó la ' + n.hab + ': falta ' + a + (b.length ? ' | ' + b.join(' — ') : '') : 'revisó zona ' + n.tipo.slice(13) + ': novedad | ' + t, cam]
+  }
+  function edGuardar() {
+    const h = hoja, x = nx(h.n); if (!x || !edPuede(x)) { hoja = null; pintar(); return aviso('Ese reporte ya no está', 3000) }
+    const n = { hab: x.hab, tipo: x.tipo, txt: corta(h.txt, h.k === 'dano' || h.k === 'Falla de aseo' || h.k === 'Devuelta a la camarera' ? 300 : 160), foto: h.foto || '' }
+    if (h.k !== 'zona' && h.k !== 'Devuelta a la camarera') {
+      const l = corta(h.hab, 40); if (!l) return aviso(h.k === 'dano' ? 'Escribe la habitación o el lugar' : 'Escribe el número de la habitación')
+      if (l !== x.hab) { if (esH(l) || h.k !== 'dano') { n.hab = NUM_DE[parseInt(l, 10)]; if (!n.hab) return aviso('No existe la habitación ' + l, 4000) } else n.hab = l }
+    }
+    if (h.k === 'dano') {
+      n.tipo = h.cat + esAire(h.cat, h.sub); if (!n.txt && !esAire(h.cat, h.sub)) return aviso('Escribe qué pasa')
+      n.bloq = !!h.bloq; if (n.bloq && !x.ok && !esH(n.hab)) return aviso('Solo se puede bloquear una habitación: escribe su número', 4000)
+      const urg = !!x.pri && prioDe(x.tipo, x.txt) !== 'alta'
+      if (n.tipo !== x.tipo || n.txt !== corta(x.txt, 300) || !!h.pri !== urg) { n.prio = h.pri ? 'alta' : prioDe(n.tipo, n.txt); n.pri = n.prio === 'alta' ? 'urgente' : '' }
+      if (n.bloq === !!x.bloq) delete n.bloq
+    } else if (h.k === 'Revisión diaria') {
+      if (!h.f.length) return aviso('Toca lo que falta o está mal'); n.txt = h.ops.filter(i => h.f.includes(i)).join(', ') + (n.txt ? ' — ' + n.txt : '')
+    } else {
+      if (!n.txt) return aviso(h.k === 'Devuelta a la camarera' ? 'Escribe qué le falta' : 'Escribe qué encontraste'); if (h.k === 'zona') n.tipo = 'Zona social: ' + h.z
+      if (h.k === 'Falla de aseo' && n.hab !== x.hab) n.cam = camTxt(S.habs[n.hab])
+    }
+    if (Object.keys(n).every(k => String(n[k] || '') === String(x[k] || ''))) { hoja = null; pintar(); return aviso('No cambiaste nada', 2500) }
+    hoja = null
+    cambiar(s => {
+      const y = s.novs.find(z => z.id === x.id), antes = edSitio(y), dev = y.txt
+      if (y.para) { const c = edCor(s, y, n); if (c) y.cor = c }
+      const nuevo = edSitio({ ...y, ...n }), de = nuevo !== antes ? antes : ''
+      if (y.tipo === 'Devuelta a la camarera') { const b = s.habs[y.hab]; if (b && b.dev && String(b.dev).slice(0, 300) === dev) b.dev = n.txt }
+      const tenia = !y.ok && y.bloq, de0 = (y.ed && y.ed.de) || de
+      Object.assign(y, n, { ed: { q: yo.nombre, h: hora(), t: Date.now(), mv: de, de: de0 === nuevo ? '' : de0 } })
+      reg(s, corta(yo.nombre + ' corrigió el reporte de ' + antes + (de ? ', ahora es de ' + nuevo : '') + ': ' + y.tipo.replace(' · ', ', ') + (y.txt ? ', ' + y.txt : ''), 260))
+      if (tenia && (!y.bloq || de)) reg(s, 'Se quitó el bloqueo por mantenimiento de ' + antes)
+      if (!y.ok && y.bloq && (!tenia || de)) reg(s, yo.nombre + ' bloqueó ' + nuevo + ' por mantenimiento')
+    }); aviso('Reporte corregido', 3000)
+  }
+  const edOps = (campo, es) => '<div class="ops">' + hoja.ops.map((t, i) => `<button class="op ${es(t) ? 'on' : ''}" onclick="${campo === 'f' ? `MAS.edTog(${i})` : `hoja.${campo}=hoja.ops[${i}];pintar()`}">${esc(t)}</button>`).join('') + '</div>'
+  const edTog = i => { const t = hoja.ops[i]; hoja.f = hoja.f.includes(t) ? hoja.f.filter(x => x !== t) : [...hoja.f, t]; pintar() }
+  function edHoja() {
+    const h = hoja, x = nx(h.n); if (!x) return H('Ese reporte ya no está', '', '')
+    const lugar = h.k === 'zona' ? '<h3>¿Qué zona es?</h3>' + edOps('z', t => t === h.z) : h.k === 'Devuelta a la camarera' ? '' : `<h3>${h.k === 'dano' ? 'Habitación o lugar' : 'Habitación'}</h3><input type="text" id="edhab" autocomplete="off" ${h.k === 'dano' ? '' : 'inputmode="numeric"'} value="${esc(h.hab)}" oninput="hoja.hab=this.value">`
+    const que = h.k === 'dano' ? '<h3 style="margin-top:14px">¿Qué es?</h3>' + edOps('cat', t => t === h.cat) + (h.cat === 'Aire acondicionado' ? '<h3 style="margin-top:14px">¿Qué necesita el aire?</h3><div class="ops">' + AIRE.map((t, i) => `<button class="op ${h.sub === t ? 'on' : ''}" onclick="hoja.sub=AIRE[${i}];pintar()">${t}</button>`).join('') + '</div>' : '') : h.k === 'Revisión diaria' ? '<h3 style="margin-top:14px">¿Qué falta o está mal?</h3>' + edOps('f', t => h.f.includes(t)) : ''
+    const extra = h.k === 'dano' && !x.ok ? `<div class="ops" style="margin-top:12px"><button class="ing ${h.pri ? 'on urg' : ''}" onclick="hoja.pri=!hoja.pri;pintar()">${I('nov', 15)}Es urgente</button><button class="ing ${h.bloq ? 'on urg' : ''}" onclick="hoja.bloq=!hoja.bloq;pintar()">${I('candado', 15)}Bloquear la habitación</button></div>` : ''
+    return H('Corregir el reporte', esc((h.k === 'dano' ? 'Mantenimiento' : h.k === 'zona' ? 'Zona social' : h.k) + ' · ' + edSitio(x) + ' · reportó ' + nom(x.quien) + ' ' + x.hora), lugar + que + '<h3 style="margin-top:14px">' + (h.k === 'Revisión diaria' ? 'Detalle (opcional)' : 'Lo que dice') + '</h3>' + area('edtxt', 'Escribe cómo debe quedar').replace('margin-top:12px', 'margin-top:0') + extra + '<h3 style="margin-top:14px">Fotos y videos</h3>' + botFoto(h.foto, 'MAS.fotoEd()', false) + `<div class="bts"><button class="bt verde" onclick="MAS.edGuardar()">${I('ok', 18)}Guardar la corrección</button></div>`)
+  }
+
+  /* el reporte que corresponde a una línea de la revisión diaria */
+  const edDe = e => RP().find(x => edPuede(x) && x.hora === e.h && nomReg(S, x.txt) === e.t && (x.hab === 'ZS' ? x.tipo === 'Zona social: ' + e.l : 'Hab. ' + x.hab === e.l))
+
   /* ---------- mantenimiento con cierre de Supervisión ---------- */
   const edad = x => x.id > 1.6e12 ? Date.now() - x.id : 0, hace = ms => { const h = Math.floor(ms / 3.6e6); return h < 1 ? 'hace menos de 1 hora' : h < 48 ? `hace ${h} ${h === 1 ? 'hora' : 'horas'}` : `hace ${Math.floor(h / 24)} días` }
   const porCerrar = () => NV().filter(x => !x.ok && x.est === 'por_cerrar'), viejas = () => NV().filter(x => !x.ok && x.est !== 'por_cerrar' && (x.est === 'en_curso' ? edad(x) > cfg().dias * 864e5 : edad(x) > cfg().horas * 3.6e6))
@@ -1543,10 +1624,11 @@ const MAS = window.MAS = (() => {
   novedades = () => {
     const l = NV().slice().reverse(), pu = yo.rol !== 'cam', V = viejas(), pr = (a, b) => PRK[prioN(a)] - PRK[prioN(b)] || a.id - b.id
     const pe = l.filter(n => !n.ok && !['en_curso', 'por_cerrar'].includes(n.est)).sort(pr), en = l.filter(n => !n.ok && n.est === 'en_curso').sort(pr), pc = l.filter(n => !n.ok && n.est === 'por_cerrar'), he = l.filter(n => n.ok)
+    const mb = (n, b) => { b += edBot(n); return b ? '<div class="mbts">' + b + '</div>' : '' }
     const fila = n => `<div class="nov mnt ${n.ok ? 'ok' : ''} ${!n.ok && (n.pri || V.includes(n)) ? 'urg' : ''}"><div class="x">${esH(n.hab) ? esc(n.hab) : I('mant', 20)}</div><div class="d">${esH(n.hab) ? '' : `<em>${esc(n.hab)}</em>`}<b>${esc(n.tipo)}</b>${n.txt ? ' · ' + esc(n.txt) : ''}${n.ok ? '' : `<span class="et ${prioN(n) === 'alta' ? 'pri' : 'inf'}">Prioridad ${prioN(n)}</span>`}${V.includes(n) ? '<span class="et pri">Atrasado</span>' : ''}${n.bloq && !n.ok ? '<span class="et pri">Habitación bloqueada</span>' : ''}${n.bloq && n.ok ? `<span class="et inf">${n.act ? 'Activada en LobbyPMS ' + esc(n.act) : 'Falta activarla en LobbyPMS'}</span>` : ''}
- <small>Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok ? '' : ' · ' + hace(edad(n))}${n.ini ? ' · Empezó ' + esc(nom(n.quienIni || '')) + ' ' + esc(n.ini) : ''}${n.listoH ? ' · Arregló ' + esc(nom(n.listoPor)) + ' ' + esc(n.listoH) : ''}${n.ok ? ' · Cerrado ' + esc(n.ok) + (n.cerro ? ' por ' + esc(nom(n.cerro)) : '') : ''}</small>${n.hecho ? `<small><b>Qué se hizo:</b> ${esc(n.hecho)}</small>` : ''}${n.dev && !n.ok ? `<small style="color:var(--rojot);font-weight:700">Supervisión lo devolvió: ${esc(n.dev)}</small>` : ''}</div>
+ <small>Reportó ${esc(nom(n.quien))} · ${esc(n.hora)}${n.ok ? '' : ' · ' + hace(edad(n))}${n.ini ? ' · Empezó ' + esc(nom(n.quienIni || '')) + ' ' + esc(n.ini) : ''}${n.listoH ? ' · Arregló ' + esc(nom(n.listoPor)) + ' ' + esc(n.listoH) : ''}${n.ok ? ' · Cerrado ' + esc(n.ok) + (n.cerro ? ' por ' + esc(nom(n.cerro)) : '') : ''}</small>${n.hecho ? `<small><b>Qué se hizo:</b> ${esc(n.hecho)}</small>` : ''}${n.dev && !n.ok ? `<small style="color:var(--rojot);font-weight:700">Supervisión lo devolvió: ${esc(n.dev)}</small>` : ''}${edNota(n)}</div>
  ${mini([[n.foto, 'Antes'], [n.foto2, 'Después']])}
- ${n.ok || !pu ? '' : n.est === 'por_cerrar' ? (cierra(n) ? `<div class="mbts"><button class="bt verde" onclick="MAS.cerrar(${n.id})">${I('ok', 15)}Quedó bien, cerrar</button><button class="bt rojo" onclick="MAS.abreDev(${n.id})">${I('undo', 15)}Devolver</button></div>` : '') : `<div class="mbts">${n.est === 'en_curso' ? '' : `<button class="bt oro" onclick="empezarMant(${n.id})">${I('play', 15)}Empezar</button>`}<button class="bt verde" onclick="resolver(${n.id})">${I('ok', 15)}Ya lo arreglé</button></div>`}</div>`
+ ${mb(n, n.ok || !pu ? '' : n.est === 'por_cerrar' ? (cierra(n) ? `<button class="bt verde" onclick="MAS.cerrar(${n.id})">${I('ok', 15)}Quedó bien, cerrar</button><button class="bt rojo" onclick="MAS.abreDev(${n.id})">${I('undo', 15)}Devolver</button>` : '') : `${n.est === 'en_curso' ? '' : `<button class="bt oro" onclick="empezarMant(${n.id})">${I('play', 15)}Empezar</button>`}<button class="bt verde" onclick="resolver(${n.id})">${I('ok', 15)}Ya lo arreglé</button>`)}</div>`
     return `<h2>Mantenimiento</h2><div class="chips"><span class="chip"><i style="background:var(--sal)"></i>${pe.length} pendientes</span><span class="chip"><i style="background:var(--ocu)"></i>${en.length} en arreglo</span><span class="chip"><i style="background:var(--ret)"></i>${pc.length} por revisar</span><span class="chip"><i style="background:var(--lim)"></i>${he.length} cerrados</span></div>
  <div class="bts"><button class="bt" onclick="reportar('')">${I('nov', 18)}Reportar un daño</button></div>
  ${pc.length ? `<h2>Arreglados, falta que Supervisión los revise</h2>${pc.map(fila).join('')}` : ''}<h2>Pendientes</h2>${pe.map(fila).join('') || '<div class="vacio">Sin daños pendientes.</div>'}${en.length ? `<h2>En arreglo</h2>${en.map(fila).join('')}` : ''}${he.length ? `<h2>Cerrados hoy</h2>${he.map(fila).join('')}` : ''}`
@@ -1629,7 +1711,7 @@ const MAS = window.MAS = (() => {
     const as = [['Fecha', 'Habitación', 'Aseo', 'Quién', 'Empezó', 'Terminó', 'Minutos', 'Estado', 'Supervisión', 'Motivo si fue muy rápido']], vis = new Map()
     D.forEach(d => { const nm = c => nomDia(d.datos, c); Object.entries(d.datos.habs || {}).sort((a, b) => a[0] - b[0]).forEach(([n, h]) => { if (h.aseo) as.push([d.fecha, n, NOMBRE[h.aseo], camsDe(h).map(nm).join(' + '), h.ini || '', h.fin || '', h.inits && h.fints && h.fints > h.inits ? Math.round((h.fints - h.inits) / 60000) : '', ({ hecha: 'Terminada', en_curso: 'En curso', pendiente: 'Pendiente' })[h.prog] || '', h.rev === 'ok' ? 'Aprobada ' + (h.revHora || '') : h.dev ? 'Devuelta: ' + h.dev : '', h.rap || '']) }); (d.datos.novs || []).filter(x => !x.para).forEach(x => { if (!vis.has(x.id)) vis.set(x.id, [d, x]) }) })
     const da = [['Fecha', 'Lugar', 'Daño', 'Detalle', 'Prioridad', 'Reportó', 'Estado', 'Arregló', 'Qué se hizo', 'Cerró']]; vis.forEach(([d, x]) => da.push([x.id > 1.6e12 ? new Date(x.id).toLocaleDateString('sv-SE') : d.fecha, x.hab, x.tipo, x.txt || '', prioN(x), nom(x.quien), x.ok ? 'Cerrado' : x.est === 'por_cerrar' ? 'Falta que Supervisión lo revise' : x.est === 'en_curso' ? 'En arreglo' : 'Pendiente', nom(x.listoPor || x.okQuien || ''), x.hecho || '', x.cerro ? nom(x.cerro) : '']))
-    const { P, ev } = statsDe(p === 'hoy' ? [{ fecha: S.fecha, hist: S.historial }] : diasDe(+p))
+    const { P, ev } = statsDe(p === 'hoy' ? HOYD() : diasDe(+p))
     return [{ n: 'Aseos', f: as }, { n: 'Daños', f: da }, { n: 'Equipo', f: [['Persona', 'Hechas', 'Minutos por habitación', 'Checkout sin aceptar', 'Devueltas o reportadas', 'Pasó de 40 min', 'Checkouts revisados', 'Puntos'], ...Object.entries(P).sort((a, b) => PTS(b[1]) - PTS(a[1])).map(([k, v]) => [k, v.h, v.nt ? Math.round(v.mn / v.nt) : '', v.f, v.d, v.l, v.c, PTS(v)])] }, { n: 'Faltas', f: [['Fecha', 'Hora', 'Persona', 'Qué pasó'], ...ev.map(e => [e.fecha, e.h || '', e.c, e.t])] }]
   }
   async function bajar() { if (xlsOc) return; xlsOc = true; try { if (adminP !== 'hoy' && !dias) await cargarDias(); const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(hojasXls(adminP))); a.download = `Rutina Bahia 79 ${S.fecha} ${adminP === 'hoy' ? 'hoy' : adminP + ' dias'}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); aviso('Excel descargado', 2500) } finally { xlsOc = false } }
@@ -1667,6 +1749,7 @@ const MAS = window.MAS = (() => {
       if (yo.rol === 'sup' || yo.rol === 'admin') { const c = b.novs.find(x => x.est === 'por_cerrar' && !x.ok && x.listoPor !== yo.nombre && v(x.id) && v(x.id).est !== 'por_cerrar'); if (c) { aviso('Arreglo listo en ' + lug(c.hab) + '. Ve a revisarlo', 7000); return sonar('listo') } }
       if (yo.rol === 'mant') { const d = b.novs.find(x => !x.para && x.dev && !x.ok && v(x.id) && v(x.id).dev !== x.dev); if (d) { aviso('Supervisión devolvió el arreglo de ' + lug(d.hab) + ': ' + d.dev, 8000); return sonar('devuelta') } }
     }
+    if (yo && ['mant', 'recep', 'admin'].includes(yo.rol)) { const c = b.novs.find(x => x.ed && (yo.rol !== 'mant' || (!x.para && !x.ok)) && a.novs.some(y => y.id === x.id && (y.ed || {}).t !== x.ed.t)); if (c) { aviso(nom(c.ed.q) + ' corrigió un reporte: ' + (c.ed.mv ? 'ya no es ' + c.ed.mv + ', es ' : '') + edSitio(c) + ' · ' + c.tipo + (c.txt ? ', ' + c.txt : ''), 8000); return sonar('alerta') } }
     av0(a, b)
   }
   let ultA = 0
@@ -1677,6 +1760,7 @@ const MAS = window.MAS = (() => {
   const H = (t, d, c) => `<div class="fondo" onclick="if(event.target===this){hoja=null;pintar()}"><div class="hoja"><div class="t"><div><b style="font-size:26px">${t}</b><span>${d}</span></div><button class="cerrar" onclick="hoja=null;pintar()" aria-label="Cerrar">${I('x', 17)}</button></div>${c}</div></div>`
   const area = (id, p) => `<textarea id="${id}" rows="2" style="margin-top:12px" placeholder="${p}" oninput="hoja.txt=this.value">${esc(hoja.txt || '')}</textarea>`
   const hojas = {
+    edrep: edHoja,
     rapido: () => H(`La ${hoja.n} en ${hoja.m} min`, `Lo mínimo son ${hoja.mn} minutos`, `<div class="nopasa">${I('reloj', 20)}<span>Si te falta algo, cierra y sigue. Si de verdad ya quedó, escribe por qué fue tan rápido. Le llega a Supervisión.</span></div>${area('raptxt', 'Ej.: el huésped no usó la habitación')}<div class="bts"><button class="bt sec" onclick="hoja=null;pintar()">Seguir limpiando</button><button class="bt" onclick="MAS.rapido()">Enviar y terminar</button></div>`),
     arreglo: () => { const x = nx(hoja.n); return H('Ya lo arreglé', `${esc(x.tipo)} · ${esc(lug(x.hab))}`, `${area('arrtxt', '¿Qué hiciste? Ej.: cambié el empaque')}${botFoto(hoja.foto, 'MAS.fotoArr()', cfg().fotoArreglo)}<div class="bts"><button class="bt verde" onclick="MAS.arreglado()">${I('ok', 18)}Enviar a Supervisión</button></div>`) },
     devm: () => H('Devolver a Mantenimiento', '¿Qué quedó mal?', `${area('dmtxt', 'Ej.: sigue goteando')}<div class="bts"><button class="bt rojo2" onclick="MAS.devMant()">${I('undo', 17)}Devolver</button></div>`)
@@ -1685,7 +1769,7 @@ const MAS = window.MAS = (() => {
 
   if (!EN_VIVO) { const e = document.createElement('div'); e.id = 'pruebaT'; e.textContent = 'PRUEBA · datos inventados'; document.body.appendChild(e) }
   return {
-    vistas: { rpt: verRpt, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, arreglado, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
+    vistas: { rpt: verRpt, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, arreglado, edAbre, edGuardar, edTog, edBot, edNota, edDe, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
     foto: k => tomar(k), video: k => grabar(k), adjuntar, quitaF,
     edTxt: (i, v) => { edL()[i][0] = v }, edSube: i => { const l = edL(); if (i) l.splice(i - 1, 0, l.splice(i, 1)[0]); pintar() }, edQuita: i => { edL().splice(i, 1); pintar() }, edMas: () => { edL().push(['']); pintar(); setTimeout(() => { const x = ed.l && $('#edp' + (ed.l.length - 1)); if (x) x.focus() }, 40) },
     ocupado: () => !!(subiendo || document.getElementById('grabv') || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || rd.zfoto || rf.foto || Object.keys(mot).length)
