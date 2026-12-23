@@ -464,9 +464,9 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612231700';
+const BUILD='202612231800';
 const SOLO_CAM=false;
-const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
+const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Gerencia':'Deibys','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
 function NORM(h){migrar.habs=[];for(const n in h){const c=h[n].cam, q=Array.isArray(c)?c.map(nuevoN):c?nuevoN(c):c;if(JSON.stringify(q)!==JSON.stringify(c)){h[n].cam=q;migrar.habs.push(n)}}return h}
 function NNOM(o){const r={};for(const k in o){const q=nuevoN(k);if(!(q in r)||q===k)r[q]=o[k]}return r}
@@ -523,6 +523,7 @@ if(!SOLO_CAM&&/supervis|leonel|karen/i.test(location.hash+location.search))local
 if(!SOLO_CAM&&/recepcion/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'recep',nombre:'Recepción'}));
 let codigo='841375'; /* sin contraseña por decisión de Deibys (7-dic): la llave va en la página */
 if(!SOLO_CAM&&/admin/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Administración'}));
+if(!SOLO_CAM&&/gerencia/i.test(location.hash+location.search))localStorage.setItem('b79r_yo',JSON.stringify({rol:'admin',nombre:'Gerencia'}));
 var IR_RANK=/ranking|reporte-equipo/i.test(location.hash+location.search), IR_PIS=/piscina|jacuzzi/i.test(location.hash+location.search);
 if(!SOLO_CAM&&/supervis|leonel|karen|recepcion|admin/i.test(location.hash+location.search))localStorage.setItem('b79r_eq',JSON.parse(localStorage.getItem('b79r_yo')).rol);
 const EQP=SOLO_CAM?'':(e=>['recep','sup','mant','admin'].includes(e)?e:'')(localStorage.getItem('b79r_eq')), eqVe=r=>!EQP||EQP===r;
@@ -992,7 +993,8 @@ function inicio(){const r=(ic,fn,t,d)=>`<button class="rol" onclick="${fn}"><i c
  ${!eqVe('ofi')?'':r('candado',"pinPedir('Oficios varios')",esc(nom('Oficios varios')),'Oficios varios · Entra con su PIN · Entrega la habitación con la firma del huésped')}
  ${SOLO_CAM||!eqVe('sup')?'':SUPS.map(k=>r('sup',`entrar('sup','${k}')`,esc(nom(k)),`${nom(k)!==k?k+' · ':''}Revisa las habitaciones y reporta a recepción · ${porRevisar().length} por revisar${porHacer(k)?' · '+porHacer(k)+' para asear':''}`)).join('')}
  ${SOLO_CAM||!eqVe('mant')?'':r('mant',"entrar('mant','Mantenimiento')",esc(nom('Mantenimiento')),(S.nombres['Mantenimiento']?'Mantenimiento · ':'')+'Daños y reparaciones'+(NV().filter(n=>!n.ok).length?' · '+NV().filter(n=>!n.ok).length+' pendientes':''))}
- ${SOLO_CAM||!eqVe('admin')?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}</div></div>`}
+ ${SOLO_CAM||!eqVe('admin')?'':r('admin',"entrar('admin','Administración')",esc(nom('Administración')),(nom('Administración')!=='Administración'?'Administración · ':'')+'Recibe todos los reportes y ve el ranking y el avance'+(RP().filter(n=>!n.ok).length?' · '+RP().filter(n=>!n.ok).length+' reportes sin ver':''))}
+ ${SOLO_CAM||!eqVe('admin')?'':r('admin',"entrar('admin','Gerencia')",esc(nom('Gerencia')),'Gerencia · Convoca reuniones, recibe los reportes y ve el avance')}</div></div>`}
 function cabecera(){const p=NV().filter(n=>!n.ok&&!(yo.rol==='mant'&&n.est==='por_cerrar')).length, r=yo.rol==='recep';
  let ts=r?[['repartir','Repartir'],['tablero','Habitaciones'],['ing','Ingresos'],['equipo','Avance'],['nov','Mantenimiento'],['zon','Zonas comunes'],['rep','Reportes'],['rd','Reporte diario'],['rank','Reporte del equipo'],['dias','Días anteriores'],['buzon','Novedades']]:yo.rol==='cam'?[['mias','Mis habitaciones'],['rd','Revisión diaria'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='sup'?[['revisar','Por revisar'],['ing','Ingresos'],['rd','Revisión diaria'],['rep','Reportar'],['mias','Mis habitaciones'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['rank','Reporte del equipo']]:yo.rol==='ofi'?[['ing','Ingresos'],['nov','Mantenimiento'],['todas','Todas']]:yo.rol==='admin'?[['rep','Reportes'],['ing','Ingresos'],['rd','Reporte diario'],['rank','Reporte del equipo'],['equipo','Avance'],['todas','Todas'],['nov','Mantenimiento'],['zon','Zonas comunes'],['dias','Días anteriores']]:[['nov','Mantenimiento'],['todas','Todas'],['rank','Reporte del equipo']];
  if(PROL.includes(yo.rol)){const i=ts.findIndex(t=>t[0]==='zon');ts.splice(i>=0?i+1:Math.min(1,ts.length),0,['pis','Piscina y jacuzzi'])}
@@ -1813,15 +1815,15 @@ const MAS = window.MAS = (() => {
   /* ---------- reuniones ----------
      La reunión es una ficha (para:'reu') y cada invitado tiene la suya (para:'reua'): si dos marcan a la vez, no se pisan */
   const RE_J = ['recep', 'sup', 'admin'], reAb = () => S.novs.filter(n => n.para === 'reu' && !n.ok).sort((a, b) => a.ini - b.ini), reIn = id => S.novs.filter(n => n.para === 'reua' && n.reu === id).sort((a, b) => a.id - b.id)
-  const reMia = r => reIn(r.id).find(x => x.q === yo.nombre), reJ = () => RE_J.includes(yo.rol), reNom = x => x.n || nom(x.q), rePue = () => ['Administración', 'Recepción', ...SUPS, ...S.camareras, 'Mantenimiento', 'Oficios varios']
+  const reMia = r => reIn(r.id).find(x => x.q === yo.nombre), reJ = () => RE_J.includes(yo.rol), reNom = x => x.n || nom(x.q), rePue = () => ['Gerencia', 'Administración', 'Recepción', ...SUPS, ...S.camareras, 'Mantenimiento', 'Oficios varios']
   const reF = t => new Date(t).toLocaleDateString('sv-SE'), reH = t => new Date(t).toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }), reV = r => r.por === 'video', reAbre = r => Date.now() >= r.ini - (reV(r) ? 0 : 15 * 6e4), reYa = r => Date.now() >= r.ini
   const reCu = r => { const f = reF(r.ini); return (f === reF(Date.now()) ? 'Hoy' : f === reF(Date.now() + 864e5) ? 'Mañana' : (d => d[0].toUpperCase() + d.slice(1))(diaT(f))) + ' a las ' + reH(r.ini) }
   const rePen = () => yo ? reAb().filter(r => { const x = reMia(r); return x && (!x.vio || (reYa(r) && !x.asis)) }) : []
   /* todas las reuniones son a las 8:00 a. m., hora de Colombia: quien convoca sólo elige el día */
   const re8 = f => new Date(f + 'T08:00:00-05:00').getTime(), reDia1 = () => { const h = reF(Date.now()); return re8(h) > Date.now() ? h : reF(Date.now() + 864e5) }
-  const re0 = () => ({ tema: '', lug: '', por: 'pres', foto: '', f: reDia1(), co: '', no: [] }), reTv = s => ids(s).some(esV)
+  const re0 = () => ({ tema: '', lug: '', por: 'pres', foto: '', f: reDia1(), co: '', no: ['Gerencia'] }), reTv = s => ids(s).some(esV)
   let re = null, reSn = {}, reKey = '', reSon = 0, reVez = 0, rePre = {}, reAnt = false
-  function reNueva() { re = re0(); re.co = yo.nombre; hoja = null; tab = 'reu'; pintar(); scrollTo(0, 0) }
+  function reNueva() { re = re0(); re.co = yo.nombre; re.no = re.no.filter(q => q !== yo.nombre); hoja = null; tab = 'reu'; pintar(); scrollTo(0, 0) }
   function rePon(k, v) { re[k] = v; if (k === 'co') re.otra = false; if (k === 'co') re.no = re.no.filter(q => q !== v); pintar() }
   function reOtra() { re.otra = true; re.co = ''; pintar(); const e = document.getElementById('reotra'); if (e) e.focus() }
   function reTog(q) { if (q === re.co) return aviso('Quien coordina siempre va', 2500); re.no = re.no.includes(q) ? re.no.filter(x => x !== q) : [...re.no, q]; pintar() }
@@ -1834,7 +1836,7 @@ const MAS = window.MAS = (() => {
       + (v ? '' : paso(++n, '¿Dónde?') + '<input type="text" id="relug" maxlength="60" autocomplete="off" placeholder="Ej.: recepción" value="' + esc(re.lug) + '" oninput="MAS.reTx(\'lug\',this.value)">')
       + paso(++n, '¿Qué día?') + '<div class="refh"><label>Día<input type="date" id="ref" min="' + reDia1() + '" value="' + re.f + '" onchange="MAS.rePon(\'f\',this.value)"></label><div class="re8"><small>Hora</small><b>🕗 8:00 a. m.</b><small>Siempre es a esta hora</small></div></div>'
       + paso(++n, '¿Quién la coordina?') + '<div class="ops">' + P.map(q => op(!re.otra && re.co === q, "MAS.rePon('co','" + q + "')", esc(nom(q)))).join('') + op(re.otra, 'MAS.reOtra()', 'Otra persona') + '</div>' + (re.otra ? '<input type="text" id="reotra" maxlength="40" autocomplete="off" placeholder="Escribe el nombre de quien coordina" value="' + esc(re.co) + '" oninput="MAS.reTx(\'co\',this.value)" style="margin-top:10px">' : '')
-      + paso(++n, v ? '¿Quiénes deben verlo?' : '¿Quiénes deben ir?', van.length === P.length ? 'Todo el personal. Toca a quien no' : van.length + ' de ' + P.length + '. Toca para poner o quitar') + '<div class="ops">' + P.map(q => op(van.includes(q), "MAS.reTog('" + q + "')", (van.includes(q) ? I('ok', 14) : '') + esc(nom(q)))).join('') + '</div>'
+      + paso(++n, v ? '¿Quiénes deben verlo?' : '¿Quiénes deben ir?', P.every(q => q === 'Gerencia' || van.includes(q)) ? 'Todo el personal. Toca a quien no' : van.length + ' de ' + P.length + '. Toca para poner o quitar') + '<div class="ops">' + P.map(q => op(van.includes(q), "MAS.reTog('" + q + "')", (van.includes(q) ? I('ok', 14) : '') + esc(nom(q)))).join('') + '</div>'
       + '<div class="bts"><button class="bt sec" onclick="MAS.reCierra()">Volver</button><button class="bt" onclick="MAS.reCrear()">' + I('repartir', 17) + 'Convocar y avisar a todos</button></div></div>'
   }
   function reCrear() {
