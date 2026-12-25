@@ -401,6 +401,7 @@ details summary{cursor:pointer}
 @keyframes nopasa{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .urgsel{display:flex;gap:6px;margin-top:10px}.urgsel button{flex:1;width:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;border:0;border-radius:12px;background:rgba(128,128,128,.14);color:inherit;font:600 13.5px -apple-system,system-ui,sans-serif}.urgsel button:before{content:'';width:10px;height:10px;border-radius:50%;background:#0062CC;flex:none}.urgsel button.u:before{background:var(--rojot)}.urgsel button.on{background:#0062CC;color:#fff}.urgsel button.u.on{background:var(--rojot);color:#fff}.urgsel button.on:before{background:#fff}.fi.calma{outline:2px solid #0062CC;outline-offset:2px}.fi.urg{outline:3px solid var(--rojot);outline-offset:2px}.tarea.calma{box-shadow:0 0 0 2px #0062CC}.tarea.urg{box-shadow:0 0 0 3px var(--rojot);background:var(--rojof)}.et.calma{background:#E3F0FF;color:#004A99}.tarea.pronto{box-shadow:0 0 0 3px #FF9500;background:#FFF6E8}.et.pri.pronto{background:#FF9500!important;color:#2B1700!important}.fi.pronto{outline:3px solid #FF9500;outline-offset:2px}.tarea.urg{background:#FFD5D2!important;box-shadow:0 0 0 3px #D70015}.tarea.pronto{background:#FFE0AD!important;box-shadow:0 0 0 3px #E07800}.tarea.calma{background:#D3E7FF!important;box-shadow:0 0 0 3px #0062CC}.tarea.urg .x{background:#D70015!important;color:#fff!important}.tarea.pronto .x{background:#FF9500!important;color:#2B1700!important}.tarea.calma .x{background:#0062CC!important;color:#fff!important}.et.calma{background:#0062CC!important;color:#fff!important}.fi.urg{background:#D70015!important;color:#fff!important}.fi.pronto{background:#FF9500!important;color:#2B1700!important}.fi.calma{background:#0062CC!important;color:#fff!important}.urgsel button{background:#D3E7FF;color:#004A99}.urgsel button.u{background:#FFD5D2;color:#B00012}.jor{display:flex;flex-direction:column;gap:6px}.jf{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#F2F2F4;font-size:13px;line-height:1.3}.jf b{font-size:16px;min-width:30px}.jf span{flex:1}.jf small{color:var(--gris);white-space:nowrap}.jf.rv{background:#FDE7E5}.jf.ok{background:#E4F5E9}.jmov{font-size:13.5px;line-height:1.7;max-height:190px;overflow:auto}
 /* ===== Mejoras ===== */
+.hbf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}.hbf button{background:var(--panel);border-radius:16px;padding:12px 6px;text-align:center;border:2px solid transparent}.hbf b{display:block;font-size:26px;font-weight:800;line-height:1.1;color:var(--c)}.hbf span{font-size:13.5px;font-weight:600}.hbf .on{border-color:var(--c)}.hbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.hb{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:var(--f);color:var(--t);border-radius:16px;padding:12px;text-align:left;border:2px solid transparent}.hb.on{border-color:var(--c)}.hb b{display:block;font-size:26px;font-weight:800;line-height:1.1}.hb span{display:block;font-size:13.5px;font-weight:600}.hb em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:5px;color:var(--tinta)}.hb em.p{color:var(--rojot)}.hb em.f{color:var(--ok)}.hbx{position:relative;background:var(--panel);border:2px solid var(--c);border-radius:18px;padding:16px;margin:0 0 14px}.hbx h3{margin:0 44px 4px 0;font-size:19px;text-transform:none;letter-spacing:0;color:var(--tinta)}.hbx .bts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}.hbx .bts .bt{width:100%;margin:0}.hbx p{margin:4px 0;font-size:14.5px}.hbx .cerrar{position:absolute;top:12px;right:12px}
 .subt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
 .subt button{padding:9px 14px;border-radius:99px;background:var(--panel);font-weight:600;font-size:14px;color:#424245}
 .subt button.on{background:var(--link);color:#fff}
@@ -464,7 +465,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612231800';
+const BUILD='202612250200';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Gerencia':'Deibys','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -856,6 +857,7 @@ function verIngresos(){const hoy=IG().slice().reverse(), lb=LB(), esp=Object.key
  return `<h2>Ingresos</h2><p class="ayuda">Al entregar la habitación, revísala con el huésped y que firme en la pantalla que la recibe completa y sin daños. Si después aparece algo roto, aquí está la prueba de cómo se entregó.</p>
  <div class="chips"><span class="chip"><i style="background:var(--sal)"></i>${fal.length} por entregar</span><span class="chip"><i style="background:var(--lim)"></i>${hoy.length} entregadas hoy</span></div>
  <h2>Llegan hoy</h2>${esp.length?`<div class="iggrid">${esp.map(n=>{const x=igDe(n);return x?`<button class="ight ok" onclick="igVer(${x.id})"><b>${n}</b><span>${I('okok',14)}Firmada ${esc(x.hora)}</span></button>`:`<button class="ight" onclick="igAbrir('${n}')"><b>${n}</b>${lb&&lb.lleg[n]&&lb.lleg[n].hu?`<em>${esc(lb.lleg[n].hu)}</em>`:''}<span>Hacer entrega</span></button>`}).join('')}</div>`:'<div class="vacio" style="padding:18px">Recepción todavía no ha marcado habitaciones con ingreso para hoy.</div>'}${lb?`<p class="ayuda" style="margin-top:8px">Las llegadas y los nombres vienen de LobbyPMS · actualizado ${esc(lb.h)}</p>`:''}
+ ${window.MAS?MAS.hbSecAyer():''}
  <div class="caja" style="margin-top:14px"><h3 style="margin-top:0">Otra habitación</h3><div class="igotra"><input type="text" id="ignum" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Número, ej.: 44" value="${esc(igNum)}" oninput="igNum=this.value" onkeydown="if(event.key==='Enter')igAbrir(igNum)"><button class="bt" onclick="igAbrir(igNum)">${I('ingreso',18)}Hacer entrega</button></div></div>
  <h2>Entregas de hoy</h2>${hoy.map(x=>fila(x)).join('')||'<div class="vacio">Todavía no se ha entregado ninguna habitación hoy.</div>'}
  <h2>Buscar una entrega anterior</h2><div class="caja"><input type="text" id="igbus" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Escribe el número de la habitación, ej.: 44" value="${esc(igBus)}" oninput="igBus=this.value;if(!dias)cargarDias();else pintar()"></div>${bus}${pinZona()}`}
@@ -1543,7 +1545,7 @@ const MAS = window.MAS = (() => {
   const EMD = { 'Electricidad': '⚡', 'Plomería': '🚿', 'Aire acondicionado': '❄️', 'Cerradura': '🔐', 'Muebles': '🪑', 'TV / internet': '📺', 'Pintura / retoque': '🎨', 'Falta algo': '🧩', 'Otro': '❔' }
   const emo = x => esT(x) ? (TRA.find(t => t[1] === queT(x)) || TRA[7])[0] : EMD[x.tipo.split(' · ')[0]] || '🔧'
   const CUA = [['hoy', 'Hoy'], ['sem', 'Esta semana'], ['vac', 'Cuando quede vacía'], ['dia', 'Un día exacto'], ['sin', 'Sin afán']]
-  const pideT = () => yo.rol !== 'cam' && yo.rol !== 'ofi'
+  const pideT = () => yo.rol !== 'cam'
   const finDe = f => new Date(f + 'T23:59:59').getTime(), diaT = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')
   function plazo(k, f) { return k === 'hoy' ? ['Hoy', finDe(hoy())] : k === 'sem' ? ['Esta semana', finDe(new Date(Date.now() + 6 * 864e5).toLocaleDateString('sv-SE'))] : k === 'dia' ? ['El ' + diaT(f), finDe(f)] : k === 'vac' ? ['Cuando quede vacía', 0] : ['Sin afán', 0] }
   const tiles = (l, on, fn) => '<div class="mtl">' + l.map(([e, t], i) => '<button class="' + (on === t ? 'on' : '') + '" onclick="' + fn(i) + '"><i>' + e + '</i><span>' + t + '</span></button>').join('') + '</div>'
@@ -1577,7 +1579,7 @@ const MAS = window.MAS = (() => {
 
   /* ---------- reportar: un solo lugar ---------- */
   let rp = 'dano'
-  const RQ = () => [['dano', 'Un daño'], ...(pideT() ? [['trab', 'Un trabajo por hacer']] : []), ...(yo.rol === 'cam' || yo.rol === 'sup' ? [['falta', 'Falta algo / revisión']] : []), ...(yo.rol === 'sup' ? [['aseo', 'Aseo mal hecho']] : []), ...(G[yo.rol] ? [['nov', 'Novedad o sugerencia']] : [])]
+  const RQ = () => [['dano', 'Un daño'], ...(pideT() ? [['trab', 'Un trabajo por hacer']] : []), ...(['cam', 'sup', 'ofi'].includes(yo.rol) ? [['falta', 'Falta algo / revisión']] : []), ...(yo.rol === 'sup' ? [['aseo', 'Aseo mal hecho']] : []), ...(G[yo.rol] ? [['nov', 'Novedad o sugerencia']] : [])]
   const RA = { dano: 'Algo se rompió o no funciona. Le llega a Mantenimiento.', trab: 'No está dañado, pero hay que hacerlo. Le llega a Mantenimiento.', falta: 'Le llega a recepción y a Administración.', aseo: 'Le llega a recepción y a Administración, y queda en el reporte del equipo.', nov: 'Queda guardada con fecha y hora.' }
   function verRpt() {
     const q = RQ(); if (!q.some(x => x[0] === rp)) rp = 'dano'
@@ -1914,6 +1916,42 @@ const MAS = window.MAS = (() => {
   }
   setInterval(() => { try { reTick() } catch (e) {} }, 2000)
 
+
+  /* ---------- Oficios varios: ver las habitaciones por estado dentro de Ingresos (25-dic) ---------- */
+  let hbF = 'ing', hbS = '', hbP = ''
+  const hbN = (a, b) => parseInt(a, 10) - parseInt(b, 10), hbT = () => Object.keys(S.habs).filter(h => TIPO_DE[h]).sort(hbN)
+  const hbAy = () => new Date(Date.parse(S.fecha + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10)
+  const hbDia = () => (dias || []).find(d => d.fecha === hbAy())
+  /* LobbyPMS dice quién está adentro; si todavía no ha llegado el dato de hoy, vale lo que diga la Rutina */
+  const hbE = h => { const x = S.habs[h] || {}, l = LB(); return (l && l.ocu.includes(h)) || x.estado === 'ocupada' ? 'ocupada' : x.estado === 'vacia' ? 'vacia' : x.estado }
+  const hbHoy = () => hbT().filter(llega)
+  const hbAyer = () => { const d = hbDia(); if (!d) return []; const x = d.datos || {}, l = (x.recep || {}).lobby, s = new Set(Object.keys(x.habs || {}).filter(h => x.habs[h].ingreso)); if (l && l.f === d.fecha) Object.keys(l.lleg || {}).forEach(k => s.add(NUM_DE[parseInt(k, 10)])); (x.novs || []).filter(n => n.para === 'ing' && !n.elim).forEach(n => s.add(n.hab)); return [...s].filter(h => TIPO_DE[h]).sort(hbN) }
+  const HBN = { vacia: 'Vacía', ocupada: 'Ocupada', salida: 'Sale hoy', noclear: 'No clear' }, HBC = { vacia: 'vac', ocupada: 'ocu', salida: 'sal', noclear: 'no' }
+  const hbCar = h => { const e = hbE(h), p = penDe(h).length; return '<button class="hb ' + (hbS === h ? 'on' : '') + '" style="--c:var(--' + HBC[e] + ');--f:var(--' + HBC[e] + 'f);--t:var(--' + HBC[e] + 't)" onclick="MAS.hbVer(\'' + h + '\')"><b>' + h + '</b><span>' + HBN[e] + '</span>' + (llega(h) ? '<em>Llega hoy</em>' : hbAyer().includes(h) && e === 'ocupada' ? '<em>Ingresó ayer</em>' : '') + (p ? '<em class="p">' + p + (p === 1 ? ' pendiente' : ' pendientes') + '</em>' : '') + '</button>' }
+  function hbFicha() {
+    const h = hbS; if (!h) return ''; const e = hbE(h), p = penDe(h), f = igDe(h), a = hbAyer().includes(h)
+    return '<div class="hbx" style="--c:var(--' + HBC[e] + ')"><button class="cerrar" onclick="MAS.hbVer(\'\')" aria-label="Cerrar">' + I('x', 17) + '</button><h3>Habitación ' + h + ' · ' + HBN[e] + '</h3><p>' + TIPO_DE[h] + pisoTxt(h) + '</p>'
+      + (llega(h) ? '<p><b>Hoy llega huésped.</b> ' + (f ? 'Entrega firmada a las ' + esc(f.hora) + '.' : 'Falta hacer la entrega.') + '</p>' : a ? '<p><b>Tuvo ingreso ayer.</b></p>' : '')
+      + (p.length ? '<p><b>Pendiente:</b> ' + p.map(n => esc(queT(n)) + (n.txt ? ' (' + esc(n.txt) + ')' : '')).join(' · ') + '</p>' : '')
+      + '<div class="bts">' + (llega(h) && !f ? '<button class="bt" onclick="igAbrir(\'' + h + '\')">' + I('ingreso', 17) + 'Hacer entrega</button>' : '') + '<button class="bt sec" onclick="MAS.pedir(\'' + h + '\')">🛠️ Algo por hacer</button><button class="bt sec" onclick="reportar(\'' + h + '\')">⚠️ Reportar un daño</button></div></div>'
+  }
+  function hbArriba() {
+    const T = hbT(), c = e => T.filter(h => hbE(h) === e).length, l = LB()
+    return '<h2>Habitaciones</h2><div class="hbf">' + [['ing', 'Ingresos', hbHoy().length, 'rojo'], ['vacia', 'Vacías', c('vacia'), 'vac'], ['ocupada', 'Ocupadas', c('ocupada'), 'ocu'], ['todas', 'Todas', T.length, 'tinta']].map(([k, t, n, v]) => '<button class="' + (hbF === k ? 'on' : '') + '" style="--c:var(--' + v + ')" onclick="MAS.hbFil(\'' + k + '\')"><b>' + n + '</b><span>' + t + '</span></button>').join('') + '</div><p class="ayuda">' + (l ? 'Según LobbyPMS, actualizado a las ' + esc(l.h) : 'Hoy todavía no llegan los datos de LobbyPMS: esto es lo que hay en la Rutina. Confirma con Recepción.') + '</p>'
+  }
+  function verIng() {
+    if (yo.rol !== 'ofi') return verIngresos()
+    if (hbP !== S.fecha) { hbP = S.fecha; setTimeout(cargarDias, 0) }
+    if (hbF === 'ing') return hbArriba() + hbFicha() + verIngresos()
+    const l = hbT().filter(h => hbF === 'todas' || hbE(h) === hbF)
+    return hbArriba() + hbFicha() + (l.length ? '<div class="hbg">' + l.map(hbCar).join('') + '</div>' : '<div class="vacio">Ahora no hay habitaciones aquí.</div>')
+  }
+  /* va dentro de Ingresos, después de «Llegan hoy» */
+  function hbSecAyer() {
+    if (yo.rol !== 'ofi') return ''; const l = hbAyer(), d = hbDia(), fir = h => ((d.datos.novs || []).filter(n => n.para === 'ing' && !n.elim && n.hab === h)).slice(-1)[0]
+    return '<h2>Ingresaron ayer · ' + diaT(hbAy()) + '</h2>' + (!dias ? '<div class="vacio" style="padding:18px">Buscando…</div>' : !d ? '<div class="vacio" style="padding:18px">No se pudo leer el día de ayer.</div>' : l.length ? '<div class="hbg">' + l.map(h => { const x = fir(h), e = hbE(h); return '<button class="hb" style="--c:var(--' + HBC[e] + ');--f:var(--' + HBC[e] + 'f);--t:var(--' + HBC[e] + 't)" onclick="' + (x ? 'igVer(' + x.id + ')' : 'MAS.hbVer(\'' + h + '\')') + '"><b>' + h + '</b><span>' + HBN[e] + '</span><em class="' + (x ? 'f' : 'p') + '">' + (x ? 'Firmada ' + esc(x.hora) : 'Sin firma') + '</em></button>' }).join('') + '</div>' : '<div class="vacio" style="padding:18px">Ayer no hubo ingresos.</div>')
+  }
+
   /* ---------- menú unido ---------- */
   const INF = { recep: ['equipo', 'rep', 'rd', 'rank', 'dias', 'xls'], admin: ['equipo', 'rep', 'rd', 'rank', 'dias', 'xls'], sup: ['equipo', 'rank'] }, NI = { equipo: 'Avance de hoy', rep: 'De Supervisión', rd: 'Lo que falta', rank: 'Equipo', dias: 'Días anteriores', xls: 'Excel', zon: 'De hoy', age: 'Agenda' }
   const T = { repartir: 'Repartir', tablero: 'Habitaciones', ing: 'Ingresos', nov: 'Mantenimiento', reu: 'Reuniones', vac: 'Vacías hoy', zon: 'Zonas comunes', pis: 'Piscina y jacuzzi', rpt: 'Reportar', inf: 'Reportes', mias: 'Mis habitaciones', todas: 'Todas', revisar: 'Por revisar', rank: 'Reporte del equipo', aj: 'Ajustes' }
@@ -1967,7 +2005,7 @@ const MAS = window.MAS = (() => {
 
   if (!EN_VIVO) { const e = document.createElement('div'); e.id = 'pruebaT'; e.textContent = 'PRUEBA · datos inventados'; document.body.appendChild(e) }
   return {
-    reNueva, rePon, reTog, reCrear, reVio, reAsis, reMarca, reFin, reInicio, reVideo, reOtra, reTx: (k, v) => { re[k] = v }, reCierra: () => { re = null; pintar(); scrollTo(0, 0) }, reVer: () => { reAnt = true; cargarDias(); pintar() }, vistas: { reu: verReu, rpt: verRpt, vac: verVac, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, verHechos: () => { verH = !verH; pintar() }, pedir, enviarTrab, tcat: i => { mt.tcat = TRA[i][1]; pintar() }, tcu: k => { mt.cu = k; pintar() }, fmant: k => { fm = k; fe = ''; pintar() }, fest: k => { fe = fe === k ? '' : k; pintar() }, arreglado, edAbre, edGuardar, edTog, edBot, edNota, edDe, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
+    reNueva, rePon, reTog, reCrear, reVio, reAsis, reMarca, reFin, reInicio, reVideo, reOtra, reTx: (k, v) => { re[k] = v }, reCierra: () => { re = null; pintar(); scrollTo(0, 0) }, reVer: () => { reAnt = true; cargarDias(); pintar() }, hbVer: h => { hbS = hbS === h ? '' : h; pintar(); if (hbS) scrollTo(0, 0) }, hbFil: k => { hbF = k; hbS = ''; pintar() }, hbSecAyer, vistas: { ing: verIng, reu: verReu, rpt: verRpt, vac: verVac, age: verAge, aj: verAj, xls: verXls }, cfg, lista, punto, mini, botFoto, puede, alMover, rapido, revision, que, ver, verHechos: () => { verH = !verH; pintar() }, pedir, enviarTrab, tcat: i => { mt.tcat = TRA[i][1]; pintar() }, tcu: k => { mt.cu = k; pintar() }, fmant: k => { fm = k; fe = ''; pintar() }, fest: k => { fe = fe === k ? '' : k; pintar() }, arreglado, edAbre, edGuardar, edTog, edBot, edNota, edDe, cerrar, abreDev, devMant, menu, arriba, ir, grupo, globo, banda, sw, num, edTipo, edGuarda, bajar, xlsx, hojasXls, agGuarda, agOn, agQuita, correAgenda, viejas, ag: agSet,
     foto: k => tomar(k), video: k => grabar(k), adjuntar, quitaF,
     edTxt: (i, v) => { edL()[i][0] = v }, edSube: i => { const l = edL(); if (i) l.splice(i - 1, 0, l.splice(i, 1)[0]); pintar() }, edQuita: i => { edL().splice(i, 1); pintar() }, edMas: () => { edL().push(['']); pintar(); setTimeout(() => { const x = ed.l && $('#edp' + (ed.l.length - 1)); if (x) x.focus() }, 40) },
     ocupado: () => !!(subiendo || document.getElementById('grabv') || (ed && ed.l) || (ag && ag.t) || mt.foto || rd.foto || rd.zfoto || rf.foto || Object.keys(mot).length)
