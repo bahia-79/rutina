@@ -504,6 +504,18 @@ body:has(.hxp) :is(.bar5,.flota,.minombre,#huw){display:none!important}#app .hxi
 .mv-ya .mv-pu{animation:mv-pu 2.6s ease-out var(--d,0s) both}
 .mv-ya .mv-vb{animation:mv-vb 2.6s ease-out var(--d,0s) both}
 @media(prefers-reduced-motion:reduce){[class^="mv-"]{animation:none!important}}
+
+/* zonas comunes: tablero */
+.zxt{display:flex;align-items:center;gap:10px;margin:16px 0 8px}.zxt:first-child{margin-top:0}.zxt h3{margin:0;flex:1}.zxt button{font-size:14px;font-weight:700;color:var(--link);background:none;padding:6px 4px}
+.zxg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.zxc{position:relative;text-align:left;background:#fff;border-radius:16px;padding:13px 14px 12px;min-height:78px;border-left:6px solid #c7c7cc;display:block}.zxc b{display:block;font-size:17px;letter-spacing:-.01em}.zxc small{display:block;font-size:13px;line-height:1.35;color:var(--gris);margin-top:3px;font-weight:500}
+.zxc.pe{background:var(--salf);border-color:var(--sal)}.zxc.pe small{color:var(--salt)}.zxc.he{background:var(--limf);border-color:var(--lim)}.zxc.he small{color:var(--limt)}.zxc.on{box-shadow:0 0 0 3px var(--tinta)}.zxc>u{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center}
+.zxl{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--gris);font-weight:600;margin:0 0 12px}.zxl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.zxf{background:#FFF6D6;color:#6b4b00;border-radius:18px;padding:13px 16px;margin-bottom:12px;font-size:15px;line-height:1.45;display:flex;gap:10px;align-items:center}.zxf svg{flex:0 0 auto}
+.zxr{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--ocuf);color:var(--ocut);border-radius:20px;padding:15px 18px;margin-bottom:12px}.zxr span{flex:1}.zxr b{display:block;font-size:17.5px}.zxr small{display:block;font-size:14px;font-weight:500;margin-top:2px}
+.zxp{border-top:1px solid #dcdce1;margin-top:16px;padding-top:16px}.zxp:first-of-type{border:0;margin-top:0;padding-top:0}.zxp .q{font-size:14px;color:var(--gris);margin:10px 0 8px}.zxz{display:flex;flex-wrap:wrap;gap:7px}.zxz span{background:#fff;border-radius:11px;padding:8px 12px;font-weight:700;font-size:14.5px}.zxz span small{font-weight:500;color:var(--gris)}
+.zxs{position:sticky;bottom:14px;z-index:5;margin-top:14px;display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;border-radius:16px;padding:10px 10px 10px 18px;font-weight:700}.zxs span{flex:1}.zxs button{background:#fff;color:var(--tinta);border-radius:11px;padding:10px 16px;font-weight:700}
+.zxm{font-size:14px;color:var(--gris);margin:12px 0 0}.zxm button{color:var(--link);font-weight:700;font-size:14px;background:none;padding:4px}
+@media(max-width:640px){.zxg{grid-template-columns:1fr 1fr}.zxs{bottom:calc(164px + env(safe-area-inset-bottom))}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -535,7 +547,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE');
 const hora=()=>new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
 const NUM_DE={};Object.keys(TIPO_DE).forEach(n=>NUM_DE[parseInt(n,10)]=n);
 const BASE={estado:'vacia',aseo:null,cam:null,prog:null,ini:null,fin:null,nota:'',ingreso:false,airbnb:false,ext:'',antes:null,rev:null,revHora:null,dev:'',env:null,acep:null,falt:false,libre:false,fints:null,urg:false};
-const BUILD='202612260800';
+const BUILD='202612260900';
 const SOLO_CAM=false;
 const CAMS=['Camarera 1','Camarera 2','Camarera 3'], SUPS=['Supervisión','Supervisión 2'], VIEJO={'Camarera':'Camarera 3','CAMARERA 3':'Camarera 3','Camarera 4':'Camarera 3','SUPERVISOR':'Supervisión 2','Supervisor':'Supervisión 2'}, NOM0={'Supervisión 2':'Leonel','Administración':'Dennis','Gerencia':'Deibys','Mantenimiento':'Tito','Oficios varios':'Celesneider'};
 const nuevoN=c=>VIEJO[c]||c, migrar={cams:false,habs:[]};
@@ -730,7 +742,7 @@ function lobPanel(){const l=LB();if(!l)return `<div class="lob"><div class="lobt
 /* ---------- Piscina y jacuzzi: tareas con registro, inventario de productos y alarma de filtros los lunes ---------- */
 const PT=['Aspirado','Filtrado','Aplicación de cloro','Medición de cloro y pH','Limpieza de filtros'], PZ=['Piscina · piso 1','Jacuzzi'], PROL=['recep','admin','sup','mant','ofi'];
 const PPROD=['Floculante','Aumentador de pH','Disminuidor de pH','Cloro al 70 %','Cloro al 91 %','Aclarador de agua','Limpiador de bordes','Pastillas para medir pH y cloro'], PFULL=5, PINV_ID=79000001;
-const esPis=h=>PZ.includes(h), pisT=()=>[...PT,'Limpieza y filtración','Limpieza','Aseo','Revisión','Mantenimiento','Reparación'];
+const esPis=h=>PZ.includes(h), pisT=()=>[...PT,'Limpieza y filtración','Careo','Revisión','Mantenimiento','Reparación'];
 function pisc(s){const x=(s||S).novs.find(n=>n.para==='pinv')||{}, inv={}, max={};PPROD.forEach(k=>{max[k]=(x.max&&x.max[k]>0)?x.max[k]:PFULL;inv[k]=x.inv&&typeof x.inv[k]==='number'?x.inv[k]:max[k]});return {inv,max,log:x.log||[]}}
 function pisPon(s,fn,txt){let x=s.novs.find(n=>n.para==='pinv');const d=pisc(s);if(!x){x={id:PINV_ID,para:'pinv',hab:'PISC',tipo:'Inventario de piscina',ok:null};s.novs.push(x)}fn(d);x.inv=d.inv;x.max=d.max;x.log=[...d.log,{f:s.fecha,h:hora(),q:yo.nombre,t:txt}].slice(-60)}
 const pisHoy=()=>ZN().filter(x=>esPis(x.hab)&&x.ok&&!x.canc), esLunes=()=>new Date(S.fecha+'T12:00:00').getDay()===1;
@@ -932,36 +944,73 @@ function verIngresos(){const hoy=IG().slice().reverse(), lb=LB(), esp=Object.key
  <h2>Entregas de hoy</h2>${hoy.map(x=>fila(x)).join('')||'<div class="vacio">Todavía no se ha entregado ninguna habitación hoy.</div>'}
  <h2>Buscar una entrega anterior</h2><div class="caja"><input type="text" id="igbus" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Escribe el número de la habitación, ej.: 44" value="${esc(igBus)}" oninput="igBus=this.value;if(!dias)cargarDias();else pintar()"></div>${bus}${pinZona()}`}
 /* zonas comunes: recepción las asigna a un responsable y queda la hora en que se hicieron */
-const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p),'Baño piscina','Baño piso 6','Baño cafetería · piso 1'], BANT='Aseo completo de baño', BANQ='Lavar sanitario y lavamanos, limpiar espejo y grifos, reponer papel, jabón y toallas, sacar la basura, barrer y trapear', ZT=['Aseo','Botar basura','Limpieza','Limpieza y filtración','Retoque','Revisión','Mantenimiento','Instalación','Reparación',...PT,BANT], zPers=()=>[...EQ(),'Mantenimiento','Oficios varios'];
+const ZC=['Piscina · piso 1','Jacuzzi','Parqueadero · piso 1',...[1,2,3,4,5,6].map(p=>'Zonas comunes · piso '+p),'Baño piscina','Baño piso 6','Baño cafetería · piso 1'], BANT='Aseo completo de baño', BANQ='Lavar sanitario y lavamanos, limpiar espejo y grifos, reponer papel, jabón y toallas, sacar la basura, barrer y trapear', ZT=['Careo','Botar basura','Limpieza y filtración','Retoque','Revisión',...PT,BANT], zPers=()=>[...EQ(),'Mantenimiento','Oficios varios'];
 let zc={zs:[],ts:[0],c:'',txt:''};
 const zcTs=()=>Array.isArray(zc.ts)?zc.ts:(typeof zc.t==='number'?[zc.t]:[]);
 function zonTar(i){if(!zc.tt||!Array.isArray(zc.ts)){zc.tt=1;zc.ts=[i]}else{const k=zc.ts.indexOf(i);if(k<0)zc.ts.push(i);else zc.ts.splice(k,1)}pintar()}
-function zonTog(i){const k=zc.zs.indexOf(i);if(k<0)zc.zs.push(i);else zc.zs.splice(k,1);pintar()}
+function zonTog(i){const k=zc.zs.indexOf(i);if(k<0)zc.zs.push(i);else zc.zs.splice(k,1);zxAj();pintar()}
 const zBan=()=>ZC.map((z,i)=>/^Baño/.test(z)?i:-1).filter(i=>i>=0);
 function zonBanos(){zc.zs=zBan();zc.tt=1;zc.ts=[ZT.indexOf(BANT)];pintar();aviso('Listo: ahora toca quién los hace',3000)}
 function zonTodas(){zc.zs=zc.zs.length===ZC.length?[]:ZC.map((z,i)=>i);pintar()}
 function zonGrupo(l){return `<div class="ped zona varias"><div class="x">${l.length}</div><div class="d"><b>Tienes ${l.length} tareas en zonas comunes</b><small>Toca «Ya quedó» en cada una cuando la termines</small></div><div class="zl">${l.map(x=>`<div class="zf"><div><b>${esc(x.hab)}</b><span>${esc(x.tipo)}${x.txt?' · '+esc(x.txt):''}</span></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',16)}Ya quedó</button></div>`).join('')}</div></div>`}
 function zonEnviar(){if(!zc.zs.length)return aviso('Toca una o varias zonas');if(!zcTs().length)return aviso('Toca qué hay que hacer');if(zcTs().includes(ZT.indexOf(BANT))&&zc.zs.some(i=>!zBan().includes(i)))return aviso('«Aseo completo de baño» es solo para los baños: quita las otras zonas o elige otra tarea',5000);if(!zc.c)return aviso('Toca quién la hace');const c=zc.c;if(c!=='Mantenimiento'&&c!=='Oficios varios'){const fn=faltaNombre([c]);if(fn)return exigirNombre(fn,zonEnviar)}
- const zs=zc.zs.slice().sort((a,b)=>a-b).map(i=>ZC[i]), ts=zcTs().slice().sort((a,b)=>a-b).map(i=>ZT[i]).filter(Boolean), nt=zs.length*ts.length, x=zc.txt.trim().replace(/·/g,',').slice(0,200), id0=Date.now();zc={zs:[],ts:[0],c:'',txt:''};
- cambiar(s=>{zs.forEach((z,i)=>ts.forEach((t,j)=>s.novs.push({id:id0+i*ts.length+j,para:'zon',hab:z,tipo:t,txt:t===BANT?BANQ+(x?'. '+x:''):x,quien:yo.nombre,hora:hora(),cam:c,ok:null})));reg(s,`${yo.nombre} asignó ${zs.length>1?zs.length+' zonas comunes':'zona común'} a ${c}: ${ts.join(' + ')} en ${zs.map(z=>z.replace(' · ',', ')).join('; ')}${x?', '+x:''}`)});aviso((nt>1?nt+' tareas enviadas a ':'Enviado a ')+nom(c),3000)}
+ const zs=zc.zs.slice().sort((a,b)=>a-b).map(i=>ZC[i]), ts=zcTs().slice().sort((a,b)=>a-b).map(i=>ZT[i]).filter(Boolean), nt=zs.length*ts.length, x=zc.txt.trim().replace(/·/g,',').slice(0,200), re=zc.re||[], id0=Date.now();zc={zs:[],ts:[0],c:'',txt:''};
+ cambiar(s=>{zs.forEach((z,i)=>ts.forEach((t,j)=>s.novs.push({id:id0+i*ts.length+j,para:'zon',hab:z,tipo:t,txt:t===BANT?BANQ+(x?'. '+x:''):x,quien:yo.nombre,hora:hora(),cam:c,camN:nom(c),f:s.fecha,ok:null})));s.novs.forEach(n=>{if(re.includes(n.id)&&!n.ok&&zs.includes(n.hab)){n.ok=hora();n.canc=true}});reg(s,`${yo.nombre} asignó ${zs.length>1?zs.length+' zonas comunes':'zona común'} a ${c}: ${ts.join(' + ')} en ${zs.map(z=>z.replace(' · ',', ')).join('; ')}${x?', '+x:''}`)});aviso((nt>1?nt+' tareas enviadas a ':'Enviado a ')+nom(c),3000)}
 function zonHecha(id,ya){const z0=S.novs.find(n=>n.id===id);if(!ya&&z0&&esPis(z0.hab))return pisAbrir({id});cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.okQuien=yo.nombre;if(x.grp)s.novs.forEach(n=>{if(n.grp===x.grp&&n.id!==x.id&&n.para==='zon'&&!n.ok){n.ok=hora();n.canc=true}});reg(s,`${yo.nombre} dejó lista la zona común: ${x.tipo} en ${x.hab.replace(' · ',', ')}`)});aviso('Listo. Recepción ya lo ve')}
 function zonQuitar(id){cambiar(s=>{const x=s.novs.find(n=>n.id===id);x.ok=hora();x.canc=true;reg(s,`${yo.nombre} canceló la zona común: ${x.tipo} en ${x.hab.replace(' · ',', ')}`)})}
-function zonBanda(){if(!yo)return '';const l=ZN().filter(x=>!x.ok&&x.cam===yo.nombre);if(l.length>1)return zonGrupo(l);return l.map(x=>`<div class="ped zona"><div class="x">${I('tablero',22)}</div><div class="d"><b>${esc(x.tipo)} · ${esc(x.hab)}</b>${x.txt?`<span>${esc(x.txt)}</span>`:''}<small>Zona común · te la asignó recepción a las ${esc(x.hora)}</small></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',18)}Ya quedó</button></div>`).join('')}
+function zonBanda(){if(!yo)return '';const l=ZN().filter(zxMia);if(l.length>1)return zonGrupo(l);return l.map(x=>`<div class="ped zona"><div class="x">${I('tablero',22)}</div><div class="d"><b>${esc(x.tipo)} · ${esc(x.hab)}</b>${x.txt?`<span>${esc(x.txt)}</span>`:''}<small>Zona común · te la asignó ${esc(nom(x.quien))} a las ${esc(x.hora)}</small></div><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',18)}Ya quedó</button></div>`).join('')}
 function zonCambios(a,b){if(!yo)return false;const A=a.novs.filter(n=>n.para==='zon'), B=b.novs.filter(n=>n.para==='zon'), ant=id=>A.find(x=>x.id===id);
  const nu=B.filter(x=>!x.ok&&x.cam===yo.nombre&&!ant(x.id));if(nu.length){aviso(nu.length>1?'Te asignaron '+nu.length+' tareas en zonas comunes':'Zona común para ti: '+nu[0].tipo+' en '+nu[0].hab,6000);sonar('nueva');return true}
  if(yo.rol==='recep'||yo.rol==='admin'){const he=B.filter(x=>x.ok&&!x.canc&&ant(x.id)&&!ant(x.id).ok);if(he.length){aviso(nom(he[0].okQuien||'')+' dejó lista: '+he[0].tipo+' en '+he[0].hab,4500);sonar('listo');return true}}
  return false}
-function verZonas(){const l=ZN().slice().reverse(), pe=l.filter(x=>!x.ok), he=l.filter(x=>x.ok&&!x.canc), P=zPers();
- const fila=x=>`<div class="nov mnt ${x.ok?'ok':''}"><div class="x">${I('tablero',20)}</div><div class="d"><em>${esc(x.hab)}</em><b>${esc(x.tipo)}</b>${x.txt?' · '+esc(x.txt):''}<small>Responsable ${esc(nom(x.cam))} · la asignó ${esc(nom(x.quien))} ${esc(x.hora)}${x.ok?' · Hecha '+esc(x.ok)+' por '+esc(nom(x.okQuien||x.cam)):''}</small></div>${x.ok?'':`<div class="mbts"><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',15)}Hecha</button><button class="bt sec" onclick="zonQuitar(${x.id})">Cancelar</button></div>`}</div>`;
- return `<h2>Zonas comunes</h2><p class="ayuda">Toca todas las zonas que le tocan a una persona, todo lo que hay que hacer (puedes elegir varias cosas) y quién las hace. Se le envían todas de una vez: le aparecen arriba en su pantalla y aquí queda la hora en que terminó cada una.</p>
- <div class="caja"><h3 style="margin-top:0">Zonas · puedes tocar varias${zc.zs.length?' <span class="zcu">'+zc.zs.length+' elegida'+(zc.zs.length>1?'s':'')+'</span>':''}</h3><div class="ops">${ZC.map((z,i)=>`<button class="op ${zc.zs.includes(i)?'on':''}" onclick="zonTog(${i})">${z}</button>`).join('')}<button class="op todas" onclick="zonBanos()">Los 3 baños completos</button><button class="op todas" onclick="zonTodas()">${zc.zs.length===ZC.length?'Quitar todas':'Elegir todas'}</button></div>
- <h3 style="margin-top:14px">¿Qué hay que hacer? · puedes tocar varias${zcTs().length>1?' <span class="zcu">'+zcTs().length+' elegidas</span>':''}</h3><div class="ops">${ZT.map((z,i)=>`<button class="op ${zcTs().includes(i)?'on':''}" onclick="zonTar(${i})">${z}</button>`).join('')}</div>
+/* tablero de zonas comunes: se toca la zona, sale qué hacer y quién */
+const ZXG=[['Pisos',[3,4,5,6,7,8]],['Baños',[9,10,11]],['Piscina, jacuzzi y parqueadero',[0,1,2]]], zxN=i=>ZC[i].replace('Zonas comunes · piso','Piso').replace(' · piso 1','');
+const zxP=t=>t==='Aseo'||t==='Limpieza'?'Careo':t;
+const zxDe=i=>/^Baño/.test(ZC[i])?[BANT,'Careo','Botar basura','Revisión']:esPis(ZC[i])?['Careo','Limpieza y filtración',...PT,'Revisión']:['Careo','Botar basura','Retoque','Revisión'];
+const zxVale=()=>zc.zs.length?ZT.filter(t=>zc.zs.every(i=>zxDe(i).includes(t))):[];
+/* de qué día es la tarea: las camareras cambian, lo de ayer no le puede salir a quien llegó hoy */
+const zxF=x=>x.f||(x.id>1e14?'20'+String(x.id).slice(-6).replace(/(..)(..)(..)/,'$1-$2-$3'):x.id>1.6e12?new Date(x.id).toLocaleDateString('sv-SE'):S.fecha);
+const zxVie=x=>!x.ok&&zxF(x)<S.fecha, zxMia=x=>!x.ok&&x.cam===yo.nombre&&!(S.camareras.includes(x.cam)&&zxVie(x));
+const zxHoy=i=>ZN().filter(x=>x.hab===ZC[i]&&!x.canc&&!x.grp&&!zxVie(x)), zxSin=()=>ZC.map((z,i)=>i).filter(i=>ZC[i]!=='Jacuzzi'&&!zxHoy(i).length);
+function zxAj(){const v=zxVale();if(!v.length){zc.ts=[0];zc.tt=0;return}let l=zcTs().filter(i=>v.includes(ZT[i]));if(!zc.tt||!l.length)l=[ZT.indexOf(zc.zs.every(i=>zBan().includes(i))?BANT:'Careo')];zc.ts=l}
+function zxGru(k){const l=ZXG[k][1], t=l.every(i=>zc.zs.includes(i));zc.zs=t?zc.zs.filter(i=>!l.includes(i)):[...new Set([...zc.zs,...l])];zxAj();pintar()}
+function zxFal(){zc={zs:zxSin(),ts:[0],c:'',txt:''};zxAj();pintar()}
+function zxBaja(){const e=document.getElementById('zxque');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function zxRe(l){const v=l.map(id=>S.novs.find(n=>n.id===id)).filter(Boolean);if(!v.length)return;zc={zs:[...new Set(v.map(x=>ZC.indexOf(x.hab)).filter(i=>i>=0))],ts:[ZT.indexOf(zxP(v[0].tipo))],tt:1,c:'',txt:v.length===1&&v[0].tipo!==BANT?v[0].txt||'':'',re:l};zxAj();pintar();setTimeout(zxBaja,60);aviso('Ahora toca quién la hace',3000)}
+/* repetir el último reparto guardado */
+let zxR=null, zxB=0;
+async function zxAyer(){if(zxB)return;zxB=1;pintar();if(!dias)await cargarDias();zxB=0;
+ const d=(dias||[]).filter(q=>q.fecha<S.fecha).sort((a,b)=>a.fecha<b.fecha?1:-1).map(q=>({f:q.fecha,n:((q.datos.recep||{}).nombres)||{},l:(q.datos.novs||[]).filter(x=>x.para==='zon'&&!x.canc&&!x.grp&&x.quien!=='Agenda'&&ZC.includes(x.hab)&&zxF(x)===q.fecha)})).find(q=>q.l.length);
+ if(!d){pintar();return aviso('No hay un reparto anterior guardado',3500)}
+ const m=new Map();d.l.forEach(x=>{const i=ZC.indexOf(x.hab), t=zxP(x.tipo);if(!ZT.includes(t)||zxHoy(i).some(y=>zxP(y.tipo)===t))return;const g=m.get(x.cam)||{c:zPers().includes(x.cam)?x.cam:'',a:x.camN||d.n[x.cam]||nom(x.cam),it:[]};if(!g.it.some(q=>q[0]===i&&q[1]===t))g.it.push([i,t]);m.set(x.cam,g)});
+ if(!m.size){pintar();return aviso('Lo de ese día ya está asignado hoy',3500)}
+ zxR={f:d.f,g:[...m.values()].map(g=>({...g,it:g.it.sort((a,b)=>a[0]-b[0])}))};zc={zs:[],ts:[0],c:'',txt:''};pintar()}
+function zxEnv(){if(!zxR)return;const g=zxR.g;if(g.some(x=>!x.c))return aviso('Falta escoger quién hace un grupo');const fn=faltaNombre([...new Set(g.map(x=>x.c))].filter(c=>c!=='Mantenimiento'&&c!=='Oficios varios'));if(fn)return exigirNombre(fn,zxEnv);
+ let id=Date.now(), n=0;zxR=null;cambiar(s=>{g.forEach(x=>{x.it.forEach(([i,t])=>{n++;s.novs.push({id:id++,para:'zon',hab:ZC[i],tipo:t,txt:t===BANT?BANQ:'',quien:yo.nombre,hora:hora(),cam:x.c,camN:nom(x.c),f:s.fecha,ok:null})});[...new Set(x.it.map(q=>q[1]))].forEach(t=>{const z=x.it.filter(q=>q[1]===t);reg(s,yo.nombre+' asignó '+(z.length>1?z.length+' zonas comunes':'zona común')+' a '+x.c+': '+t+' en '+z.map(q=>ZC[q[0]].replace(' · ',', ')).join('; '))})})});aviso(n+' tareas enviadas',3000)}
+function zxRepV(){const y=new Set(zxR.g.flatMap(g=>g.it.map(q=>q[0]))), f=zxSin().filter(i=>!y.has(i));
+ return `<div class="caja"><h3 style="margin-top:0">Repartir como el ${fechaLarga(zxR.f)}</h3>${zxR.g.map((g,k)=>`<div class="zxp"><div class="zxz">${g.it.map(([i,t])=>`<span>${zxN(i)} <small>${t}</small></span>`).join('')}</div><p class="q">Ese día: ${esc(g.a)}. <b>¿Quién las hace hoy?</b></p><div class="ops">${zPers().map((c,i)=>`<button class="op ${g.c===c?'on':''}" onclick="zxR.g[${k}].c=zPers()[${i}];pintar()">${esc(nom(c))}</button>`).join('')}</div></div>`).join('')}
+ ${f.length?`<div class="zxf" style="margin:16px 0 0">${I('nov',20)}<span>Ese día no se asignó: <b>${f.map(zxN).join(', ')}</b>. Las puedes asignar después de enviar.</span></div>`:''}
+ <div class="bts"><button class="bt sec" onclick="zxR=null;pintar()">Volver</button><button class="bt" onclick="zxEnv()">${I('repartir',18)}Enviar las ${zxR.g.reduce((n,g)=>n+g.it.length,0)} tareas</button></div></div>`}
+function zxCar(i){const l=zxHoy(i), pe=l.filter(x=>!x.ok), st=!l.length?'':pe.length?'pe':'he', on=zc.zs.includes(i);
+ const t=l.length?l.slice(-2).map(x=>esc(x.tipo===BANT?'Aseo completo':x.tipo)+' · '+esc(nom(x.ok?x.okQuien||x.cam:x.cam))+(x.ok?' · hecha '+esc(x.ok):' · desde '+esc(x.hora))).join('<br>'):ZC[i]==='Jacuzzi'?'Solo cuando haga falta':'Sin asignar';
+ return `<button class="zxc ${st}${on?' on':''}" aria-pressed="${on}" onclick="zonTog(${i})"><b>${zxN(i)}</b><small>${t}</small>${on?'<u>'+I('ok',14)+'</u>':''}</button>`}
+let zxH=false;
+function verZonas(){const l=ZN().slice().reverse(), vi=l.filter(zxVie), pe=l.filter(x=>!x.ok&&!zxVie(x)), he=l.filter(x=>x.ok&&!x.canc), P=zPers(), sin=zxSin(), v=zxVale();
+ const fila=x=>`<div class="nov mnt ${x.ok?'ok':''}"><div class="x">${I('tablero',20)}</div><div class="d"><em>${esc(x.hab)}</em><b>${esc(x.tipo)}</b>${x.txt?' · '+esc(x.txt):''}<small>Responsable ${esc(nom(x.cam))} · la asignó ${esc(nom(x.quien))} ${esc(x.hora)}${x.ok?' · Hecha '+esc(x.ok)+' por '+esc(nom(x.okQuien||x.cam)):''}</small></div>${x.ok?'':`<div class="mbts"><button class="bt verde" onclick="zonHecha(${x.id})">${I('ok',15)}Hecha</button><button class="bt sec" onclick="zxRe([${x.id}])">Cambiar persona</button><button class="bt sec" onclick="zonQuitar(${x.id})">Cancelar</button></div>`}</div>`;
+ const vieja=x=>`<div class="nov mnt zxv"><div class="x">${I('reloj',20)}</div><div class="d"><em>${esc(x.hab)}</em><b>${esc(x.tipo)}</b><small>Del ${fechaLarga(zxF(x))} · era de ${esc(x.camN||(S.camareras.includes(x.cam)?x.cam:nom(x.cam)))}</small></div><div class="mbts"><button class="bt" onclick="zxRe([${x.id}])">Asignar hoy</button><button class="bt verde" onclick="zonHecha(${x.id})">Ya se hizo</button><button class="bt sec" onclick="zonQuitar(${x.id})">Quitar</button></div></div>`;
+ return `<h2>Zonas comunes</h2>${zxR?zxRepV():`${vi.length?`<h2 style="font-size:19px">Quedaron sin hacer de otro día · ${vi.length}</h2>${vi.map(vieja).join('')}${vi.length>1&&new Set(vi.map(x=>zxP(x.tipo))).size===1?'<button class="mya" onclick="zxRe(['+vi.map(x=>x.id).join(',')+'])">Asignar hoy las '+vi.length+'</button>':''}`:''}
+ <button class="zxr" onclick="zxAyer()">${I('undo',26)}<span><b>${zxB?'Buscando…':'Repetir el reparto anterior'}</b><small>Trae las zonas del último día y tú escoges quién las hace hoy</small></span></button>
+ ${sin.length&&pe.length+he.length?`<div class="zxf">${I('nov',20)}<span style="flex:1">Falta asignar hoy: <b>${sin.map(zxN).join(', ')}</b></span><button class="bt sec" style="width:auto;flex:0 0 auto" onclick="zxFal()">Escogerlas</button></div>`:''}
+ <div class="caja"><div class="zxl"><span><i style="background:#c7c7cc"></i>${sin.length} sin asignar</span><span><i style="background:var(--sal)"></i>${pe.length} pendientes</span><span><i style="background:var(--lim)"></i>${he.length} hechas</span></div>
+ ${ZXG.map(([t,l],k)=>`<div class="zxt"><h3>${t}</h3><button onclick="zxGru(${k})">${l.every(i=>zc.zs.includes(i))?'Quitar':'Escoger todos'}</button></div><div class="zxg">${l.map(zxCar).join('')}</div>`).join('')}
+ ${zc.zs.length?`<div class="zxs"><span>${zc.zs.length} ${zc.zs.length>1?'zonas elegidas':'zona elegida'}</span><button onclick="zxBaja()">Seguir</button></div>
+ <h3 id="zxque" style="margin-top:20px;scroll-margin-top:90px">¿Qué hay que hacer? · puedes tocar varias</h3><div class="ops">${v.map(z=>{const i=ZT.indexOf(z);return `<button class="op ${zcTs().includes(i)?'on':''}" onclick="zonTar(${i})">${z}</button>`}).join('')}</div>
  <h3 style="margin-top:14px">¿Quién las hace?</h3><div class="ops">${P.map((c,i)=>`<button class="op ${zc.c===c?'on':''}" onclick="zc.c=zPers()[${i}];pintar()">${esc(nom(c))}${nom(c)!==c?' · '+esc(c):''}</button>`).join('')}</div>
  <input type="text" id="zctxt" style="margin-top:12px" autocomplete="off" maxlength="200" placeholder="Detalle (opcional). Ej.: barrer hojas y limpiar sillas" value="${esc(zc.txt)}" oninput="zc.txt=this.value">
- <div class="bts"><button class="bt" onclick="zonEnviar()">${I('repartir',18)}${zcTs().length>1&&zc.zs.length?'Asignar las '+(zc.zs.length*zcTs().length)+' tareas':zc.zs.length>1?'Asignar las '+zc.zs.length+' zonas':'Asignar'}${zc.c&&zc.zs.length?' a '+esc(nom(zc.c)):''}</button></div></div>
- <div class="chips" style="margin-top:18px"><span class="chip"><i style="background:var(--sal)"></i>${pe.length} pendientes</span><span class="chip"><i style="background:var(--lim)"></i>${he.length} hechas</span></div>
+ <div class="bts"><button class="bt sec" onclick="zc={zs:[],ts:[0],c:'',txt:''};pintar()">Volver</button><button class="bt" onclick="zonEnviar()">${I('repartir',18)}${zc.zs.length*zcTs().length>1?'Asignar las '+zc.zs.length*zcTs().length+' tareas':'Asignar'}${zc.c?' a '+esc(nom(zc.c)):''}</button></div>`:'<p class="zxm">Toca una o varias zonas para asignarlas.</p>'}
+ <p class="zxm">¿Hay algo dañado o por instalar? <button onclick="MAS.pedir('')">Pídeselo a Mantenimiento</button></p></div>`}
  <h2>Pendientes</h2>${pe.map(fila).join('')||'<div class="vacio">Sin zonas pendientes.</div>'}
- <h2>Hechas</h2>${he.map(fila).join('')||'<div class="vacio">Todavía no se ha hecho ninguna.</div>'}`}
+ ${he.length?'<button class="mya" onclick="zxH=!zxH;pintar()">'+(zxH?'Ocultar las hechas':'Ver las hechas')+' · '+he.length+'</button>'+(zxH?he.map(fila).join(''):''):''}`}
 /* pedido de huésped: recepción avisa a todas, la primera que acepta lo lleva */
 const PCOS=['Jabón','Papel higiénico','Toalla','Plancha','Almohada','Sábanas','Cobija','Champú'], pdQue=x=>[x.tipo,x.txt].filter(Boolean).join(' · ');
 let pd={hab:'',f:[],txt:''};
@@ -1817,13 +1866,13 @@ const MAS = window.MAS = (() => {
     const f = hoy(), d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), l = A().filter(a => a.on && a.ult !== f && a.h <= hm && toca(a, f)); if (!l.length) return
     ponA((L, s) => l.forEach(q => {
       const a = L.find(x => x.id === q.id); if (!a || a.ult === f) return; a.ult = f; if (s.novs.some(n => n.para === 'zon' && !n.ok && n.age === a.id)) return // la anterior sigue sin hacer: no se repite
-      const id = Number(String(a.id).slice(-9) + f.slice(2).replace(/-/g, '')); if (!s.novs.some(n => n.id === id)) s.novs.push({ id, para: 'zon', hab: a.z, tipo: a.t, txt: a.t === BANT ? BANQ : '', quien: 'Agenda', hora: hora(), cam: a.c, ok: null, age: a.id }); reg(s, `La agenda le puso a ${a.c}: ${a.t} en ${a.z.replace(' · ', ', ')}`)
+      const id = Number(String(a.id).slice(-9) + f.slice(2).replace(/-/g, '')); if (!s.novs.some(n => n.id === id)) s.novs.push({ id, para: 'zon', hab: a.z, tipo: a.t, txt: a.t === BANT ? BANQ : '', quien: 'Agenda', hora: hora(), cam: a.c, f, ok: null, age: a.id }); reg(s, `La agenda le puso a ${a.c}: ${a.t} en ${a.z.replace(' · ', ', ')}`)
     }))
   }
   const cuando = a => (a.cada === 'dia' ? 'Todos los días' : a.cada === 'sem' ? 'Cada ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][a.d] : 'El día ' + a.d + ' de cada mes') + ' a las ' + a.h
   function verAge() {
     ag = ag || { t: '', z: ZC[0], c: '', cada: 'dia', d: 1, h: '08:00' }; const P = zPers(), l = A()
-    return `<h2>Tareas que se repiten</h2><p class="ayuda">Escríbela una vez. El día que toca, la tarea le llega sola a esa persona.</p><div class="caja"><input type="text" id="agt" maxlength="80" autocomplete="off" placeholder="Ej.: regar las plantas" value="${esc(ag.t)}" oninput="MAS.ag('t',this.value,1)"><div class="ops" style="margin-top:10px"><button class="op" onclick="MAS.ag('t',BANT)">${BANT}</button></div>
+    return `<h2>Tareas que se repiten</h2><p class="ayuda">Escríbela una vez. El día que toca, la tarea le llega sola a esa persona.</p><div class="caja"><input type="text" id="agt" maxlength="80" autocomplete="off" placeholder="Ej.: regar las plantas" value="${esc(ag.t)}" oninput="MAS.ag('t',this.value,1)"><div class="ops" style="margin-top:10px"><button class="op" onclick="MAS.ag('t','Careo')">Careo</button><button class="op" onclick="MAS.ag('t',BANT)">${BANT}</button></div>
  <h3 style="margin-top:14px">¿Dónde?</h3><div class="ops">${ZC.map((z, i) => `<button class="op ${ag.z === z ? 'on' : ''}" onclick="MAS.ag('z',ZC[${i}])">${z}</button>`).join('')}</div>
  <h3 style="margin-top:14px">¿Quién?</h3><div class="ops">${P.map((c, i) => `<button class="op ${ag.c === c ? 'on' : ''}" onclick="MAS.ag('c',zPers()[${i}])">${esc(nom(c))}</button>`).join('')}</div>
  <h3 style="margin-top:14px">¿Cada cuánto?</h3><div class="ops">${Object.entries(CADA).map(([k, t]) => `<button class="op ${ag.cada === k ? 'on' : ''}" onclick="MAS.ag('cada','${k}')">${t}</button>`).join('')}</div>
@@ -2126,7 +2175,7 @@ const MAS = window.MAS = (() => {
     PD().filter(x => !x.ok && !x.por).forEach(x => l.push({ k: 'p' + x.id, i: 'campana', n: x.hab, t: 'La ' + x.hab + ' necesita algo', d: pdQue(x), p: 'Recepción avisó a las ' + x.hora + ' · ninguna camarera lo ha aceptado', s: 'pedido' }))
     H.filter(([, h]) => espera(h) && !camsDe(h).includes(yo.nombre)).forEach(([n, h]) => l.push({ k: 'c' + n + h.env, n, t: 'Checkout de la ' + n + pisoTxt(n), d: 'Ya se les avisó a las camareras', p: 'Todavía nadie lo ha aceptado', s: 'checkout' }))
     tareasDe(yo.nombre).filter(([, h]) => h.prog === 'pendiente' && !espera(h) && !h.acep).forEach(([n, h]) => l.push({ k: 'a' + S.fecha + n + h.aseo + (h.urg ? 'u' : '') + (h.dev || ''), n, m: 'mias', t: (h.urg ? 'URGENTE: te' : 'Te') + ' asignaron la ' + n + pisoTxt(n), d: NOMBRE[h.aseo] || '', p: h.nota || 'Está en Mis habitaciones', s: h.urg ? 'urgente' : 'nueva', yo: 1 }))
-    ZN().filter(x => !x.ok && x.cam === yo.nombre).forEach(x => l.push({ k: 'z' + x.id, i: 'tablero', t: 'Te asignaron una zona común', d: x.tipo + ' en ' + x.hab, p: x.txt || 'Asignada a las ' + x.hora, s: 'nueva', yo: 1 }))
+    ZN().filter(zxMia).forEach(x => l.push({ k: 'z' + x.id, i: 'tablero', t: 'Te asignaron una zona común', d: x.tipo + ' en ' + x.hab, p: x.txt || 'Asignada a las ' + x.hora, s: 'nueva', yo: 1 }))
     lreRev().forEach(n => l.push({ k: 'l' + n.id + n.lts, i: 'lre', m: 'lre', t: n.q + ' terminó la limpieza de recepción', d: 'Revisa cómo quedó', p: 'Terminó a las ' + n.lis, s: 'listo' }))
     return l
   }
